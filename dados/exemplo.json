@@ -1,0 +1,1668 @@
+{
+ "versao": 1,
+ "aviso": "DADOS FICTÍCIOS, só para testes",
+ "perfil": {
+  "alturaCm": 175,
+  "pesoInicialKg": 100,
+  "dataInicio": "2027-01-04",
+  "metas": []
+ },
+ "pesos": [
+  {
+   "id": "peso-2027-01-04",
+   "data": "2027-01-04",
+   "kg": 100,
+   "atualizadoEm": "2027-01-04T21:00:00Z"
+  },
+  {
+   "id": "peso-2027-01-11",
+   "data": "2027-01-11",
+   "kg": 99.3,
+   "atualizadoEm": "2027-01-11T21:00:00Z"
+  },
+  {
+   "id": "peso-2027-01-18",
+   "data": "2027-01-18",
+   "kg": 98.9,
+   "atualizadoEm": "2027-01-18T21:00:00Z"
+  },
+  {
+   "id": "peso-2027-01-25",
+   "data": "2027-01-25",
+   "kg": 98.2,
+   "atualizadoEm": "2027-01-25T21:00:00Z"
+  },
+  {
+   "id": "peso-2027-02-01",
+   "data": "2027-02-01",
+   "kg": 97.8,
+   "atualizadoEm": "2027-02-01T21:00:00Z"
+  },
+  {
+   "id": "peso-2027-02-08",
+   "data": "2027-02-08",
+   "kg": 97.1,
+   "atualizadoEm": "2027-02-08T21:00:00Z"
+  }
+ ],
+ "cinturas": [
+  {
+   "id": "cintura-2027-01-04",
+   "data": "2027-01-04",
+   "cm": 109,
+   "atualizadoEm": "2027-01-04T21:00:00Z"
+  },
+  {
+   "id": "cintura-2027-02-01",
+   "data": "2027-02-01",
+   "cm": 106,
+   "atualizadoEm": "2027-02-01T21:00:00Z"
+  }
+ ],
+ "treinos": [
+  {
+   "id": "treino-2027-01-04",
+   "data": "2027-01-04",
+   "treino": "A",
+   "series": [
+    {
+     "exercicio": "leg-press",
+     "kg": 80,
+     "reps": 12
+    },
+    {
+     "exercicio": "leg-press",
+     "kg": 80,
+     "reps": 12
+    },
+    {
+     "exercicio": "leg-press",
+     "kg": 80,
+     "reps": 11
+    },
+    {
+     "exercicio": "supino-halteres",
+     "kg": 14,
+     "reps": 12
+    },
+    {
+     "exercicio": "supino-halteres",
+     "kg": 14,
+     "reps": 12
+    },
+    {
+     "exercicio": "supino-halteres",
+     "kg": 14,
+     "reps": 11
+    },
+    {
+     "exercicio": "remada-baixa",
+     "kg": 35,
+     "reps": 12
+    },
+    {
+     "exercicio": "remada-baixa",
+     "kg": 35,
+     "reps": 12
+    },
+    {
+     "exercicio": "remada-baixa",
+     "kg": 35,
+     "reps": 11
+    },
+    {
+     "exercicio": "cadeira-flexora",
+     "kg": 25,
+     "reps": 12
+    },
+    {
+     "exercicio": "cadeira-flexora",
+     "kg": 25,
+     "reps": 12
+    },
+    {
+     "exercicio": "cadeira-flexora",
+     "kg": 25,
+     "reps": 11
+    },
+    {
+     "exercicio": "prancha",
+     "segundos": 22
+    },
+    {
+     "exercicio": "prancha",
+     "segundos": 22
+    }
+   ],
+   "atualizadoEm": "2027-01-04T21:00:00Z"
+  },
+  {
+   "id": "treino-2027-01-06",
+   "data": "2027-01-06",
+   "treino": "B",
+   "series": [
+    {
+     "exercicio": "agachamento",
+     "kg": 30,
+     "reps": 12
+    },
+    {
+     "exercicio": "agachamento",
+     "kg": 30,
+     "reps": 12
+    },
+    {
+     "exercicio": "agachamento",
+     "kg": 30,
+     "reps": 11
+    },
+    {
+     "exercicio": "puxada-frente",
+     "kg": 40,
+     "reps": 12
+    },
+    {
+     "exercicio": "puxada-frente",
+     "kg": 40,
+     "reps": 12
+    },
+    {
+     "exercicio": "puxada-frente",
+     "kg": 40,
+     "reps": 11
+    },
+    {
+     "exercicio": "desenvolvimento",
+     "kg": 10,
+     "reps": 12
+    },
+    {
+     "exercicio": "desenvolvimento",
+     "kg": 10,
+     "reps": 12
+    },
+    {
+     "exercicio": "desenvolvimento",
+     "kg": 10,
+     "reps": 11
+    },
+    {
+     "exercicio": "elevacao-pelvica",
+     "kg": 40,
+     "reps": 12
+    },
+    {
+     "exercicio": "elevacao-pelvica",
+     "kg": 40,
+     "reps": 12
+    },
+    {
+     "exercicio": "elevacao-pelvica",
+     "kg": 40,
+     "reps": 11
+    },
+    {
+     "exercicio": "panturrilha",
+     "kg": 30,
+     "reps": 15
+    },
+    {
+     "exercicio": "panturrilha",
+     "kg": 30,
+     "reps": 15
+    }
+   ],
+   "atualizadoEm": "2027-01-06T21:00:00Z"
+  },
+  {
+   "id": "treino-2027-01-08",
+   "data": "2027-01-08",
+   "treino": "C",
+   "series": [
+    {
+     "exercicio": "terra-romeno",
+     "kg": 30,
+     "reps": 12
+    },
+    {
+     "exercicio": "terra-romeno",
+     "kg": 30,
+     "reps": 12
+    },
+    {
+     "exercicio": "terra-romeno",
+     "kg": 30,
+     "reps": 11
+    },
+    {
+     "exercicio": "supino-inclinado",
+     "kg": 12,
+     "reps": 12
+    },
+    {
+     "exercicio": "supino-inclinado",
+     "kg": 12,
+     "reps": 12
+    },
+    {
+     "exercicio": "supino-inclinado",
+     "kg": 12,
+     "reps": 11
+    },
+    {
+     "exercicio": "remada-maquina",
+     "kg": 35,
+     "reps": 12
+    },
+    {
+     "exercicio": "remada-maquina",
+     "kg": 35,
+     "reps": 12
+    },
+    {
+     "exercicio": "remada-maquina",
+     "kg": 35,
+     "reps": 11
+    },
+    {
+     "exercicio": "cadeira-extensora",
+     "kg": 30,
+     "reps": 12
+    },
+    {
+     "exercicio": "cadeira-extensora",
+     "kg": 30,
+     "reps": 12
+    },
+    {
+     "exercicio": "cadeira-extensora",
+     "kg": 30,
+     "reps": 11
+    },
+    {
+     "exercicio": "abdominal",
+     "reps": 15
+    },
+    {
+     "exercicio": "abdominal",
+     "reps": 15
+    }
+   ],
+   "atualizadoEm": "2027-01-08T21:00:00Z"
+  },
+  {
+   "id": "treino-2027-01-11",
+   "data": "2027-01-11",
+   "treino": "A",
+   "series": [
+    {
+     "exercicio": "leg-press",
+     "kg": 83,
+     "reps": 12
+    },
+    {
+     "exercicio": "leg-press",
+     "kg": 83,
+     "reps": 12
+    },
+    {
+     "exercicio": "leg-press",
+     "kg": 83,
+     "reps": 12
+    },
+    {
+     "exercicio": "supino-halteres",
+     "kg": 14.5,
+     "reps": 12
+    },
+    {
+     "exercicio": "supino-halteres",
+     "kg": 14.5,
+     "reps": 12
+    },
+    {
+     "exercicio": "supino-halteres",
+     "kg": 14.5,
+     "reps": 12
+    },
+    {
+     "exercicio": "remada-baixa",
+     "kg": 36.5,
+     "reps": 12
+    },
+    {
+     "exercicio": "remada-baixa",
+     "kg": 36.5,
+     "reps": 12
+    },
+    {
+     "exercicio": "remada-baixa",
+     "kg": 36.5,
+     "reps": 12
+    },
+    {
+     "exercicio": "cadeira-flexora",
+     "kg": 26,
+     "reps": 12
+    },
+    {
+     "exercicio": "cadeira-flexora",
+     "kg": 26,
+     "reps": 12
+    },
+    {
+     "exercicio": "cadeira-flexora",
+     "kg": 26,
+     "reps": 12
+    },
+    {
+     "exercicio": "prancha",
+     "segundos": 24
+    },
+    {
+     "exercicio": "prancha",
+     "segundos": 24
+    }
+   ],
+   "atualizadoEm": "2027-01-11T21:00:00Z"
+  },
+  {
+   "id": "treino-2027-01-13",
+   "data": "2027-01-13",
+   "treino": "B",
+   "series": [
+    {
+     "exercicio": "agachamento",
+     "kg": 31,
+     "reps": 12
+    },
+    {
+     "exercicio": "agachamento",
+     "kg": 31,
+     "reps": 12
+    },
+    {
+     "exercicio": "agachamento",
+     "kg": 31,
+     "reps": 12
+    },
+    {
+     "exercicio": "puxada-frente",
+     "kg": 41.5,
+     "reps": 12
+    },
+    {
+     "exercicio": "puxada-frente",
+     "kg": 41.5,
+     "reps": 12
+    },
+    {
+     "exercicio": "puxada-frente",
+     "kg": 41.5,
+     "reps": 12
+    },
+    {
+     "exercicio": "desenvolvimento",
+     "kg": 10.5,
+     "reps": 12
+    },
+    {
+     "exercicio": "desenvolvimento",
+     "kg": 10.5,
+     "reps": 12
+    },
+    {
+     "exercicio": "desenvolvimento",
+     "kg": 10.5,
+     "reps": 12
+    },
+    {
+     "exercicio": "elevacao-pelvica",
+     "kg": 41.5,
+     "reps": 12
+    },
+    {
+     "exercicio": "elevacao-pelvica",
+     "kg": 41.5,
+     "reps": 12
+    },
+    {
+     "exercicio": "elevacao-pelvica",
+     "kg": 41.5,
+     "reps": 12
+    },
+    {
+     "exercicio": "panturrilha",
+     "kg": 31,
+     "reps": 15
+    },
+    {
+     "exercicio": "panturrilha",
+     "kg": 31,
+     "reps": 15
+    }
+   ],
+   "atualizadoEm": "2027-01-13T21:00:00Z"
+  },
+  {
+   "id": "treino-2027-01-15",
+   "data": "2027-01-15",
+   "treino": "C",
+   "series": [
+    {
+     "exercicio": "terra-romeno",
+     "kg": 31,
+     "reps": 12
+    },
+    {
+     "exercicio": "terra-romeno",
+     "kg": 31,
+     "reps": 12
+    },
+    {
+     "exercicio": "terra-romeno",
+     "kg": 31,
+     "reps": 12
+    },
+    {
+     "exercicio": "supino-inclinado",
+     "kg": 12.5,
+     "reps": 12
+    },
+    {
+     "exercicio": "supino-inclinado",
+     "kg": 12.5,
+     "reps": 12
+    },
+    {
+     "exercicio": "supino-inclinado",
+     "kg": 12.5,
+     "reps": 12
+    },
+    {
+     "exercicio": "remada-maquina",
+     "kg": 36.5,
+     "reps": 12
+    },
+    {
+     "exercicio": "remada-maquina",
+     "kg": 36.5,
+     "reps": 12
+    },
+    {
+     "exercicio": "remada-maquina",
+     "kg": 36.5,
+     "reps": 12
+    },
+    {
+     "exercicio": "cadeira-extensora",
+     "kg": 31,
+     "reps": 12
+    },
+    {
+     "exercicio": "cadeira-extensora",
+     "kg": 31,
+     "reps": 12
+    },
+    {
+     "exercicio": "cadeira-extensora",
+     "kg": 31,
+     "reps": 12
+    },
+    {
+     "exercicio": "abdominal",
+     "reps": 15
+    },
+    {
+     "exercicio": "abdominal",
+     "reps": 15
+    }
+   ],
+   "atualizadoEm": "2027-01-15T21:00:00Z"
+  },
+  {
+   "id": "treino-2027-01-18",
+   "data": "2027-01-18",
+   "treino": "A",
+   "series": [
+    {
+     "exercicio": "leg-press",
+     "kg": 86.5,
+     "reps": 12
+    },
+    {
+     "exercicio": "leg-press",
+     "kg": 86.5,
+     "reps": 12
+    },
+    {
+     "exercicio": "leg-press",
+     "kg": 86.5,
+     "reps": 11
+    },
+    {
+     "exercicio": "supino-halteres",
+     "kg": 15,
+     "reps": 12
+    },
+    {
+     "exercicio": "supino-halteres",
+     "kg": 15,
+     "reps": 12
+    },
+    {
+     "exercicio": "supino-halteres",
+     "kg": 15,
+     "reps": 11
+    },
+    {
+     "exercicio": "remada-baixa",
+     "kg": 38,
+     "reps": 12
+    },
+    {
+     "exercicio": "remada-baixa",
+     "kg": 38,
+     "reps": 12
+    },
+    {
+     "exercicio": "remada-baixa",
+     "kg": 38,
+     "reps": 11
+    },
+    {
+     "exercicio": "cadeira-flexora",
+     "kg": 27,
+     "reps": 12
+    },
+    {
+     "exercicio": "cadeira-flexora",
+     "kg": 27,
+     "reps": 12
+    },
+    {
+     "exercicio": "cadeira-flexora",
+     "kg": 27,
+     "reps": 11
+    },
+    {
+     "exercicio": "prancha",
+     "segundos": 26
+    },
+    {
+     "exercicio": "prancha",
+     "segundos": 26
+    }
+   ],
+   "atualizadoEm": "2027-01-18T21:00:00Z"
+  },
+  {
+   "id": "treino-2027-01-20",
+   "data": "2027-01-20",
+   "treino": "B",
+   "series": [
+    {
+     "exercicio": "agachamento",
+     "kg": 32.5,
+     "reps": 12
+    },
+    {
+     "exercicio": "agachamento",
+     "kg": 32.5,
+     "reps": 12
+    },
+    {
+     "exercicio": "agachamento",
+     "kg": 32.5,
+     "reps": 11
+    },
+    {
+     "exercicio": "puxada-frente",
+     "kg": 43,
+     "reps": 12
+    },
+    {
+     "exercicio": "puxada-frente",
+     "kg": 43,
+     "reps": 12
+    },
+    {
+     "exercicio": "puxada-frente",
+     "kg": 43,
+     "reps": 11
+    },
+    {
+     "exercicio": "desenvolvimento",
+     "kg": 11,
+     "reps": 12
+    },
+    {
+     "exercicio": "desenvolvimento",
+     "kg": 11,
+     "reps": 12
+    },
+    {
+     "exercicio": "desenvolvimento",
+     "kg": 11,
+     "reps": 11
+    },
+    {
+     "exercicio": "elevacao-pelvica",
+     "kg": 43,
+     "reps": 12
+    },
+    {
+     "exercicio": "elevacao-pelvica",
+     "kg": 43,
+     "reps": 12
+    },
+    {
+     "exercicio": "elevacao-pelvica",
+     "kg": 43,
+     "reps": 11
+    },
+    {
+     "exercicio": "panturrilha",
+     "kg": 32.5,
+     "reps": 15
+    },
+    {
+     "exercicio": "panturrilha",
+     "kg": 32.5,
+     "reps": 15
+    }
+   ],
+   "atualizadoEm": "2027-01-20T21:00:00Z"
+  },
+  {
+   "id": "treino-2027-01-22",
+   "data": "2027-01-22",
+   "treino": "C",
+   "series": [
+    {
+     "exercicio": "terra-romeno",
+     "kg": 32.5,
+     "reps": 12
+    },
+    {
+     "exercicio": "terra-romeno",
+     "kg": 32.5,
+     "reps": 12
+    },
+    {
+     "exercicio": "terra-romeno",
+     "kg": 32.5,
+     "reps": 11
+    },
+    {
+     "exercicio": "supino-inclinado",
+     "kg": 13,
+     "reps": 12
+    },
+    {
+     "exercicio": "supino-inclinado",
+     "kg": 13,
+     "reps": 12
+    },
+    {
+     "exercicio": "supino-inclinado",
+     "kg": 13,
+     "reps": 11
+    },
+    {
+     "exercicio": "remada-maquina",
+     "kg": 38,
+     "reps": 12
+    },
+    {
+     "exercicio": "remada-maquina",
+     "kg": 38,
+     "reps": 12
+    },
+    {
+     "exercicio": "remada-maquina",
+     "kg": 38,
+     "reps": 11
+    },
+    {
+     "exercicio": "cadeira-extensora",
+     "kg": 32.5,
+     "reps": 12
+    },
+    {
+     "exercicio": "cadeira-extensora",
+     "kg": 32.5,
+     "reps": 12
+    },
+    {
+     "exercicio": "cadeira-extensora",
+     "kg": 32.5,
+     "reps": 11
+    },
+    {
+     "exercicio": "abdominal",
+     "reps": 15
+    },
+    {
+     "exercicio": "abdominal",
+     "reps": 15
+    }
+   ],
+   "atualizadoEm": "2027-01-22T21:00:00Z"
+  },
+  {
+   "id": "treino-2027-01-25",
+   "data": "2027-01-25",
+   "treino": "A",
+   "series": [
+    {
+     "exercicio": "leg-press",
+     "kg": 89.5,
+     "reps": 12
+    },
+    {
+     "exercicio": "leg-press",
+     "kg": 89.5,
+     "reps": 12
+    },
+    {
+     "exercicio": "leg-press",
+     "kg": 89.5,
+     "reps": 12
+    },
+    {
+     "exercicio": "supino-halteres",
+     "kg": 15.5,
+     "reps": 12
+    },
+    {
+     "exercicio": "supino-halteres",
+     "kg": 15.5,
+     "reps": 12
+    },
+    {
+     "exercicio": "supino-halteres",
+     "kg": 15.5,
+     "reps": 12
+    },
+    {
+     "exercicio": "remada-baixa",
+     "kg": 39,
+     "reps": 12
+    },
+    {
+     "exercicio": "remada-baixa",
+     "kg": 39,
+     "reps": 12
+    },
+    {
+     "exercicio": "remada-baixa",
+     "kg": 39,
+     "reps": 12
+    },
+    {
+     "exercicio": "cadeira-flexora",
+     "kg": 28,
+     "reps": 12
+    },
+    {
+     "exercicio": "cadeira-flexora",
+     "kg": 28,
+     "reps": 12
+    },
+    {
+     "exercicio": "cadeira-flexora",
+     "kg": 28,
+     "reps": 12
+    },
+    {
+     "exercicio": "prancha",
+     "segundos": 28
+    },
+    {
+     "exercicio": "prancha",
+     "segundos": 28
+    }
+   ],
+   "atualizadoEm": "2027-01-25T21:00:00Z"
+  },
+  {
+   "id": "treino-2027-01-27",
+   "data": "2027-01-27",
+   "treino": "B",
+   "series": [
+    {
+     "exercicio": "agachamento",
+     "kg": 33.5,
+     "reps": 12
+    },
+    {
+     "exercicio": "agachamento",
+     "kg": 33.5,
+     "reps": 12
+    },
+    {
+     "exercicio": "agachamento",
+     "kg": 33.5,
+     "reps": 12
+    },
+    {
+     "exercicio": "puxada-frente",
+     "kg": 45,
+     "reps": 12
+    },
+    {
+     "exercicio": "puxada-frente",
+     "kg": 45,
+     "reps": 12
+    },
+    {
+     "exercicio": "puxada-frente",
+     "kg": 45,
+     "reps": 12
+    },
+    {
+     "exercicio": "desenvolvimento",
+     "kg": 11,
+     "reps": 12
+    },
+    {
+     "exercicio": "desenvolvimento",
+     "kg": 11,
+     "reps": 12
+    },
+    {
+     "exercicio": "desenvolvimento",
+     "kg": 11,
+     "reps": 12
+    },
+    {
+     "exercicio": "elevacao-pelvica",
+     "kg": 45,
+     "reps": 12
+    },
+    {
+     "exercicio": "elevacao-pelvica",
+     "kg": 45,
+     "reps": 12
+    },
+    {
+     "exercicio": "elevacao-pelvica",
+     "kg": 45,
+     "reps": 12
+    },
+    {
+     "exercicio": "panturrilha",
+     "kg": 33.5,
+     "reps": 15
+    },
+    {
+     "exercicio": "panturrilha",
+     "kg": 33.5,
+     "reps": 15
+    }
+   ],
+   "atualizadoEm": "2027-01-27T21:00:00Z"
+  },
+  {
+   "id": "treino-2027-01-29",
+   "data": "2027-01-29",
+   "treino": "C",
+   "series": [
+    {
+     "exercicio": "terra-romeno",
+     "kg": 33.5,
+     "reps": 12
+    },
+    {
+     "exercicio": "terra-romeno",
+     "kg": 33.5,
+     "reps": 12
+    },
+    {
+     "exercicio": "terra-romeno",
+     "kg": 33.5,
+     "reps": 12
+    },
+    {
+     "exercicio": "supino-inclinado",
+     "kg": 13.5,
+     "reps": 12
+    },
+    {
+     "exercicio": "supino-inclinado",
+     "kg": 13.5,
+     "reps": 12
+    },
+    {
+     "exercicio": "supino-inclinado",
+     "kg": 13.5,
+     "reps": 12
+    },
+    {
+     "exercicio": "remada-maquina",
+     "kg": 39,
+     "reps": 12
+    },
+    {
+     "exercicio": "remada-maquina",
+     "kg": 39,
+     "reps": 12
+    },
+    {
+     "exercicio": "remada-maquina",
+     "kg": 39,
+     "reps": 12
+    },
+    {
+     "exercicio": "cadeira-extensora",
+     "kg": 33.5,
+     "reps": 12
+    },
+    {
+     "exercicio": "cadeira-extensora",
+     "kg": 33.5,
+     "reps": 12
+    },
+    {
+     "exercicio": "cadeira-extensora",
+     "kg": 33.5,
+     "reps": 12
+    },
+    {
+     "exercicio": "abdominal",
+     "reps": 15
+    },
+    {
+     "exercicio": "abdominal",
+     "reps": 15
+    }
+   ],
+   "atualizadoEm": "2027-01-29T21:00:00Z"
+  },
+  {
+   "id": "treino-2027-02-01",
+   "data": "2027-02-01",
+   "treino": "A",
+   "series": [
+    {
+     "exercicio": "leg-press",
+     "kg": 93,
+     "reps": 8
+    },
+    {
+     "exercicio": "leg-press",
+     "kg": 93,
+     "reps": 8
+    },
+    {
+     "exercicio": "leg-press",
+     "kg": 93,
+     "reps": 7
+    },
+    {
+     "exercicio": "supino-halteres",
+     "kg": 16,
+     "reps": 8
+    },
+    {
+     "exercicio": "supino-halteres",
+     "kg": 16,
+     "reps": 8
+    },
+    {
+     "exercicio": "supino-halteres",
+     "kg": 16,
+     "reps": 7
+    },
+    {
+     "exercicio": "remada-baixa",
+     "kg": 40.5,
+     "reps": 10
+    },
+    {
+     "exercicio": "remada-baixa",
+     "kg": 40.5,
+     "reps": 10
+    },
+    {
+     "exercicio": "remada-baixa",
+     "kg": 40.5,
+     "reps": 9
+    },
+    {
+     "exercicio": "cadeira-flexora",
+     "kg": 29,
+     "reps": 10
+    },
+    {
+     "exercicio": "cadeira-flexora",
+     "kg": 29,
+     "reps": 10
+    },
+    {
+     "exercicio": "cadeira-flexora",
+     "kg": 29,
+     "reps": 9
+    },
+    {
+     "exercicio": "prancha",
+     "segundos": 30
+    },
+    {
+     "exercicio": "prancha",
+     "segundos": 30
+    }
+   ],
+   "atualizadoEm": "2027-02-01T21:00:00Z"
+  },
+  {
+   "id": "treino-2027-02-03",
+   "data": "2027-02-03",
+   "treino": "B",
+   "series": [
+    {
+     "exercicio": "agachamento",
+     "kg": 35,
+     "reps": 8
+    },
+    {
+     "exercicio": "agachamento",
+     "kg": 35,
+     "reps": 8
+    },
+    {
+     "exercicio": "agachamento",
+     "kg": 35,
+     "reps": 7
+    },
+    {
+     "exercicio": "puxada-frente",
+     "kg": 46.5,
+     "reps": 8
+    },
+    {
+     "exercicio": "puxada-frente",
+     "kg": 46.5,
+     "reps": 8
+    },
+    {
+     "exercicio": "puxada-frente",
+     "kg": 46.5,
+     "reps": 7
+    },
+    {
+     "exercicio": "desenvolvimento",
+     "kg": 11.5,
+     "reps": 10
+    },
+    {
+     "exercicio": "desenvolvimento",
+     "kg": 11.5,
+     "reps": 10
+    },
+    {
+     "exercicio": "desenvolvimento",
+     "kg": 11.5,
+     "reps": 9
+    },
+    {
+     "exercicio": "elevacao-pelvica",
+     "kg": 46.5,
+     "reps": 10
+    },
+    {
+     "exercicio": "elevacao-pelvica",
+     "kg": 46.5,
+     "reps": 10
+    },
+    {
+     "exercicio": "elevacao-pelvica",
+     "kg": 46.5,
+     "reps": 9
+    },
+    {
+     "exercicio": "panturrilha",
+     "kg": 35,
+     "reps": 15
+    },
+    {
+     "exercicio": "panturrilha",
+     "kg": 35,
+     "reps": 15
+    }
+   ],
+   "atualizadoEm": "2027-02-03T21:00:00Z"
+  },
+  {
+   "id": "treino-2027-02-05",
+   "data": "2027-02-05",
+   "treino": "C",
+   "series": [
+    {
+     "exercicio": "terra-romeno",
+     "kg": 35,
+     "reps": 8
+    },
+    {
+     "exercicio": "terra-romeno",
+     "kg": 35,
+     "reps": 8
+    },
+    {
+     "exercicio": "terra-romeno",
+     "kg": 35,
+     "reps": 7
+    },
+    {
+     "exercicio": "supino-inclinado",
+     "kg": 14,
+     "reps": 8
+    },
+    {
+     "exercicio": "supino-inclinado",
+     "kg": 14,
+     "reps": 8
+    },
+    {
+     "exercicio": "supino-inclinado",
+     "kg": 14,
+     "reps": 7
+    },
+    {
+     "exercicio": "remada-maquina",
+     "kg": 40.5,
+     "reps": 10
+    },
+    {
+     "exercicio": "remada-maquina",
+     "kg": 40.5,
+     "reps": 10
+    },
+    {
+     "exercicio": "remada-maquina",
+     "kg": 40.5,
+     "reps": 9
+    },
+    {
+     "exercicio": "cadeira-extensora",
+     "kg": 35,
+     "reps": 10
+    },
+    {
+     "exercicio": "cadeira-extensora",
+     "kg": 35,
+     "reps": 10
+    },
+    {
+     "exercicio": "cadeira-extensora",
+     "kg": 35,
+     "reps": 9
+    },
+    {
+     "exercicio": "abdominal",
+     "reps": 15
+    },
+    {
+     "exercicio": "abdominal",
+     "reps": 15
+    }
+   ],
+   "atualizadoEm": "2027-02-05T21:00:00Z"
+  },
+  {
+   "id": "treino-2027-02-08",
+   "data": "2027-02-08",
+   "treino": "A",
+   "series": [
+    {
+     "exercicio": "leg-press",
+     "kg": 96,
+     "reps": 8
+    },
+    {
+     "exercicio": "leg-press",
+     "kg": 96,
+     "reps": 8
+    },
+    {
+     "exercicio": "leg-press",
+     "kg": 96,
+     "reps": 8
+    },
+    {
+     "exercicio": "supino-halteres",
+     "kg": 17,
+     "reps": 8
+    },
+    {
+     "exercicio": "supino-halteres",
+     "kg": 17,
+     "reps": 8
+    },
+    {
+     "exercicio": "supino-halteres",
+     "kg": 17,
+     "reps": 8
+    },
+    {
+     "exercicio": "remada-baixa",
+     "kg": 42,
+     "reps": 10
+    },
+    {
+     "exercicio": "remada-baixa",
+     "kg": 42,
+     "reps": 10
+    },
+    {
+     "exercicio": "remada-baixa",
+     "kg": 42,
+     "reps": 10
+    },
+    {
+     "exercicio": "cadeira-flexora",
+     "kg": 30,
+     "reps": 10
+    },
+    {
+     "exercicio": "cadeira-flexora",
+     "kg": 30,
+     "reps": 10
+    },
+    {
+     "exercicio": "cadeira-flexora",
+     "kg": 30,
+     "reps": 10
+    },
+    {
+     "exercicio": "prancha",
+     "segundos": 32
+    },
+    {
+     "exercicio": "prancha",
+     "segundos": 32
+    }
+   ],
+   "atualizadoEm": "2027-02-08T21:00:00Z"
+  },
+  {
+   "id": "treino-2027-02-10",
+   "data": "2027-02-10",
+   "treino": "B",
+   "series": [
+    {
+     "exercicio": "agachamento",
+     "kg": 36,
+     "reps": 8
+    },
+    {
+     "exercicio": "agachamento",
+     "kg": 36,
+     "reps": 8
+    },
+    {
+     "exercicio": "agachamento",
+     "kg": 36,
+     "reps": 8
+    },
+    {
+     "exercicio": "puxada-frente",
+     "kg": 48,
+     "reps": 8
+    },
+    {
+     "exercicio": "puxada-frente",
+     "kg": 48,
+     "reps": 8
+    },
+    {
+     "exercicio": "puxada-frente",
+     "kg": 48,
+     "reps": 8
+    },
+    {
+     "exercicio": "desenvolvimento",
+     "kg": 12,
+     "reps": 10
+    },
+    {
+     "exercicio": "desenvolvimento",
+     "kg": 12,
+     "reps": 10
+    },
+    {
+     "exercicio": "desenvolvimento",
+     "kg": 12,
+     "reps": 10
+    },
+    {
+     "exercicio": "elevacao-pelvica",
+     "kg": 48,
+     "reps": 10
+    },
+    {
+     "exercicio": "elevacao-pelvica",
+     "kg": 48,
+     "reps": 10
+    },
+    {
+     "exercicio": "elevacao-pelvica",
+     "kg": 48,
+     "reps": 10
+    },
+    {
+     "exercicio": "panturrilha",
+     "kg": 36,
+     "reps": 15
+    },
+    {
+     "exercicio": "panturrilha",
+     "kg": 36,
+     "reps": 15
+    }
+   ],
+   "atualizadoEm": "2027-02-10T21:00:00Z"
+  },
+  {
+   "id": "treino-2027-02-12",
+   "data": "2027-02-12",
+   "treino": "C",
+   "series": [
+    {
+     "exercicio": "terra-romeno",
+     "kg": 36,
+     "reps": 8
+    },
+    {
+     "exercicio": "terra-romeno",
+     "kg": 36,
+     "reps": 8
+    },
+    {
+     "exercicio": "terra-romeno",
+     "kg": 36,
+     "reps": 8
+    },
+    {
+     "exercicio": "supino-inclinado",
+     "kg": 14.5,
+     "reps": 8
+    },
+    {
+     "exercicio": "supino-inclinado",
+     "kg": 14.5,
+     "reps": 8
+    },
+    {
+     "exercicio": "supino-inclinado",
+     "kg": 14.5,
+     "reps": 8
+    },
+    {
+     "exercicio": "remada-maquina",
+     "kg": 42,
+     "reps": 10
+    },
+    {
+     "exercicio": "remada-maquina",
+     "kg": 42,
+     "reps": 10
+    },
+    {
+     "exercicio": "remada-maquina",
+     "kg": 42,
+     "reps": 10
+    },
+    {
+     "exercicio": "cadeira-extensora",
+     "kg": 36,
+     "reps": 10
+    },
+    {
+     "exercicio": "cadeira-extensora",
+     "kg": 36,
+     "reps": 10
+    },
+    {
+     "exercicio": "cadeira-extensora",
+     "kg": 36,
+     "reps": 10
+    },
+    {
+     "exercicio": "abdominal",
+     "reps": 15
+    },
+    {
+     "exercicio": "abdominal",
+     "reps": 15
+    }
+   ],
+   "atualizadoEm": "2027-02-12T21:00:00Z"
+  }
+ ],
+ "cordas": [
+  {
+   "id": "corda-2027-01-05",
+   "data": "2027-01-05",
+   "repeticoes": 6,
+   "pularS": 20,
+   "descansarS": 40,
+   "atualizadoEm": "2027-01-05T21:00:00Z"
+  },
+  {
+   "id": "corda-2027-01-07",
+   "data": "2027-01-07",
+   "repeticoes": 6,
+   "pularS": 20,
+   "descansarS": 40,
+   "atualizadoEm": "2027-01-07T21:00:00Z"
+  },
+  {
+   "id": "corda-2027-01-12",
+   "data": "2027-01-12",
+   "repeticoes": 6,
+   "pularS": 20,
+   "descansarS": 40,
+   "atualizadoEm": "2027-01-12T21:00:00Z"
+  },
+  {
+   "id": "corda-2027-01-14",
+   "data": "2027-01-14",
+   "repeticoes": 6,
+   "pularS": 20,
+   "descansarS": 40,
+   "atualizadoEm": "2027-01-14T21:00:00Z"
+  },
+  {
+   "id": "corda-2027-01-19",
+   "data": "2027-01-19",
+   "repeticoes": 8,
+   "pularS": 20,
+   "descansarS": 40,
+   "atualizadoEm": "2027-01-19T21:00:00Z"
+  },
+  {
+   "id": "corda-2027-01-21",
+   "data": "2027-01-21",
+   "repeticoes": 8,
+   "pularS": 20,
+   "descansarS": 40,
+   "atualizadoEm": "2027-01-21T21:00:00Z"
+  },
+  {
+   "id": "corda-2027-01-26",
+   "data": "2027-01-26",
+   "repeticoes": 8,
+   "pularS": 20,
+   "descansarS": 40,
+   "atualizadoEm": "2027-01-26T21:00:00Z"
+  },
+  {
+   "id": "corda-2027-01-28",
+   "data": "2027-01-28",
+   "repeticoes": 8,
+   "pularS": 20,
+   "descansarS": 40,
+   "atualizadoEm": "2027-01-28T21:00:00Z"
+  },
+  {
+   "id": "corda-2027-02-02",
+   "data": "2027-02-02",
+   "repeticoes": 10,
+   "pularS": 30,
+   "descansarS": 30,
+   "atualizadoEm": "2027-02-02T21:00:00Z"
+  },
+  {
+   "id": "corda-2027-02-04",
+   "data": "2027-02-04",
+   "repeticoes": 10,
+   "pularS": 30,
+   "descansarS": 30,
+   "atualizadoEm": "2027-02-04T21:00:00Z"
+  },
+  {
+   "id": "corda-2027-02-06",
+   "data": "2027-02-06",
+   "repeticoes": 10,
+   "pularS": 30,
+   "descansarS": 30,
+   "atualizadoEm": "2027-02-06T21:00:00Z"
+  },
+  {
+   "id": "corda-2027-02-09",
+   "data": "2027-02-09",
+   "repeticoes": 10,
+   "pularS": 30,
+   "descansarS": 30,
+   "atualizadoEm": "2027-02-09T21:00:00Z"
+  },
+  {
+   "id": "corda-2027-02-11",
+   "data": "2027-02-11",
+   "repeticoes": 10,
+   "pularS": 30,
+   "descansarS": 30,
+   "atualizadoEm": "2027-02-11T21:00:00Z"
+  },
+  {
+   "id": "corda-2027-02-13",
+   "data": "2027-02-13",
+   "repeticoes": 10,
+   "pularS": 30,
+   "descansarS": 30,
+   "atualizadoEm": "2027-02-13T21:00:00Z"
+  }
+ ],
+ "caminhadas": [
+  {
+   "id": "caminhada-2027-01-05",
+   "data": "2027-01-05",
+   "minutos": 15,
+   "atualizadoEm": "2027-01-05T21:00:00Z"
+  },
+  {
+   "id": "caminhada-2027-01-07",
+   "data": "2027-01-07",
+   "minutos": 15,
+   "atualizadoEm": "2027-01-07T21:00:00Z"
+  },
+  {
+   "id": "caminhada-2027-01-09",
+   "data": "2027-01-09",
+   "minutos": 30,
+   "atualizadoEm": "2027-01-09T21:00:00Z"
+  },
+  {
+   "id": "caminhada-2027-01-12",
+   "data": "2027-01-12",
+   "minutos": 15,
+   "atualizadoEm": "2027-01-12T21:00:00Z"
+  },
+  {
+   "id": "caminhada-2027-01-14",
+   "data": "2027-01-14",
+   "minutos": 15,
+   "atualizadoEm": "2027-01-14T21:00:00Z"
+  },
+  {
+   "id": "caminhada-2027-01-16",
+   "data": "2027-01-16",
+   "minutos": 30,
+   "atualizadoEm": "2027-01-16T21:00:00Z"
+  },
+  {
+   "id": "caminhada-2027-01-19",
+   "data": "2027-01-19",
+   "minutos": 15,
+   "atualizadoEm": "2027-01-19T21:00:00Z"
+  },
+  {
+   "id": "caminhada-2027-01-21",
+   "data": "2027-01-21",
+   "minutos": 15,
+   "atualizadoEm": "2027-01-21T21:00:00Z"
+  },
+  {
+   "id": "caminhada-2027-01-23",
+   "data": "2027-01-23",
+   "minutos": 30,
+   "atualizadoEm": "2027-01-23T21:00:00Z"
+  },
+  {
+   "id": "caminhada-2027-01-26",
+   "data": "2027-01-26",
+   "minutos": 15,
+   "atualizadoEm": "2027-01-26T21:00:00Z"
+  },
+  {
+   "id": "caminhada-2027-01-28",
+   "data": "2027-01-28",
+   "minutos": 15,
+   "atualizadoEm": "2027-01-28T21:00:00Z"
+  },
+  {
+   "id": "caminhada-2027-01-30",
+   "data": "2027-01-30",
+   "minutos": 30,
+   "atualizadoEm": "2027-01-30T21:00:00Z"
+  },
+  {
+   "id": "caminhada-2027-02-02",
+   "data": "2027-02-02",
+   "minutos": 15,
+   "atualizadoEm": "2027-02-02T21:00:00Z"
+  },
+  {
+   "id": "caminhada-2027-02-04",
+   "data": "2027-02-04",
+   "minutos": 15,
+   "atualizadoEm": "2027-02-04T21:00:00Z"
+  },
+  {
+   "id": "caminhada-2027-02-06",
+   "data": "2027-02-06",
+   "minutos": 15,
+   "atualizadoEm": "2027-02-06T21:00:00Z"
+  },
+  {
+   "id": "caminhada-2027-02-09",
+   "data": "2027-02-09",
+   "minutos": 15,
+   "atualizadoEm": "2027-02-09T21:00:00Z"
+  },
+  {
+   "id": "caminhada-2027-02-11",
+   "data": "2027-02-11",
+   "minutos": 15,
+   "atualizadoEm": "2027-02-11T21:00:00Z"
+  },
+  {
+   "id": "caminhada-2027-02-13",
+   "data": "2027-02-13",
+   "minutos": 15,
+   "atualizadoEm": "2027-02-13T21:00:00Z"
+  }
+ ]
+}

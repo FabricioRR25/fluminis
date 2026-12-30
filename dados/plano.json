@@ -1,0 +1,68 @@
+{
+  "versao": 1,
+  "semana": {
+    "segunda": { "tipo": "academia", "treino": "A" },
+    "terca": { "tipo": "corda" },
+    "quarta": { "tipo": "academia", "treino": "B" },
+    "quinta": { "tipo": "corda" },
+    "sexta": { "tipo": "academia", "treino": "C" },
+    "sabado": { "tipo": "corda", "aPartirDaSemana": 5, "antes": { "tipo": "caminhada" } },
+    "domingo": { "tipo": "descanso" }
+  },
+  "academia": {
+    "aquecimento": "5 min de esteira ou bicicleta e 2 séries leves do primeiro exercício",
+    "fases": [
+      {
+        "nome": "Adaptação", "daSemana": 1, "ateSemana": 4,
+        "blocos": {
+          "principal": { "series": 3, "repsMin": 10, "repsMax": 12, "descansoS": [60, 90] },
+          "dupla": { "series": 3, "repsMin": 10, "repsMax": 12, "descansoS": [60, 90] },
+          "final": { "series": 2, "repsMin": 12, "repsMax": 15, "descansoS": [60, 60] }
+        }
+      },
+      {
+        "nome": "Força", "daSemana": 5, "ateSemana": null,
+        "blocos": {
+          "principal": { "series": 3, "repsMin": 6, "repsMax": 8, "descansoS": [120, 120] },
+          "dupla": { "series": 3, "repsMin": 8, "repsMax": 10, "descansoS": [60, 90] },
+          "final": { "series": 2, "repsMin": 12, "repsMax": 15, "descansoS": [60, 60] }
+        }
+      }
+    ],
+    "progressao": { "aumentoMinPct": 2, "aumentoMaxPct": 5, "repsDeReserva": 2 },
+    "treinos": {
+      "A": [
+        { "id": "leg-press", "nome": "Leg press", "bloco": "principal" },
+        { "id": "supino-halteres", "nome": "Supino com halteres", "bloco": "principal" },
+        { "id": "remada-baixa", "nome": "Remada baixa", "bloco": "dupla" },
+        { "id": "cadeira-flexora", "nome": "Cadeira flexora", "bloco": "dupla" },
+        { "id": "prancha", "nome": "Prancha", "bloco": "final", "medida": "segundos", "segundosMin": 20, "segundosMax": 40 }
+      ],
+      "B": [
+        { "id": "agachamento", "nome": "Agachamento com halteres", "bloco": "principal" },
+        { "id": "puxada-frente", "nome": "Puxada na frente", "bloco": "principal" },
+        { "id": "desenvolvimento", "nome": "Desenvolvimento com halteres", "bloco": "dupla" },
+        { "id": "elevacao-pelvica", "nome": "Elevação pélvica", "bloco": "dupla" },
+        { "id": "panturrilha", "nome": "Panturrilha leve", "bloco": "final" }
+      ],
+      "C": [
+        { "id": "terra-romeno", "nome": "Levantamento terra romeno", "bloco": "principal" },
+        { "id": "supino-inclinado", "nome": "Supino inclinado com halteres", "bloco": "principal" },
+        { "id": "remada-maquina", "nome": "Remada na máquina", "bloco": "dupla" },
+        { "id": "cadeira-extensora", "nome": "Cadeira extensora", "bloco": "dupla" },
+        { "id": "abdominal", "nome": "Abdominal", "bloco": "final" }
+      ]
+    }
+  },
+  "corda": {
+    "aquecimentoMin": 5,
+    "caminhadaFinalMin": [15, 20],
+    "fases": [
+      { "daSemana": 1, "ateSemana": 2, "diasPorSemana": 2, "pularS": 20, "descansarS": 40, "repeticoes": [6, 6] },
+      { "daSemana": 3, "ateSemana": 4, "diasPorSemana": 2, "pularS": 20, "descansarS": 40, "repeticoes": [8, 8] },
+      { "daSemana": 5, "ateSemana": 8, "diasPorSemana": 3, "pularS": 30, "descansarS": 30, "repeticoes": [10, 10] },
+      { "daSemana": 9, "ateSemana": 12, "diasPorSemana": 3, "pularS": 40, "descansarS": 20, "repeticoes": [10, 10] },
+      { "daSemana": 13, "ateSemana": null, "diasPorSemana": 3, "pularS": 120, "descansarS": 60, "repeticoes": [4, 5] }
+    ]
+  }
+}

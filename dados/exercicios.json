@@ -1,0 +1,359 @@
+{
+  "versao": 1,
+  "exercicios": {
+    "leg-press": {
+      "musculos": "Coxas e glúteos",
+      "passos": [
+        "Apoie as costas e o quadril no encosto, com os pés na largura dos ombros.",
+        "Destrave e desça devagar até os joelhos chegarem perto de 90 graus.",
+        "Empurre com o pé inteiro, sem travar os joelhos no fim."
+      ],
+      "erros": [
+        "Tirar o quadril do banco ao descer",
+        "Deixar os joelhos caírem para dentro"
+      ],
+      "imagens": [
+        "exercicios/leg-press-1.svg",
+        "exercicios/leg-press-2.svg"
+      ],
+      "creditoImagem": "Everkinetic, CC BY-SA 4.0",
+      "video": {
+        "titulo": "Exercício Leg Press 45° - Execução Correta",
+        "url": "https://www.youtube.com/watch?v=waAxlYvtCcI"
+      },
+      "buscaDeVideo": "https://www.youtube.com/results?search_query=leg%20press%20execu%C3%A7%C3%A3o%20correta"
+    },
+    "supino-halteres": {
+      "musculos": "Peito, ombros e tríceps",
+      "passos": [
+        "Deite com os pés firmes no chão e os ombros para trás e para baixo.",
+        "Desça os halteres ao lado do peito, com os cotovelos um pouco abaixo da linha dos ombros.",
+        "Empurre para cima até quase esticar os braços."
+      ],
+      "erros": [
+        "Abrir demais os cotovelos",
+        "Deixar os halteres caírem rápido"
+      ],
+      "imagens": [
+        "exercicios/supino-halteres-1.svg",
+        "exercicios/supino-halteres-2.svg"
+      ],
+      "creditoImagem": "Everkinetic, CC BY-SA 4.0",
+      "video": {
+        "titulo": "Supino com halteres - exemplo de execução correta",
+        "url": "https://www.youtube.com/watch?v=fbupGf-T4KM"
+      },
+      "buscaDeVideo": "https://www.youtube.com/results?search_query=supino%20reto%20com%20halteres%20execu%C3%A7%C3%A3o%20correta"
+    },
+    "remada-baixa": {
+      "musculos": "Costas e bíceps",
+      "passos": [
+        "Sente com a coluna reta e os joelhos levemente dobrados.",
+        "Puxe até a barriga, levando os cotovelos para trás rente ao corpo.",
+        "Volte devagar até esticar os braços."
+      ],
+      "erros": [
+        "Balançar o tronco para ganhar impulso",
+        "Curvar as costas na volta"
+      ],
+      "imagens": [
+        "exercicios/remada-baixa-1.svg",
+        "exercicios/remada-baixa-2.svg"
+      ],
+      "creditoImagem": "Everkinetic, CC BY-SA 4.0",
+      "video": {
+        "titulo": "Remada baixa com triângulo - Como fazer e postura correta",
+        "url": "https://www.youtube.com/watch?v=2YebbYuuBJQ"
+      },
+      "buscaDeVideo": "https://www.youtube.com/results?search_query=remada%20baixa%20tri%C3%A2ngulo%20execu%C3%A7%C3%A3o%20correta"
+    },
+    "cadeira-flexora": {
+      "musculos": "Parte de trás da coxa",
+      "passos": [
+        "Ajuste o encosto para o joelho ficar alinhado com o eixo da máquina.",
+        "Dobre os joelhos levando o rolo para baixo e para trás.",
+        "Volte devagar, sem deixar o peso bater."
+      ],
+      "erros": [
+        "Tirar o quadril do banco",
+        "Fazer só metade do movimento"
+      ],
+      "imagens": [
+        "exercicios/cadeira-flexora-1.svg",
+        "exercicios/cadeira-flexora-2.svg"
+      ],
+      "creditoImagem": "Everkinetic, CC BY-SA 4.0",
+      "video": {
+        "titulo": "Cadeira Flexora - Série Execução Perfeita",
+        "url": "https://www.youtube.com/watch?v=E59lnzU_LE4"
+      },
+      "buscaDeVideo": "https://www.youtube.com/results?search_query=cadeira%20flexora%20execu%C3%A7%C3%A3o%20correta"
+    },
+    "prancha": {
+      "musculos": "Abdômen e lombar",
+      "passos": [
+        "Apoie os antebraços com os cotovelos embaixo dos ombros.",
+        "Contraia abdômen e glúteos e deixe o corpo reto da cabeça aos pés.",
+        "Respire normalmente durante todo o tempo."
+      ],
+      "erros": [
+        "Deixar o quadril cair",
+        "Prender a respiração"
+      ],
+      "imagens": [
+        "exercicios/prancha-1.svg"
+      ],
+      "creditoImagem": "Desenho do projeto",
+      "video": {
+        "titulo": "Como fazer a prancha abdominal corretamente 2.0",
+        "url": "https://www.youtube.com/watch?v=DoOtkRaL1BI"
+      },
+      "buscaDeVideo": "https://www.youtube.com/results?search_query=prancha%20abdominal%20como%20fazer"
+    },
+    "agachamento": {
+      "musculos": "Coxas e glúteos",
+      "passos": [
+        "Fique em pé à frente de um banco, pés na largura dos ombros e halteres ao lado do corpo.",
+        "Leve o quadril para trás e desça até encostar de leve no banco.",
+        "Suba empurrando o chão com o pé inteiro."
+      ],
+      "erros": [
+        "Desabar no banco",
+        "Deixar os joelhos caírem para dentro",
+        "Curvar as costas"
+      ],
+      "imagens": [
+        "exercicios/agachamento-1.svg",
+        "exercicios/agachamento-2.svg"
+      ],
+      "creditoImagem": "Desenho do projeto",
+      "video": {
+        "titulo": "Agachamento no Banco com Halteres",
+        "url": "https://www.youtube.com/watch?v=xUFpTOmaYL0"
+      },
+      "buscaDeVideo": "https://www.youtube.com/results?search_query=agachamento%20no%20banco%20com%20halteres%20execu%C3%A7%C3%A3o%20correta"
+    },
+    "puxada-frente": {
+      "musculos": "Costas e bíceps",
+      "passos": [
+        "Prenda as coxas no apoio e segure a barra um pouco além da largura dos ombros.",
+        "Puxe até a parte alta do peito, levando os cotovelos para baixo.",
+        "Suba devagar até esticar os braços."
+      ],
+      "erros": [
+        "Puxar a barra por trás da cabeça",
+        "Jogar o corpo para trás"
+      ],
+      "imagens": [
+        "exercicios/puxada-frente-1.svg",
+        "exercicios/puxada-frente-2.svg"
+      ],
+      "creditoImagem": "Desenho do projeto",
+      "video": {
+        "titulo": "Pulley frente: Puxada alta frontal com pegada aberta - Como fazer e postura",
+        "url": "https://www.youtube.com/watch?v=BOW9my4J_ek"
+      },
+      "buscaDeVideo": "https://www.youtube.com/results?search_query=puxada%20na%20frente%20pulley%20execu%C3%A7%C3%A3o%20correta"
+    },
+    "desenvolvimento": {
+      "musculos": "Ombros e tríceps",
+      "passos": [
+        "Sente com as costas apoiadas e os halteres na altura dos ombros.",
+        "Empurre para cima até quase esticar os braços.",
+        "Desça com controle até a altura dos ombros."
+      ],
+      "erros": [
+        "Arquear a lombar para subir o peso",
+        "Bater um halter no outro no alto"
+      ],
+      "imagens": [
+        "exercicios/desenvolvimento-1.svg",
+        "exercicios/desenvolvimento-2.svg"
+      ],
+      "creditoImagem": "Desenho do projeto",
+      "video": {
+        "titulo": "Desenvolvimento com halteres sentado - aprenda o passo a passo de como fazer",
+        "url": "https://www.youtube.com/watch?v=0uB7PH3oFVo"
+      },
+      "buscaDeVideo": "https://www.youtube.com/results?search_query=desenvolvimento%20com%20halteres%20sentado%20execu%C3%A7%C3%A3o%20correta"
+    },
+    "elevacao-pelvica": {
+      "musculos": "Glúteos e parte de trás da coxa",
+      "passos": [
+        "Apoie a parte alta das costas no banco e a barra, com proteção, sobre o quadril.",
+        "Suba o quadril até alinhar ombros, quadril e joelhos.",
+        "Segure 1 segundo contraindo os glúteos e desça devagar."
+      ],
+      "erros": [
+        "Subir demais e arquear a lombar",
+        "Empurrar com a ponta dos pés"
+      ],
+      "imagens": [
+        "exercicios/elevacao-pelvica-1.svg",
+        "exercicios/elevacao-pelvica-2.svg"
+      ],
+      "creditoImagem": "Desenho do projeto",
+      "video": {
+        "titulo": "Elevação Pélvica: Como fazer e ter mais glúteos e posterior de coxas!",
+        "url": "https://www.youtube.com/watch?v=np35bxrQqRI"
+      },
+      "buscaDeVideo": "https://www.youtube.com/results?search_query=eleva%C3%A7%C3%A3o%20p%C3%A9lvica%20execu%C3%A7%C3%A3o%20correta"
+    },
+    "panturrilha": {
+      "musculos": "Panturrilhas",
+      "passos": [
+        "Apoie a ponta dos pés no degrau, com os calcanhares para fora.",
+        "Suba o máximo que conseguir e segure 1 segundo.",
+        "Desça devagar até sentir alongar."
+      ],
+      "erros": [
+        "Fazer rápido, com impulso",
+        "Usar carga alta na véspera da corda"
+      ],
+      "imagens": [
+        "exercicios/panturrilha-1.svg",
+        "exercicios/panturrilha-2.svg"
+      ],
+      "creditoImagem": "Everkinetic, CC BY-SA 4.0",
+      "video": {
+        "titulo": "Panturrilha em pé na máquina",
+        "url": "https://www.youtube.com/watch?v=qWHH0We_9r0"
+      },
+      "buscaDeVideo": "https://www.youtube.com/results?search_query=panturrilha%20em%20p%C3%A9%20na%20m%C3%A1quina%20execu%C3%A7%C3%A3o%20correta"
+    },
+    "terra-romeno": {
+      "musculos": "Parte de trás da coxa, glúteos e lombar",
+      "passos": [
+        "Em pé, segure a barra junto às coxas, com os joelhos levemente dobrados.",
+        "Leve o quadril para trás e desça a barra rente às pernas, com as costas retas.",
+        "Pare quando sentir alongar atrás da coxa e suba levando o quadril para a frente."
+      ],
+      "erros": [
+        "Curvar as costas",
+        "Afastar a barra das pernas",
+        "Descer além do que consegue com a coluna reta"
+      ],
+      "imagens": [
+        "exercicios/terra-romeno-1.svg",
+        "exercicios/terra-romeno-2.svg"
+      ],
+      "creditoImagem": "Everkinetic, CC BY-SA 4.0",
+      "video": {
+        "titulo": "Como Executar LEVANTAMENTO TERRA ROMENO (RDL) do Jeito Certo",
+        "url": "https://www.youtube.com/watch?v=3YmW6SEkat0"
+      },
+      "buscaDeVideo": "https://www.youtube.com/results?search_query=levantamento%20terra%20romeno%20execu%C3%A7%C3%A3o%20correta"
+    },
+    "supino-inclinado": {
+      "musculos": "Parte alta do peito e ombros",
+      "passos": [
+        "Ajuste o banco em cerca de 30 graus e firme os pés no chão.",
+        "Desça os halteres ao lado da parte alta do peito.",
+        "Empurre para cima até quase esticar os braços."
+      ],
+      "erros": [
+        "Inclinar demais o banco",
+        "Tirar as costas do apoio"
+      ],
+      "imagens": [
+        "exercicios/supino-inclinado-1.svg",
+        "exercicios/supino-inclinado-2.svg"
+      ],
+      "creditoImagem": "Everkinetic, CC BY-SA 4.0",
+      "video": {
+        "titulo": "Supino inclinado com halteres: Execução correta e músculos solicitados",
+        "url": "https://www.youtube.com/watch?v=G-i3jMIbDmo"
+      },
+      "buscaDeVideo": "https://www.youtube.com/results?search_query=supino%20inclinado%20com%20halteres%20execu%C3%A7%C3%A3o%20correta"
+    },
+    "remada-maquina": {
+      "musculos": "Costas e bíceps",
+      "passos": [
+        "Ajuste o banco para as mãos ficarem na altura do peito e apoie o tronco.",
+        "Puxe levando os cotovelos para trás e aproximando as escápulas.",
+        "Volte devagar até esticar os braços."
+      ],
+      "erros": [
+        "Descolar o peito do apoio",
+        "Encolher os ombros"
+      ],
+      "imagens": [
+        "exercicios/remada-maquina-1.svg",
+        "exercicios/remada-maquina-2.svg"
+      ],
+      "creditoImagem": "Desenho do projeto",
+      "video": {
+        "titulo": "Remada máquina pegada neutra - execução exercício",
+        "url": "https://www.youtube.com/watch?v=C0-C0X7G8eQ"
+      },
+      "buscaDeVideo": "https://www.youtube.com/results?search_query=remada%20m%C3%A1quina%20execu%C3%A7%C3%A3o%20correta"
+    },
+    "cadeira-extensora": {
+      "musculos": "Frente da coxa",
+      "passos": [
+        "Alinhe o joelho com o eixo da máquina e apoie o rolo logo acima do pé.",
+        "Estique as pernas e segure 1 segundo.",
+        "Desça devagar."
+      ],
+      "erros": [
+        "Dar impulso com o corpo",
+        "Soltar o peso na descida"
+      ],
+      "imagens": [
+        "exercicios/cadeira-extensora-1.svg",
+        "exercicios/cadeira-extensora-2.svg"
+      ],
+      "creditoImagem": "Everkinetic, CC BY-SA 4.0",
+      "video": {
+        "titulo": "Como fazer CADEIRA EXTENSORA CORRETAMENTE: erros e ajustes!",
+        "url": "https://www.youtube.com/watch?v=mruTNzILY3U"
+      },
+      "buscaDeVideo": "https://www.youtube.com/results?search_query=cadeira%20extensora%20execu%C3%A7%C3%A3o%20correta"
+    },
+    "abdominal": {
+      "musculos": "Abdômen",
+      "passos": [
+        "Deite com a lombar apoiada e os joelhos dobrados; as pernas podem ficar sobre um banco.",
+        "Tire os ombros do chão aproximando as costelas do quadril.",
+        "Desça devagar, sem relaxar o abdômen."
+      ],
+      "erros": [
+        "Puxar o pescoço com as mãos",
+        "Subir com impulso"
+      ],
+      "imagens": [
+        "exercicios/abdominal-1.svg",
+        "exercicios/abdominal-2.svg"
+      ],
+      "creditoImagem": "Everkinetic, CC BY-SA 4.0",
+      "video": {
+        "titulo": "Como fazer abdominal supra",
+        "url": "https://www.youtube.com/watch?v=jIzXV7aj0GU"
+      },
+      "buscaDeVideo": "https://www.youtube.com/results?search_query=abdominal%20supra%20no%20solo%20execu%C3%A7%C3%A3o%20correta"
+    },
+    "corda": {
+      "musculos": "Fôlego, panturrilhas e coordenação",
+      "passos": [
+        "Mantenha os cotovelos perto do corpo e gire a corda com os punhos.",
+        "Salte baixo, só o suficiente para a corda passar.",
+        "Aterrisse na parte da frente dos pés, com os joelhos levemente dobrados."
+      ],
+      "erros": [
+        "Saltar alto demais",
+        "Aterrissar com os joelhos travados",
+        "Pular em piso duro sem tênis com amortecimento"
+      ],
+      "imagens": [
+        "exercicios/corda-1.svg",
+        "exercicios/corda-2.svg"
+      ],
+      "creditoImagem": "Desenho do projeto",
+      "video": {
+        "titulo": "Como aprender a PULAR CORDA corretamente [FÁCIL PARA INICIANTES]",
+        "url": "https://www.youtube.com/watch?v=EnHWr415cFY"
+      },
+      "buscaDeVideo": "https://www.youtube.com/results?search_query=como%20pular%20corda%20corretamente%20iniciantes"
+    }
+  }
+}

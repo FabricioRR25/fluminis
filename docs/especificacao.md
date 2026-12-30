@@ -1,0 +1,126 @@
+# Especificação
+
+## Objetivo
+Abrir no navegador, no PC ou no celular, ver o treino do dia, tirar dúvida de execução, registrar em poucos toques e perceber se o plano está funcionando. Os dois aparelhos mostram os mesmos dados.
+
+**Fica de fora:** cadastro aberto para outras pessoas, contagem de calorias, rede social e notificações.
+
+## Como é feito
+- Vite, React e TypeScript (com `allowJs`, para importar `nucleo/regras.mjs`)
+- Site no GitHub Pages, com PWA: abre no navegador, pode ir para a tela inicial e funciona sem internet
+- Cada registro é salvo primeiro no aparelho (IndexedDB) e depois enviado ao Supabase
+- Exportar e importar JSON continua existindo, como cópia de segurança e para os comandos do terminal
+
+Alternativas descartadas: só arquivo no aparelho (PC e celular ficariam diferentes), só Supabase (não funcionaria sem internet) e servidor próprio (precisaria ficar ligado).
+
+## Sincronização
+- Tabela única `registros`, criada por `supabase/esquema.sql`. Cada item das listas vira uma linha com o mesmo `id`; `dados` guarda o registro inteiro. O perfil usa `id` e `colecao` iguais a `perfil`
+- Quando: ao entrar, ao salvar, ao voltar a internet e ao reabrir a aba
+- Ordem: baixar tudo em páginas (o Supabase limita as linhas por consulta), unir com `juntar`, salvar no aparelho e enviar por `upsert` só o que é mais novo aqui
+- O que não foi enviado fica marcado no aparelho e é tentado de novo. A falha nunca impede registrar treino
+- Mostrar o estado de forma discreta: sincronizado, pendente ou sem conexão
+- Conflito: vale o último alterado, inclusive nas exclusões. O banco também recusa versão mais antiga
+
+## Acesso
+- E-mail e senha, digitados pelo usuário na tela do site; a sessão fica salva no aparelho
+- A conta é criada pelo usuário no painel do Supabase, com novos cadastros desativados
+- Sem entrar, o site funciona só no aparelho. Ao entrar pela primeira vez, os dados locais são unidos aos da conta
+- Se já houver dados locais de outra conta, perguntar antes de unir
+- Ao sair, perguntar se apaga os dados deste aparelho, avisando se houver algo pendente
+
+## Telas
+
+### Hoje (inicial)
+- Semana, fase e atividade do dia, vindas de `atividadeDoDia`
+- Dia de academia: exercícios na ordem, séries, faixa de repetições, descanso e a última carga usada
+- Registro da série com carga e repetições já preenchidas pela última vez, botões grandes de mais e menos e cronômetro de descanso
+- Exercícios do bloco "dupla" aparecem juntos, com descanso só depois dos dois
+- Dia de corda: mostra a sequência (aquecer, pular e descansar, caminhar), como fazer e abre o cronômetro. Quando um dia não pode ser marcado, explica o motivo no lugar da caixa. Domingo: mostra descanso
+- Marcar cada exercício como feito; corda e caminhada têm uma marcação só. Tocar de novo desmarca
+- Dá para trocar a atividade do dia ou registrar em outra data
+- Botão "Senti dor": pede local e nível, de 1 a 10
+
+### Calendário
+- Mês atual pela data do aparelho, com o previsto e o que foi feito, completo ou em parte
+- Tocar em um dia mostra o treino. Dias passados podem ser marcados; futuros são só consulta
+- Dia sem marcação aparece neutro
+- A data muda sozinha à meia-noite e ao voltar ao site
+
+### Como fazer
+- Botão em cada exercício, no dia de treino e na corda. Abre por cima da tela sem perder o que foi digitado
+- Mostra as imagens de início e fim, músculos, passos e erros comuns de `dados/exercicios.json`
+- Botão "Ver vídeo" abre o YouTube em outra aba, só quando tocado. "Procurar outro vídeo" usa `buscaDeVideo`, para o caso de o vídeo sair do ar
+- As imagens são guardadas para uso sem internet; o vídeo precisa de conexão
+- Imagens sempre sobre fundo claro, porque o traço é preto, com texto alternativo
+- Mostrar `creditoImagem`, com link para a licença
+
+### Cronômetro de corda
+- Abre pelo dia de corda, em Hoje ou no Calendário; não tem aba própria
+- Intervalos da fase atual, com contagem de 5 s para começar
+- Som, vibração quando o aparelho permitir e cor diferente para pular e descansar
+- Tela ligada durante o treino (Wake Lock, quando disponível)
+- O tempo é calculado pelo relógio, não por contagem de ticks, para não atrasar em segundo plano
+- Pausar, encerrar antes e salvar os intervalos realmente feitos
+- Na fase com 4 a 5 repetições, a pessoa escolhe; com dor registrada nos últimos 7 dias, vale o mínimo
+- A sessão em andamento fica só no aparelho e continua se a página recarregar. O último descanso conta no tempo total
+- Em dia que ainda não chegou, abre como teste e não salva
+
+### Progresso
+- Peso: pontos, linha de tendência das últimas 4 semanas e faixa da próxima meta do perfil. O número em destaque é a tendência, não a última pesagem
+- Cintura por mês: vale a última medida de cada mês
+- Anotar, corrigir e excluir peso e cintura, uma medida por dia. O `id` criado no site é `peso-<data>` ou `cintura-<data>`
+- Evolução por exercício: a maior carga do dia ou, sem carga, os segundos ou as repetições
+- Cargas para aumentar, iguais às do resumo. Com dor nos últimos 7 dias, nenhuma
+- Cumprimento da semana: academia, corda e caminhada
+- Alertas de `resumoDaSemana`
+
+### Ajustes
+- Perfil: altura, peso inicial, data de início e metas
+- Entrar, sair e estado da sincronização
+- Créditos das ilustrações
+- Exportar e importar o progresso
+- Aviso de cópia de segurança quando a última exportação tiver mais de 30 dias, ou 7 dias se não houver conta
+
+## Formato de `progresso.json`
+
+```json
+{
+  "versao": 1,
+  "perfil": { "alturaCm": 175, "pesoInicialKg": 100, "dataInicio": "2027-01-04", "atualizadoEm": "…",
+              "metas": [{ "mes": 3, "minKg": 94, "maxKg": 96 }] },
+  "pesos": [{ "id": "…", "data": "2027-01-04", "kg": 100, "atualizadoEm": "2027-01-04T10:00:00Z" }],
+  "cinturas": [{ "id": "…", "data": "2027-01-04", "cm": 109, "atualizadoEm": "…" }],
+  "treinos": [{ "id": "…", "data": "2027-01-04", "treino": "A", "atualizadoEm": "…",
+                "series": [{ "exercicio": "leg-press", "kg": 80, "reps": 12 },
+                           { "exercicio": "prancha", "segundos": 30 }],
+                "dor": { "local": "joelho", "nivel": 3 }, "observacao": "opcional" }],
+  "cordas": [{ "id": "…", "data": "2027-01-05", "repeticoes": 6, "pularS": 20, "descansarS": 40, "atualizadoEm": "…" }],
+  "caminhadas": [{ "id": "…", "data": "2027-01-05", "minutos": 15, "atualizadoEm": "…" }],
+  "feitos": [{ "id": "feito-2027-01-04-academia", "data": "2027-01-04", "tipo": "academia", "treino": "A",
+               "exercicios": ["leg-press", "prancha"], "atualizadoEm": "…" },
+             { "id": "feito-2027-01-05-corda", "data": "2027-01-05", "tipo": "corda", "atualizadoEm": "…" }]
+}
+```
+
+- `id` único em todo o arquivo (`crypto.randomUUID()`); `data` no dia local; `atualizadoEm` em UTC
+- `feitos` guarda as marcações, sem carga nem tempo. O `id` é `feito-<data>-<tipo>`, para dois aparelhos não duplicarem o dia. A lista pode faltar em arquivos antigos
+- `dor` e `observacao` são opcionais; `dor` também vale em `cordas` e em `feitos`. Um treino pode ter só `dor`, sem séries; nesse caso não conta como treino feito
+- Um exercício fica feito com a marcação ou com todas as séries da fase. O `id` de treino criado no site é `treino-<data>-<letra>`
+- Cada sessão do cronômetro é um registro em `cordas`, com `id` `corda-<data>-<instante em que foi aberta>`; pode haver mais de uma no dia, que conta uma vez só no resumo. A dor do dia de corda é gravada em `feitos`, para não sumir com a exclusão da sessão
+- Exclusão marca `"excluido": true` e atualiza `atualizadoEm`, para o registro não voltar na importação
+- No perfil, `alturaCm`, `pesoInicialKg` e `dataInicio` podem ser `null` enquanto não preenchidos
+- Importar: validar com `validar`, mostrar o que vai mudar e juntar com `juntar`. Vale o perfil com `atualizadoEm` mais novo; `null` conta como o mais antigo
+- Arquivo inválido não altera nada
+
+## Regras de acompanhamento
+
+| Situação | O que acontece |
+|---|---|
+| Todas as séries no topo da faixa, mesma carga, sem dor | Sugerir de 2 a 5% a mais |
+| O próximo peso disponível passa de 5% (comum em halteres) | Fazer mais repetições antes de subir |
+| Metade ou mais dos exercícios principais sem evolução em 2 semanas | Voltar para 2 dias de corda |
+| Dor registrada na semana | Trocar corda por caminhada ou bicicleta; não aumentar carga |
+| Perda acima de 1 kg por semana depois da semana 4 | Sugerir conversa com médico ou nutricionista |
+
+## Visual
+Legível a um braço de distância: números grandes, contraste alto, tema claro e escuro, alvos de toque de pelo menos 48 px. Usável com uma mão em telas a partir de 360 px. No PC, aproveita a largura: treino e guia lado a lado, gráficos maiores.

@@ -1,0 +1,10 @@
+node_modules/
+dist/
+.DS_Store
+.env
+.env.local
+.env.*.local
+# Dados pessoais de saúde: nunca vão para o GitHub
+dados/progresso.json
+dados/progresso-*.json
+dados/backups/
