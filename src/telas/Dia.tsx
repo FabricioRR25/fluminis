@@ -1,15 +1,16 @@
 import type { ReactNode } from 'react';
-import { atividadeDoDia, dorRecente, faseAcademia, faseCorda, podeMarcar, situacaoDoDia } from '../../nucleo/regras.mjs';
+import { atividadeDoDia, dorRecente, faseAcademia, faseCorda, podeMarcar, semanaDaCorda, situacaoDoDia } from '../../nucleo/regras.mjs';
 import { plano } from '../plano';
 import type { Atividade, Escolha, FaseAcademia, FaseCorda, Letra } from '../plano';
 import type { Dados } from '../estado';
 import { registroDaDor } from '../banco';
 import type { Dor as RegistroDeDor } from '../banco';
 import { diaCurto, diaPorExtenso } from '../formato';
+import { Caminhada } from './Caminhada';
 import { ComoFazer } from './ComoFazer';
 import { Dor } from './Dor';
 import { RegistroCorda } from './RegistroCorda';
-import { SequenciaCorda } from './SequenciaCorda';
+import { Intervalos, SequenciaCorda } from './SequenciaCorda';
 import { Treino } from './Treino';
 
 const NOMES = { corda: 'Corda', caminhada: 'Caminhada', descanso: 'Descanso' };
@@ -62,12 +63,21 @@ export function DiaDetalhe({ dados, data }: { dados: Dados; data: string }) {
   const inicio = dados.progresso.perfil.dataInicio!;
   if (!atividade) return <p>O plano começa {diaPorExtenso(inicio)}.</p>;
   const troca = data <= dados.hoje && <Trocar dados={dados} data={data} atual={atividade} />;
-  if (atividade.tipo === 'descanso') return <div className="detalhe"><p>Dia sem treino. O descanso faz parte do plano.</p>{troca}</div>;
+  if (atividade.tipo === 'descanso') return <div className="detalhe"><p>Dia sem treino. O descanso faz parte do plano.</p><Caminhada dados={dados} data={data} />{troca}</div>;
 
   const pode = podeMarcar(plano, inicio, data, dados.hoje, atividade);
   // A sessão registrada já marca o dia; a caixa não conseguiria desmarcá-la.
   const comSessao = atividade.tipo === 'corda' && dados.progresso.cordas.some((c) => c.data === data && !c.excluido);
   const recente = dorRecente(dados.progresso, data) as { data: string; dor: RegistroDeDor } | null;
+  const semanaCorda = semanaDaCorda(plano, dados.progresso, data, dados.hoje);
+  const corda = faseCorda(plano, semanaCorda) as FaseCorda;
+  const ritmoDaCorda = semanaCorda < atividade.semana && (
+    <p className="aviso">
+      <strong>Sua corda está na semana {semanaCorda} da progressão.</strong>{' '}
+      Ela avança depois de uma semana com {plano.corda.diasParaAvancar} dias de corda e sem dor, e volta uma fase depois de dor ou de 2 semanas sem pular.
+    </p>
+  );
+  const cordaAntes = atividade.tipo === 'academia' && atividade.aquecerComCorda === true;
   // Sem caixa desativada: ela parece defeito. O motivo aparece no aviso.
   const marca = (chave: string, conteudo: ReactNode, exercicio?: string) => !pode ? <div className="marca-feito"><span>{conteudo}</span></div> : (
     <label className="marca-feito">
@@ -91,7 +101,8 @@ export function DiaDetalhe({ dados, data }: { dados: Dados; data: string }) {
       {recente && (
         <p className="aviso">
           <strong>Dor em {diaPorExtenso(recente.data)}: {recente.dor.local}, nível {recente.dor.nivel}.</strong>{' '}
-          Não aumente cargas e troque a corda por caminhada ou bicicleta até melhorar. Se persistir, procure um profissional de saúde.
+          Não aumente cargas nem pule corda até melhorar; se quiser se mexer, prefira caminhada ou bicicleta. Se persistir, procure um profissional de saúde.
+          {' '}Dor em um ponto fixo da canela, dor em repouso ou mancar: pare qualquer impacto e procure um profissional logo.
         </p>
       )}
       <p className="andamento" role="status">
@@ -101,15 +112,18 @@ export function DiaDetalhe({ dados, data }: { dados: Dados; data: string }) {
       </p>
       {atividade.tipo === 'corda' && (
         <>
-          <SequenciaCorda fase={faseCorda(plano, atividade.semana) as FaseCorda} />
-          <RegistroCorda key={data} dados={dados} data={data} fase={faseCorda(plano, atividade.semana) as FaseCorda} pode={pode} comDor={recente !== null} />
+          {ritmoDaCorda}
+          <SequenciaCorda fase={corda} />
+          <RegistroCorda key={data} dados={dados} data={data} fase={corda} pode={pode} comDor={recente !== null} />
         </>
       )}
+      {cordaAntes && !recente && <CordaAntes dados={dados} data={data} semana={atividade.semana} fase={corda} pode={pode} ritmo={ritmoDaCorda} />}
       {atividade.tipo === 'academia'
         ? (
           <Treino
             dados={dados} data={data} letra={atividade.treino} semana={atividade.semana}
             fase={faseAcademia(plano, atividade.semana) as FaseAcademia}
+            aquecimento={cordaAntes && !recente ? plano.academia.aquecimentoComCorda : plano.academia.aquecimento}
             pode={pode} feitos={feitos} porSeries={porSeries} marca={marca}
           />
         )
@@ -119,9 +133,39 @@ export function DiaDetalhe({ dados, data }: { dados: Dados; data: string }) {
           </section>
         )}
       {pode && <Dor key={`${data}-${chaveDe(atividade)}`} dados={dados} data={data} atividade={atividade} atual={registroDaDor(dados.progresso, data, atividade).registro?.dor ?? null} />}
+      <Caminhada dados={dados} data={data} />
       {troca}
       {atividade.tipo === 'corda' && <ComoFazer id="corda" nome="Corda" />}
     </div>
+  );
+}
+
+/** A corda curta do dia de academia. Tem marcação própria e não conta como exercício do treino. */
+function CordaAntes({ dados, data, semana, fase, pode, ritmo }: {
+  dados: Dados; data: string; semana: number; fase: FaseCorda; pode: boolean; ritmo: ReactNode;
+}) {
+  const doDia = (lista: { data: string; excluido?: true }[]) => lista.some((r) => r.data === data && !r.excluido);
+  const comSessao = doDia(dados.progresso.cordas);
+  const curta: FaseCorda = { ...fase, repeticoes: [fase.antesDoTreino, fase.antesDoTreino] };
+  return (
+    <>
+      {ritmo}
+      <section className="bloco corda">
+        <h3>Corda antes do treino, {fase.antesDoTreino} vezes</h3>
+        <Intervalos fase={curta} />
+        <p>Marche no lugar por 2 min antes de pular. Se preferir, deixe a corda para depois do treino, mas faça só uma vez.</p>
+        {pode && !comSessao && (
+          <label className="marca-feito">
+            <input
+              type="checkbox" checked={doDia(dados.progresso.feitos.filter((f) => f.tipo === 'corda'))}
+              onChange={() => dados.marcar(data, { semana, tipo: 'corda' })}
+            />
+            <b>Fiz a corda</b>
+          </label>
+        )}
+      </section>
+      <RegistroCorda key={data} dados={dados} data={data} fase={curta} pode={pode} comDor={false} />
+    </>
   );
 }
 

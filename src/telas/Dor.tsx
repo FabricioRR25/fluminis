@@ -35,6 +35,7 @@ export function Dor({ dados, data, atividade, atual }: { dados: Dados; data: str
       }}
     >
       <Urgencia />
+      <p>Anote dor em articulação, osso ou tendão. Músculo dolorido por um ou dois dias depois do treino é comum e não precisa entrar aqui.</p>
       <div className="campo">
         <label htmlFor="local-da-dor">Onde dói?</label>
         <input id="local-da-dor" autoComplete="off" maxLength={60} value={local} onChange={(e) => { setErro(''); setLocal(e.target.value); }} />

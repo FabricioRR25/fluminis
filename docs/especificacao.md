@@ -35,7 +35,7 @@ Alternativas descartadas: só arquivo no aparelho (PC e celular ficariam diferen
 - Dia de academia: exercícios na ordem, séries, faixa de repetições, descanso e a última carga usada
 - Registro da série com carga e repetições já preenchidas pela última vez, botões grandes de mais e menos e cronômetro de descanso
 - Exercícios do bloco "dupla" aparecem juntos, com descanso só depois dos dois
-- Dia de corda: mostra a sequência (aquecer, pular e descansar, caminhar), como fazer e abre o cronômetro. Quando um dia não pode ser marcado, explica o motivo no lugar da caixa. Domingo: mostra descanso
+- Dia de corda: mostra a sequência (aquecer, pular e descansar, voltar à calma), como fazer e abre o cronômetro. Quando um dia não pode ser marcado, explica o motivo no lugar da caixa. Domingo: mostra descanso
 - Marcar cada exercício como feito; corda e caminhada têm uma marcação só. Tocar de novo desmarca
 - Dá para trocar a atividade do dia ou registrar em outra data
 - Botão "Senti dor": pede local e nível, de 1 a 10
@@ -61,6 +61,7 @@ Alternativas descartadas: só arquivo no aparelho (PC e celular ficariam diferen
 - Tela ligada durante o treino (Wake Lock, quando disponível)
 - O tempo é calculado pelo relógio, não por contagem de ticks, para não atrasar em segundo plano
 - Pausar, encerrar antes e salvar os intervalos realmente feitos
+- A fase vem de `semanaDaCorda`, calculada pelos registros de corda e dor, sem gravar nada; os dias futuros supõem o plano seguido. No dia com `aquecerComCorda`, aparece antes do treino um bloco com `antesDoTreino` repetições e marcação própria, que não conta como exercício
 - Na fase com 4 a 5 repetições, a pessoa escolhe; com dor registrada nos últimos 7 dias, vale o mínimo
 - A sessão em andamento fica só no aparelho e continua se a página recarregar. O último descanso conta no tempo total
 - Em dia que ainda não chegou, abre como teste e não salva
@@ -71,7 +72,8 @@ Alternativas descartadas: só arquivo no aparelho (PC e celular ficariam diferen
 - Anotar, corrigir e excluir peso e cintura, uma medida por dia. O `id` criado no site é `peso-<data>` ou `cintura-<data>`
 - Evolução por exercício: a maior carga do dia ou, sem carga, os segundos ou as repetições
 - Cargas para aumentar, iguais às do resumo. Com dor nos últimos 7 dias, nenhuma
-- Cumprimento da semana: academia, corda e caminhada
+- Cumprimento da semana: academia, corda e minutos de caminhada
+- A caminhada tem meta semanal (`caminhadaMin` da fase da corda) e é somada em blocos em qualquer dia, sem trocar a atividade. Um registro por dia, com `id` `caminhada-<data>`
 - Alertas de `resumoDaSemana`
 
 ### Ajustes
@@ -116,10 +118,12 @@ Alternativas descartadas: só arquivo no aparelho (PC e celular ficariam diferen
 
 | Situação | O que acontece |
 |---|---|
-| Todas as séries no topo da faixa, mesma carga, sem dor | Sugerir de 2 a 5% a mais |
-| O próximo peso disponível passa de 5% (comum em halteres) | Fazer mais repetições antes de subir |
-| Metade ou mais dos exercícios principais sem evolução em 2 semanas | Voltar para 2 dias de corda |
-| Dor registrada na semana | Trocar corda por caminhada ou bicicleta; não aumentar carga |
+| Todas as séries no topo da faixa, mesma carga, sem dor | Sugerir de 2 a 5% a mais; até 10% nos exercícios com `aumentoMaxPct` |
+| O próximo peso disponível passa de 5% (comum em halteres) | Chegar a 2 repetições acima do topo em todas as séries; aí o limite passa a 10% |
+| Metade ou mais dos exercícios principais sem evolução em 3 semanas, comparadas às 3 anteriores | Conferir sono, faltas e dor; tirar a corda de um dos dias de academia só se a maioria for de perna; depois, semana leve |
+| Semana com menos dias de corda que `diasParaAvancar` | Repetir a semana da progressão |
+| Dor, ou 2 semanas sem pular (de novo com 4) | Voltar uma fase da corda |
+| Dor registrada na semana | Não pular corda, com caminhada ou bicicleta como opção; não aumentar carga |
 | Perda acima de 1 kg por semana depois da semana 4 | Sugerir conversa com médico ou nutricionista |
 
 ## Visual

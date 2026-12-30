@@ -15,12 +15,14 @@ Projetos gratuitos podem ser pausados após um período sem uso. Os registros fe
 ## 2. GitHub Pages
 1. Confirme que o repositório pode ser público: no plano gratuito do GitHub, o Pages exige isso.
 2. Antes do primeiro envio, verifique que `git ls-files` não lista `dados/progresso.json` nem `.env.local`.
-3. Crie o fluxo do GitHub Actions que testa, gera e publica `dist/`, com as versões atuais das ações oficiais.
+3. O fluxo está em `.github/workflows/publicar.yml`: a cada envio para `master`, testa, gera e publica `dist/`.
 4. Cadastre `VITE_SUPABASE_URL` e `VITE_SUPABASE_CHAVE_PUBLICA` como variáveis do repositório.
 5. Em **Settings > Pages**, escolha GitHub Actions como origem.
 6. No Supabase, informe o endereço publicado como URL do site.
 
-O endereço fica em uma subpasta (`usuario.github.io/repositorio/`). Configure `base` no Vite e use rotas com `#`, porque o Pages não redireciona endereços internos.
+O endereço fica em uma subpasta (`usuario.github.io/repositorio/`). O `base` relativo do Vite funciona em qualquer subpasta, e as rotas usam `#`, porque o Pages não redireciona endereços internos.
+
+Para abrir sem internet, `scripts/sem-internet.mjs` gera um `sw.js` que guarda o site inteiro no aparelho. A versão nova é baixada em segundo plano e aparece na abertura seguinte; os registros ficam no IndexedDB e não são tocados.
 
 ## 3. Conferência
 - `dist/` não contém `progresso.json` nem chave secreta.

@@ -8,6 +8,7 @@ import type { Dados } from './estado';
 import { Calendario } from './telas/Calendario';
 import { Progresso } from './telas/Progresso';
 import { Ajustes } from './telas/Ajustes';
+import { textoDaSincronizacao } from './conta';
 
 const ABAS: { id: string; nome: string; Tela: (p: { dados: Dados }) => ReactNode; icone: string }[] = [
   { id: 'hoje', nome: 'Hoje', Tela: Hoje, icone: 'M2 12h3M19 12h3M5 7v10M8 5v14M16 5v14M19 7v10M8 12h8' },
@@ -48,6 +49,8 @@ export function App() {
       </nav>
       <main>
         {erro && <p className="erro" role="alert">{erro}</p>}
+        {/* Em Ajustes, a seção da conta já mostra o estado. */}
+        {dados?.conta.email && aba.id !== 'ajustes' && <p className="sincronia">{textoDaSincronizacao(dados.conta)}</p>}
         {dados && <aba.Tela dados={dados} />}
       </main>
       {dados && <Descanso dados={dados} />}

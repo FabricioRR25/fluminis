@@ -13,7 +13,7 @@ interface Carga { exercicio: string; nome: string; kgAtual: number; deKg: number
 interface Resumo {
   semana: number; de: string; ate: string; fase: string;
   academia: { feitos: number; meta: number }; corda: { feitos: number; meta: number };
-  caminhadaMin: number; caminhadasSemTempo: number; cargas: Carga[]; alertas: string[];
+  caminhadaMin: number; caminhadaMeta: number; caminhadasSemTempo: number; cargas: Carga[]; alertas: string[];
 }
 
 export function Progresso({ dados }: { dados: Dados }) {
@@ -41,7 +41,7 @@ export function Progresso({ dados }: { dados: Dados }) {
 
 function Semana({ resumo: r }: { resumo: Resumo }) {
   const caminhada = [
-    (r.caminhadaMin > 0 || !r.caminhadasSemTempo) && `${r.caminhadaMin} min`,
+    (r.caminhadaMeta > 0 || r.caminhadaMin > 0) && `${r.caminhadaMin}${r.caminhadaMeta ? ` de ${r.caminhadaMeta}` : ''} min`,
     r.caminhadasSemTempo > 0 && `${r.caminhadasSemTempo} ${r.caminhadasSemTempo === 1 ? 'marcada' : 'marcadas'}`,
   ].filter(Boolean).join(' e ');
   const vazia = !r.academia.feitos && !r.corda.feitos && !r.caminhadaMin && !r.caminhadasSemTempo;
@@ -56,7 +56,7 @@ function Semana({ resumo: r }: { resumo: Resumo }) {
             <dd className="partes" aria-hidden="true">{Array.from({ length: Math.max(meta, feitos) }, (_, i) => <i key={i} className={i < feitos ? 'cheia' : undefined} />)}</dd>
           </div>
         ))}
-        <div><dt>Caminhada</dt><dd>{caminhada}</dd></div>
+        {caminhada && <div><dt>Caminhada</dt><dd>{caminhada}</dd></div>}
       </dl>
       {vazia && <p>Registre as séries, use o cronômetro de corda ou marque o que fez em <a href="#hoje">Hoje</a>.</p>}
     </section>

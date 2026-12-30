@@ -1443,226 +1443,204 @@
  ],
  "cordas": [
   {
-   "id": "corda-2027-01-05",
-   "data": "2027-01-05",
-   "repeticoes": 6,
+   "id": "corda-2027-01-04",
+   "data": "2027-01-04",
+   "repeticoes": 3,
    "pularS": 20,
    "descansarS": 40,
-   "atualizadoEm": "2027-01-05T21:00:00Z"
+   "atualizadoEm": "2027-01-04T21:00:00Z"
+  },
+  {
+   "id": "corda-2027-01-06",
+   "data": "2027-01-06",
+   "repeticoes": 3,
+   "pularS": 20,
+   "descansarS": 40,
+   "atualizadoEm": "2027-01-06T21:00:00Z"
   },
   {
    "id": "corda-2027-01-07",
    "data": "2027-01-07",
-   "repeticoes": 6,
+   "repeticoes": 4,
    "pularS": 20,
    "descansarS": 40,
    "atualizadoEm": "2027-01-07T21:00:00Z"
   },
   {
-   "id": "corda-2027-01-12",
-   "data": "2027-01-12",
-   "repeticoes": 6,
+   "id": "corda-2027-01-09",
+   "data": "2027-01-09",
+   "repeticoes": 4,
    "pularS": 20,
    "descansarS": 40,
-   "atualizadoEm": "2027-01-12T21:00:00Z"
+   "atualizadoEm": "2027-01-09T21:00:00Z"
+  },
+  {
+   "id": "corda-2027-01-11",
+   "data": "2027-01-11",
+   "repeticoes": 3,
+   "pularS": 20,
+   "descansarS": 40,
+   "atualizadoEm": "2027-01-11T21:00:00Z"
+  },
+  {
+   "id": "corda-2027-01-13",
+   "data": "2027-01-13",
+   "repeticoes": 3,
+   "pularS": 20,
+   "descansarS": 40,
+   "atualizadoEm": "2027-01-13T21:00:00Z"
   },
   {
    "id": "corda-2027-01-14",
    "data": "2027-01-14",
-   "repeticoes": 6,
+   "repeticoes": 4,
    "pularS": 20,
    "descansarS": 40,
    "atualizadoEm": "2027-01-14T21:00:00Z"
   },
   {
-   "id": "corda-2027-01-19",
-   "data": "2027-01-19",
-   "repeticoes": 8,
+   "id": "corda-2027-01-16",
+   "data": "2027-01-16",
+   "repeticoes": 4,
    "pularS": 20,
    "descansarS": 40,
-   "atualizadoEm": "2027-01-19T21:00:00Z"
+   "atualizadoEm": "2027-01-16T21:00:00Z"
+  },
+  {
+   "id": "corda-2027-01-18",
+   "data": "2027-01-18",
+   "repeticoes": 3,
+   "pularS": 20,
+   "descansarS": 40,
+   "atualizadoEm": "2027-01-18T21:00:00Z"
+  },
+  {
+   "id": "corda-2027-01-20",
+   "data": "2027-01-20",
+   "repeticoes": 3,
+   "pularS": 20,
+   "descansarS": 40,
+   "atualizadoEm": "2027-01-20T21:00:00Z"
   },
   {
    "id": "corda-2027-01-21",
    "data": "2027-01-21",
-   "repeticoes": 8,
+   "repeticoes": 5,
    "pularS": 20,
    "descansarS": 40,
    "atualizadoEm": "2027-01-21T21:00:00Z"
   },
   {
-   "id": "corda-2027-01-26",
-   "data": "2027-01-26",
-   "repeticoes": 8,
+   "id": "corda-2027-01-23",
+   "data": "2027-01-23",
+   "repeticoes": 5,
    "pularS": 20,
    "descansarS": 40,
-   "atualizadoEm": "2027-01-26T21:00:00Z"
+   "atualizadoEm": "2027-01-23T21:00:00Z"
+  },
+  {
+   "id": "corda-2027-01-25",
+   "data": "2027-01-25",
+   "repeticoes": 3,
+   "pularS": 20,
+   "descansarS": 40,
+   "atualizadoEm": "2027-01-25T21:00:00Z"
+  },
+  {
+   "id": "corda-2027-01-27",
+   "data": "2027-01-27",
+   "repeticoes": 3,
+   "pularS": 20,
+   "descansarS": 40,
+   "atualizadoEm": "2027-01-27T21:00:00Z"
   },
   {
    "id": "corda-2027-01-28",
    "data": "2027-01-28",
-   "repeticoes": 8,
+   "repeticoes": 5,
    "pularS": 20,
    "descansarS": 40,
    "atualizadoEm": "2027-01-28T21:00:00Z"
   },
   {
-   "id": "corda-2027-02-02",
-   "data": "2027-02-02",
-   "repeticoes": 10,
-   "pularS": 30,
-   "descansarS": 30,
-   "atualizadoEm": "2027-02-02T21:00:00Z"
+   "id": "corda-2027-01-30",
+   "data": "2027-01-30",
+   "repeticoes": 5,
+   "pularS": 20,
+   "descansarS": 40,
+   "atualizadoEm": "2027-01-30T21:00:00Z"
+  },
+  {
+   "id": "corda-2027-02-01",
+   "data": "2027-02-01",
+   "repeticoes": 3,
+   "pularS": 20,
+   "descansarS": 40,
+   "atualizadoEm": "2027-02-01T21:00:00Z"
+  },
+  {
+   "id": "corda-2027-02-03",
+   "data": "2027-02-03",
+   "repeticoes": 3,
+   "pularS": 20,
+   "descansarS": 40,
+   "atualizadoEm": "2027-02-03T21:00:00Z"
   },
   {
    "id": "corda-2027-02-04",
    "data": "2027-02-04",
-   "repeticoes": 10,
-   "pularS": 30,
-   "descansarS": 30,
+   "repeticoes": 5,
+   "pularS": 20,
+   "descansarS": 40,
    "atualizadoEm": "2027-02-04T21:00:00Z"
   },
   {
    "id": "corda-2027-02-06",
    "data": "2027-02-06",
-   "repeticoes": 10,
-   "pularS": 30,
-   "descansarS": 30,
+   "repeticoes": 5,
+   "pularS": 20,
+   "descansarS": 40,
    "atualizadoEm": "2027-02-06T21:00:00Z"
   },
   {
-   "id": "corda-2027-02-09",
-   "data": "2027-02-09",
-   "repeticoes": 10,
-   "pularS": 30,
-   "descansarS": 30,
-   "atualizadoEm": "2027-02-09T21:00:00Z"
+   "id": "corda-2027-02-08",
+   "data": "2027-02-08",
+   "repeticoes": 3,
+   "pularS": 20,
+   "descansarS": 40,
+   "atualizadoEm": "2027-02-08T21:00:00Z"
+  },
+  {
+   "id": "corda-2027-02-10",
+   "data": "2027-02-10",
+   "repeticoes": 3,
+   "pularS": 20,
+   "descansarS": 40,
+   "atualizadoEm": "2027-02-10T21:00:00Z"
   },
   {
    "id": "corda-2027-02-11",
    "data": "2027-02-11",
-   "repeticoes": 10,
-   "pularS": 30,
-   "descansarS": 30,
+   "repeticoes": 5,
+   "pularS": 20,
+   "descansarS": 40,
    "atualizadoEm": "2027-02-11T21:00:00Z"
   },
   {
    "id": "corda-2027-02-13",
    "data": "2027-02-13",
-   "repeticoes": 10,
-   "pularS": 30,
-   "descansarS": 30,
+   "repeticoes": 5,
+   "pularS": 20,
+   "descansarS": 40,
    "atualizadoEm": "2027-02-13T21:00:00Z"
   }
  ],
  "caminhadas": [
   {
-   "id": "caminhada-2027-01-05",
-   "data": "2027-01-05",
-   "minutos": 15,
-   "atualizadoEm": "2027-01-05T21:00:00Z"
-  },
-  {
-   "id": "caminhada-2027-01-07",
-   "data": "2027-01-07",
-   "minutos": 15,
-   "atualizadoEm": "2027-01-07T21:00:00Z"
-  },
-  {
-   "id": "caminhada-2027-01-09",
-   "data": "2027-01-09",
+   "id": "caminhada-2027-01-17",
+   "data": "2027-01-17",
    "minutos": 30,
-   "atualizadoEm": "2027-01-09T21:00:00Z"
-  },
-  {
-   "id": "caminhada-2027-01-12",
-   "data": "2027-01-12",
-   "minutos": 15,
-   "atualizadoEm": "2027-01-12T21:00:00Z"
-  },
-  {
-   "id": "caminhada-2027-01-14",
-   "data": "2027-01-14",
-   "minutos": 15,
-   "atualizadoEm": "2027-01-14T21:00:00Z"
-  },
-  {
-   "id": "caminhada-2027-01-16",
-   "data": "2027-01-16",
-   "minutos": 30,
-   "atualizadoEm": "2027-01-16T21:00:00Z"
-  },
-  {
-   "id": "caminhada-2027-01-19",
-   "data": "2027-01-19",
-   "minutos": 15,
-   "atualizadoEm": "2027-01-19T21:00:00Z"
-  },
-  {
-   "id": "caminhada-2027-01-21",
-   "data": "2027-01-21",
-   "minutos": 15,
-   "atualizadoEm": "2027-01-21T21:00:00Z"
-  },
-  {
-   "id": "caminhada-2027-01-23",
-   "data": "2027-01-23",
-   "minutos": 30,
-   "atualizadoEm": "2027-01-23T21:00:00Z"
-  },
-  {
-   "id": "caminhada-2027-01-26",
-   "data": "2027-01-26",
-   "minutos": 15,
-   "atualizadoEm": "2027-01-26T21:00:00Z"
-  },
-  {
-   "id": "caminhada-2027-01-28",
-   "data": "2027-01-28",
-   "minutos": 15,
-   "atualizadoEm": "2027-01-28T21:00:00Z"
-  },
-  {
-   "id": "caminhada-2027-01-30",
-   "data": "2027-01-30",
-   "minutos": 30,
-   "atualizadoEm": "2027-01-30T21:00:00Z"
-  },
-  {
-   "id": "caminhada-2027-02-02",
-   "data": "2027-02-02",
-   "minutos": 15,
-   "atualizadoEm": "2027-02-02T21:00:00Z"
-  },
-  {
-   "id": "caminhada-2027-02-04",
-   "data": "2027-02-04",
-   "minutos": 15,
-   "atualizadoEm": "2027-02-04T21:00:00Z"
-  },
-  {
-   "id": "caminhada-2027-02-06",
-   "data": "2027-02-06",
-   "minutos": 15,
-   "atualizadoEm": "2027-02-06T21:00:00Z"
-  },
-  {
-   "id": "caminhada-2027-02-09",
-   "data": "2027-02-09",
-   "minutos": 15,
-   "atualizadoEm": "2027-02-09T21:00:00Z"
-  },
-  {
-   "id": "caminhada-2027-02-11",
-   "data": "2027-02-11",
-   "minutos": 15,
-   "atualizadoEm": "2027-02-11T21:00:00Z"
-  },
-  {
-   "id": "caminhada-2027-02-13",
-   "data": "2027-02-13",
-   "minutos": 15,
-   "atualizadoEm": "2027-02-13T21:00:00Z"
+   "atualizadoEm": "2027-01-17T21:00:00Z"
   }
  ]
 }

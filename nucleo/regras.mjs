@@ -31,13 +31,13 @@ const naFase = (fases, semana) =>
 export const faseAcademia = (plano, semana) => naFase(plano.academia.fases, semana);
 export const faseCorda = (plano, semana) => naFase(plano.corda.fases, semana);
 
+/** Séries, repetições e descanso do exercício, com a exceção da fase quando houver. */
+export const alvoDoExercicio = (fase, exercicio) => ({ ...fase.blocos[exercicio.bloco], ...fase.excecoes?.[exercicio.id] });
+
 export function atividadeDoDia(plano, dataInicio, data) {
   const semana = semanaDoPrograma(dataInicio, data);
   if (semana === 0) return null;
-  const regra = plano.semana[DIAS[new Date(emMs(data)).getUTCDay()]];
-  if (regra.aPartirDaSemana && semana < regra.aPartirDaSemana) return { semana, ...regra.antes };
-  const { aPartirDaSemana, antes, ...atividade } = regra;
-  return { semana, ...atividade };
+  return { semana, ...plano.semana[DIAS[new Date(emMs(data)).getUTCDay()]] };
 }
 
 export function exercicios(plano) {
@@ -47,6 +47,45 @@ export function exercicios(plano) {
 export const ativos = (lista) => lista.filter((r) => !r.excluido);
 const porData = (a, b) => a.data.localeCompare(b.data);
 const noPeriodo = (lista, de, ate) => ativos(lista).filter((r) => r.data >= de && r.data <= ate);
+
+const comDor = (progresso) => ['treinos', 'cordas', 'feitos'].flatMap((nome) => ativos(progresso[nome] ?? [])).filter((r) => r.dor);
+
+/**
+ * Em que semana da progressão da corda a pessoa está. Refaz o caminho pelos registros, sem guardar nada:
+ * avança com os dias mínimos e sem dor, repete quando faltam dias e volta uma fase depois de dor,
+ * de 2 semanas parada e de novo com 4. De `hoje` em diante, supõe o plano seguido.
+ */
+export function semanaDaCorda(plano, progresso, data, hoje = data) {
+  const { dataInicio } = progresso.perfil;
+  const total = semanaDoPrograma(dataInicio, data);
+  if (total < 2) return total;
+  const { fases, diasParaAvancar } = plano.corda;
+  const dias = new Map();
+  const pulos = [...ativos(progresso.cordas), ...ativos(progresso.feitos ?? []).filter((f) => f.tipo === 'corda')];
+  for (const r of pulos) {
+    const s = semanaDoPrograma(dataInicio, r.data);
+    dias.set(s, (dias.get(s) ?? new Set()).add(r.data));
+  }
+  const dores = new Set(comDor(progresso).map((r) => semanaDoPrograma(dataInicio, r.data)));
+  const emCurso = semanaDoPrograma(dataInicio, hoje);
+  const voltar = (s) => fases[Math.max(0, fases.indexOf(faseCorda(plano, s)) - 1)].daSemana;
+
+  let atual = 1;
+  let paradas = 0;
+  for (let s = 1; s < total; s++) {
+    const pulou = dias.get(s)?.size ?? 0;
+    paradas = pulou || s >= emCurso ? 0 : paradas + 1;
+    if (dores.has(s)) {
+      // Dor que continua sem pular segura a fase, mas não derruba outra.
+      if (pulou || !dores.has(s - 1)) atual = voltar(atual);
+    } else if (paradas === 2 || paradas === 4) {
+      atual = voltar(atual);
+    } else if (pulou >= diasParaAvancar || s >= emCurso) {
+      atual += 1;
+    }
+  }
+  return atual;
+}
 
 export const idFeito = (data, tipo) => `feito-${data}-${tipo}`;
 
@@ -73,16 +112,19 @@ function atividadeEfetiva(plano, progresso, data, escolha) {
   const prevista = atividadeDoDia(plano, progresso.perfil.dataInicio, data);
   if (!prevista) return null;
   const { semana } = prevista;
-  if (escolha) return { semana, ...escolha };
+  const igual = (a) => a.tipo === prevista.tipo && a.treino === prevista.treino;
+  if (escolha) return igual(escolha) ? prevista : { semana, ...escolha };
   const doDia = (nome) => noPeriodo(progresso[nome] ?? [], data, data);
   const marcas = doDia('feitos');
   const feitas = [
     ...[...doDia('treinos'), ...marcas.filter((f) => f.tipo === 'academia')].map((r) => ({ tipo: 'academia', treino: r.treino })),
     ...[...doDia('cordas'), ...marcas.filter((f) => f.tipo === 'corda')].map(() => ({ tipo: 'corda' })),
-    ...[...doDia('caminhadas'), ...marcas.filter((f) => f.tipo === 'caminhada')].map(() => ({ tipo: 'caminhada' })),
+    // Minutos de caminhada somam à semana e convivem com o treino; só a marcação diz que houve troca.
+    ...marcas.filter((f) => f.tipo === 'caminhada').map(() => ({ tipo: 'caminhada' })),
   ];
-  if (!feitas.length || feitas.some((f) => f.tipo === prevista.tipo && f.treino === prevista.treino)) return prevista;
-  return { semana, ...feitas[0] };
+  // A corda de aquecimento não quer dizer que o treino foi trocado.
+  const outra = feitas.find((f) => !(prevista.aquecerComCorda && f.tipo === 'corda'));
+  return !outra || feitas.some(igual) ? prevista : { semana, ...outra };
 }
 
 /** O previsto e o que já foi feito no dia, por marcação ou por registro completo. */
@@ -144,8 +186,7 @@ export function definirDor(registro, dor, agora) {
 
 /** A dor mais recente nos 7 dias que terminam na data. */
 export function dorRecente(progresso, data) {
-  return ['treinos', 'cordas', 'feitos'].flatMap((nome) => noPeriodo(progresso[nome] ?? [], somarDias(data, -6), data))
-    .filter((r) => r.dor).sort(porData).at(-1) ?? null;
+  return noPeriodo(comDor(progresso), somarDias(data, -6), data).sort(porData).at(-1) ?? null;
 }
 
 /** O que vem depois de uma série. Na dupla, faz os dois exercícios antes de descansar. */
@@ -183,7 +224,7 @@ export function valoresDaSerie(plano, exercicioId, semana, seriesDeHoje, ultima)
   if (exercicio.medida === 'segundos') return { segundos: anterior?.segundos ?? deHoje?.segundos ?? exercicio.segundosMin };
   return {
     kg: (deHoje ? deHoje.kg : anterior?.kg) ?? null,
-    reps: anterior?.reps ?? deHoje?.reps ?? faseAcademia(plano, semana).blocos[exercicio.bloco].repsMin,
+    reps: anterior?.reps ?? deHoje?.reps ?? alvoDoExercicio(faseAcademia(plano, semana), exercicio).repsMin,
   };
 }
 
@@ -212,7 +253,7 @@ export function sugestaoDeCarga(plano, treinos, exercicioId, semana) {
     .findLast((t) => t.series.some((s) => s.exercicio === exercicioId && s.kg > 0));
   if (!ultimo) return null;
   const series = ultimo.series.filter((s) => s.exercicio === exercicioId && s.kg > 0);
-  const alvo = fase.blocos[exercicio.bloco];
+  const alvo = alvoDoExercicio(fase, exercicio);
   const kg = Math.max(...series.map((s) => s.kg));
   const base = { exercicio: exercicioId, nome: exercicio.nome, kgAtual: kg };
   if (ultimo.dor) return { ...base, acao: 'manter', motivo: 'houve dor no último treino' };
@@ -221,12 +262,16 @@ export function sugestaoDeCarga(plano, treinos, exercicioId, semana) {
   if (!completo) {
     return { ...base, acao: 'manter', motivo: `falta chegar a ${alvo.series}x${alvo.repsMax}` };
   }
-  const { aumentoMinPct, aumentoMaxPct } = plano.academia.progressao;
+  const { aumentoMinPct, aumentoMaxPct, repsAlemDoTopo, aumentoMaxComSobraPct } = plano.academia.progressao;
+  // Passar do topo em todas as séries acontece ao mudar de fase e quando falta um peso intermediário.
+  const repsComSobra = alvo.repsMax + repsAlemDoTopo;
+  const comSobra = series.every((s) => s.reps >= repsComSobra);
+  const maximo = Math.max(exercicio.aumentoMaxPct ?? aumentoMaxPct, comSobra ? aumentoMaxComSobraPct : 0);
   const arredondar = (n) => Math.round(n * 10) / 10;
   return {
-    ...base, acao: 'aumentar',
+    ...base, acao: 'aumentar', comSobra, repsComSobra,
     deKg: arredondar(kg * (1 + aumentoMinPct / 100)),
-    ateKg: arredondar(kg * (1 + aumentoMaxPct / 100)),
+    ateKg: arredondar(kg * (1 + maximo / 100)),
   };
 }
 
@@ -243,21 +288,23 @@ function melhorMarca(treinos, exercicioId) {
   return melhor;
 }
 
-/** Exercícios principais sem evolução nas últimas 2 semanas, comparadas às 2 anteriores. */
+/** Exercícios principais sem evolução nas últimas 3 semanas, comparadas às 3 anteriores. Pede 2 treinos em cada período. */
 export function estagnacao(plano, treinos, hoje) {
-  const recentes = noPeriodo(treinos, somarDias(hoje, -13), hoje);
-  const anteriores = noPeriodo(treinos, somarDias(hoje, -27), somarDias(hoje, -14));
+  const recentes = noPeriodo(treinos, somarDias(hoje, -20), hoje);
+  const anteriores = noPeriodo(treinos, somarDias(hoje, -41), somarDias(hoje, -21));
   const avaliados = [];
   for (const e of exercicios(plano).filter((x) => x.bloco === 'principal')) {
-    const vezes = recentes.filter((t) => t.series.some((s) => s.exercicio === e.id && s.kg > 0)).length;
+    const vezes = (lista) => lista.filter((t) => t.series.some((s) => s.exercicio === e.id && s.kg > 0)).length;
     const agora = melhorMarca(recentes, e.id);
     const antes = melhorMarca(anteriores, e.id);
-    if (vezes < 2 || !agora || !antes) continue;
+    if (vezes(recentes) < 2 || vezes(anteriores) < 2) continue;
     const evoluiu = agora.kg > antes.kg || (agora.kg === antes.kg && agora.reps > antes.reps);
-    avaliados.push({ nome: e.nome, evoluiu });
+    avaliados.push({ nome: e.nome, perna: e.perna === true, evoluiu });
   }
-  const parados = avaliados.filter((a) => !a.evoluiu).map((a) => a.nome);
-  return { avaliados: avaliados.length, parados, estagnado: avaliados.length >= 2 && parados.length * 2 >= avaliados.length };
+  const semEvoluir = avaliados.filter((a) => !a.evoluiu);
+  const parados = semEvoluir.map((a) => a.nome);
+  const maioriaDePerna = semEvoluir.filter((a) => a.perna).length * 2 > semEvoluir.length;
+  return { avaliados: avaliados.length, parados, maioriaDePerna, estagnado: avaliados.length >= 2 && parados.length * 2 >= avaliados.length };
 }
 
 /** Reta de tendência do peso (regressão linear), com as pontas. Exige 3 pesagens em pelo menos 14 dias. */
@@ -313,6 +360,25 @@ export function salvarMedida(lista, colecao, data, valor, agora) {
   return { id: `${nome}-${data}`, data, ...atual, [campo]: valor, atualizadoEm: agora };
 }
 
+/** Um registro por dia, que cresce ou diminui. Devolve null quando não há o que tirar. */
+export function somarCaminhada(lista, data, minutos, agora) {
+  const atual = ativos(lista).find((c) => c.data === data);
+  if (!atual && minutos <= 0) return null;
+  const total = Math.min(600, (atual?.minutos ?? 0) + minutos);
+  const base = { id: `caminhada-${data}`, data, ...atual, atualizadoEm: agora };
+  return total > 0 ? { ...base, minutos: total } : { ...base, excluido: true };
+}
+
+/** Minutos de caminhada na semana (segunda a domingo) e no dia. */
+export function minutosDeCaminhada(progresso, data) {
+  const somar = (lista) => lista.reduce((n, c) => n + c.minutos, 0);
+  const segunda = segundaDaSemana(data);
+  return {
+    semana: somar(noPeriodo(progresso.caminhadas, segunda, somarDias(segunda, 6))),
+    dia: somar(noPeriodo(progresso.caminhadas, data, data)),
+  };
+}
+
 export function resumoDaSemana(plano, progresso, hoje) {
   const { dataInicio } = progresso.perfil;
   const semana = semanaDoPrograma(dataInicio, hoje);
@@ -323,7 +389,8 @@ export function resumoDaSemana(plano, progresso, hoje) {
   const cordas = noPeriodo(progresso.cordas, de, hoje);
   const caminhadas = noPeriodo(progresso.caminhadas, de, hoje);
   const marcados = (tipo) => noPeriodo(progresso.feitos ?? [], de, hoje).filter((f) => f.tipo === tipo);
-  const corda = faseCorda(plano, semana);
+  const semanaCorda = semanaDaCorda(plano, progresso, hoje);
+  const corda = faseCorda(plano, semanaCorda);
   const pesos = noPeriodo(progresso.pesos, '0000-01-01', hoje).sort(porData);
   const tendencia = tendenciaDePeso(progresso.pesos, hoje);
   const parada = estagnacao(plano, progresso.treinos, hoje);
@@ -331,10 +398,13 @@ export function resumoDaSemana(plano, progresso, hoje) {
   const alertas = [];
   const dores = [...treinos, ...cordas, ...noPeriodo(progresso.feitos ?? [], de, hoje)].filter((r) => r.dor);
   for (const r of dores) {
-    alertas.push(`Dor registrada em ${r.data} (${r.dor.local}, nível ${r.dor.nivel}). Troque a corda por caminhada ou bicicleta e não aumente cargas até melhorar; se persistir, procure um profissional de saúde.`);
+    alertas.push(`Dor registrada em ${r.data} (${r.dor.local}, nível ${r.dor.nivel}). Não pule corda até melhorar; se quiser se mexer, prefira caminhada ou bicicleta. Também não aumente cargas; se persistir, procure um profissional de saúde.`);
   }
-  if (parada.estagnado && corda.diasPorSemana > 2) {
-    alertas.push(`Sem evolução há 2 semanas em: ${parada.parados.join(', ')}. O plano manda voltar para 2 dias de corda.`);
+  if (parada.estagnado) {
+    const { series, reducaoPct } = plano.academia.progressao.semanaLeve;
+    const menosCorda = parada.maioriaDePerna && corda.diasPorSemana > 2
+      ? ' Como a maioria é de perna, tire a corda de um dos dias de academia até voltar a evoluir.' : '';
+    alertas.push(`Sem evolução há 3 semanas em: ${parada.parados.join(', ')}. Confira primeiro sono, faltas e dores.${menosCorda} Se continuar, faça uma semana leve: ${series} séries por exercício, com cerca de ${reducaoPct}% menos carga.`);
   }
   if (tendencia !== null && tendencia < -1 && semana > 4) {
     alertas.push('A perda está acima de 1 kg por semana. Vale conferir a alimentação com médico ou nutricionista.');
@@ -344,8 +414,9 @@ export function resumoDaSemana(plano, progresso, hoje) {
     semana, de, ate: hoje,
     fase: faseAcademia(plano, semana).nome,
     academia: { feitos: diasDistintos([...treinos.filter((t) => t.series.length), ...marcados('academia')]), meta: 3 },
-    corda: { feitos: diasDistintos([...cordas, ...marcados('corda')]), meta: corda.diasPorSemana, fase: corda },
+    corda: { feitos: diasDistintos([...cordas, ...marcados('corda')]), meta: corda.diasPorSemana, fase: corda, semana: semanaCorda },
     caminhadaMin: caminhadas.reduce((n, c) => n + c.minutos, 0),
+    caminhadaMeta: corda.caminhadaMin,
     caminhadasSemTempo: marcados('caminhada').filter((f) => !caminhadas.some((c) => c.data === f.data)).length,
     peso: pesos.length ? { data: pesos.at(-1).data, kg: pesos.at(-1).kg } : null,
     tendenciaKgPorSemana: tendencia,
@@ -409,6 +480,19 @@ export function juntar(local, importado) {
       if (!atual || quando(r) > quando(atual)) mapa.set(r.id, r);
     }
     saida[nome] = [...mapa.values()].sort(porData);
+  }
+  return saida;
+}
+
+/** O que `junto` tem de novo em relação a `base`: serve para gravar no aparelho e para enviar à conta. */
+export function novidades(junto, base) {
+  const saida = perfilMuda(base.perfil, junto.perfil) ? [{ colecao: 'perfil', dados: junto.perfil }] : [];
+  for (const colecao of COLECOES) {
+    const atuais = new Map((base[colecao] ?? []).map((r) => [r.id, r]));
+    for (const dados of junto[colecao] ?? []) {
+      const atual = atuais.get(dados.id);
+      if (!atual || quando(dados) > quando(atual)) saida.push({ colecao, dados });
+    }
   }
   return saida;
 }

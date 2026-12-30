@@ -1,8 +1,9 @@
 import { useEffect, useRef, useState } from 'react';
-import { momentoDaCorda, podeMarcar, sinaisDaCorda } from '../../nucleo/regras.mjs';
+import { atividadeDoDia, momentoDaCorda, podeMarcar, sinaisDaCorda } from '../../nucleo/regras.mjs';
 import { plano } from '../plano';
+import type { Atividade } from '../plano';
 import type { Dados, SessaoCorda } from '../estado';
-import { diaPorExtenso, faixa, minutosESegundos } from '../formato';
+import { diaPorExtenso, minutosESegundos } from '../formato';
 import { agendarSinais, calar, prepararSom, somLigado, vibrar } from '../sinal';
 import type { Sinal } from '../sinal';
 
@@ -97,12 +98,14 @@ function Fim({ dados, sessao, feitos, aoVoltar }: { dados: Dados; sessao: Sessao
   const [falhou, setFalhou] = useState(false);
   const { data, repeticoes } = sessao;
   const podeSalvar = podeMarcar(plano, dados.progresso.perfil.dataInicio, data, dados.hoje, { tipo: 'corda' });
+  const prevista = atividadeDoDia(plano, dados.progresso.perfil.dataInicio, data) as Atividade | null;
+  const antesDoTreino = prevista?.tipo === 'academia' && prevista.aquecerComCorda;
   const fechar = () => dados.definirCorda(null);
   return (
     <>
       <div>
         <h2 role="status">{aoVoltar ? 'Sessão encerrada' : TITULOS.fim}</h2>
-        <p>Agora caminhe de {faixa(plano.corda.caminhadaFinalMin)} min para voltar à calma.</p>
+        <p>{antesDoTreino ? 'Se ainda vai treinar, descanse 2 min e siga para as séries leves do primeiro exercício.' : `Agora volte à calma: ${plano.corda.final}.`}</p>
       </div>
       {podeSalvar
         ? (

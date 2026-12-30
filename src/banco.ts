@@ -1,5 +1,5 @@
 import {
-  acharTreino, alternarFeito, COLECOES, definirDor, idFeito, juntar, novoTreino, podeMarcar, removerSerie, salvarMedida, salvarSerie, validar,
+  acharTreino, alternarFeito, COLECOES, definirDor, idFeito, juntar, novidades, novoTreino, podeMarcar, removerSerie, salvarMedida, salvarSerie, somarCaminhada, validar,
 } from '../nucleo/regras.mjs';
 import { plano } from './plano';
 import type { Atividade, Letra } from './plano';
@@ -49,7 +49,8 @@ export interface Progresso {
 }
 
 // Uma linha por registro, no mesmo formato da tabela do Supabase.
-interface Linha { id: string; colecao: string; dados: unknown }
+// `enviado` é a versão que a conta já tem; diferente da atual, ou ausente, o registro está pendente.
+interface Linha { id: string; colecao: string; dados: unknown; enviado?: string }
 
 const canal = new BroadcastChannel('treino-2027');
 let conexao: Promise<IDBDatabase> | null = null;
@@ -155,6 +156,69 @@ export async function importar(arquivo: Progresso): Promise<string[]> {
   return problemas;
 }
 
+const versao = (dados: unknown) => (dados as { atualizadoEm?: string | null }).atualizadoEm ?? '';
+const pendente = (linha: Linha) => linha.enviado !== versao(linha.dados);
+
+/** Uma transação que começa lendo todas as linhas. */
+async function comLinhas<T>(modo: IDBTransactionMode, usar: (linhas: Linha[], loja: IDBObjectStore) => T): Promise<T> {
+  const banco = await abrir();
+  return new Promise((resolve, reject) => {
+    const transacao = banco.transaction('registros', modo);
+    const loja = transacao.objectStore('registros');
+    const pedido = loja.getAll();
+    let saida: T;
+    pedido.onsuccess = () => { saida = usar(pedido.result, loja); };
+    transacao.oncomplete = () => resolve(saida);
+    transacao.onabort = () => reject(transacao.error);
+  });
+}
+
+export const contarPendentes = () => comLinhas('readonly', (linhas) => linhas.filter(pendente).length);
+export const temDados = () => comLinhas('readonly', (linhas) => linhas.length > 0);
+
+/** Une o que veio da conta ao que está aqui e diz o que falta enviar. Com problemas, nada é gravado. */
+export async function unirComConta(daConta: Linha[]) {
+  const saida = await comLinhas('readwrite', (linhas, loja) => {
+    const local = montar(linhas);
+    const conta = montar(daConta);
+    const junto = juntar(local, conta) as unknown as Progresso;
+    const problemas: string[] = validar(plano, junto);
+    const receber = problemas.length ? [] : novidades(junto, local);
+    for (const { colecao, dados } of receber) {
+      const id = colecao === 'perfil' ? 'perfil' : dados.id;
+      loja.put({ id, colecao, dados, enviado: versao(dados) } satisfies Linha);
+    }
+    const enviar: Linha[] = problemas.length ? [] : novidades(junto, conta).map(({ colecao, dados }) => ({
+      id: colecao === 'perfil' ? 'perfil' : dados.id, colecao, dados,
+    }));
+    const versoes = new Map(COLECOES.flatMap((nome) => junto[nome] as { id: string }[]).map((r) => [r.id, versao(r)]));
+    versoes.set('perfil', versao(junto.perfil));
+    return { problemas, enviar, versoes, recebeu: receber.length > 0, perfilMudou: receber.some((r) => r.colecao === 'perfil') };
+  });
+  if (saida.recebeu) canal.postMessage('mudou');
+  return saida;
+}
+
+/** Marca o que a conta já tem. O que foi alterado durante o envio tem outra versão e continua pendente. */
+export async function marcarEnviados(versoes: Map<string, string>) {
+  const mudou = await comLinhas('readwrite', (linhas, loja) => {
+    const novas = linhas.filter((l) => pendente(l) && versoes.get(l.id) === versao(l.dados));
+    for (const linha of novas) loja.put({ ...linha, enviado: versao(linha.dados) });
+    return novas.length > 0;
+  });
+  if (mudou) canal.postMessage('mudou');
+}
+
+/** Ao trocar de conta, a nova ainda não tem nada do que está aqui. */
+export const esquecerEnvios = () => comLinhas('readwrite', (linhas, loja) => {
+  for (const { enviado, ...linha } of linhas) loja.put(linha);
+});
+
+export async function apagarTudo() {
+  await comLinhas('readwrite', (_, loja) => { loja.clear(); });
+  canal.postMessage('mudou');
+}
+
 export const alternar = (data: string, hoje: string, atividade: Atividade, exercicio: string | null) =>
   alterar((p, agora) => {
     if (!podeMarcar(plano, p.perfil.dataInicio, data, hoje, atividade)) return null;
@@ -176,6 +240,12 @@ export const gravarCorda = (id: string, data: string, { repeticoes, pularS, desc
 
 export const gravarMedida = (colecao: 'pesos' | 'cinturas', data: string, valor: number) =>
   alterar((p, agora) => ({ colecao, dados: salvarMedida(p[colecao], colecao, data, valor, agora) }));
+
+export const gravarCaminhada = (data: string, minutos: number) =>
+  alterar((p, agora) => {
+    const dados = somarCaminhada(p.caminhadas, data, minutos, agora);
+    return dados && { colecao: 'caminhadas', dados };
+  });
 
 export const apagar = (colecao: 'cordas' | 'pesos' | 'cinturas', id: string) =>
   alterar((p, agora) => {

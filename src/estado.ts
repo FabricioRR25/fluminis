@@ -1,7 +1,9 @@
 import { useCallback, useEffect, useState } from 'react';
 import { precisaDeCopia } from '../nucleo/regras.mjs';
-import { alternar, aoMudarEmOutraAba, apagar, apagarSerie, carregar, gravarCorda, gravarDor, gravarMedida, gravarSerie, importar, salvarPerfil } from './banco';
+import { alternar, aoMudarEmOutraAba, apagar, apagarSerie, carregar, contarPendentes, gravarCaminhada, gravarCorda, gravarDor, gravarMedida, gravarSerie, importar, salvarPerfil } from './banco';
 import type { Dor, Intervalos, Perfil, Progresso, Serie } from './banco';
+import { useConta } from './conta';
+import type { Conta } from './conta';
 import type { Atividade, Escolha, Letra } from './plano';
 import { hojeLocal } from './formato';
 
@@ -66,6 +68,7 @@ function baixar(progresso: Progresso, hoje: string) {
 export interface Dados {
   hoje: string;
   progresso: Progresso;
+  conta: Conta;
   marcar: (data: string, atividade: Atividade, exercicio?: string) => void;
   salvarSerie: (data: string, letra: Letra, serie: Serie, indice: number | null) => Promise<boolean>;
   removerSerie: (data: string, letra: Letra, indice: number) => Promise<boolean>;
@@ -78,6 +81,7 @@ export interface Dados {
   definirCorda: (sessao: SessaoCorda | null) => void;
   salvarCorda: (sessao: SessaoCorda, repeticoes: number) => Promise<boolean>;
   salvarMedida: (colecao: 'pesos' | 'cinturas', data: string, valor: number) => Promise<boolean>;
+  somarCaminhada: (data: string, minutos: number) => Promise<boolean>;
   remover: (colecao: 'cordas' | 'pesos' | 'cinturas', id: string) => Promise<boolean>;
   /** Atividades trocadas na tela, por data. */
   trocas: Record<string, Escolha>;
@@ -85,7 +89,7 @@ export interface Dados {
   salvarPerfil: (perfil: Omit<Perfil, 'atualizadoEm'>) => Promise<boolean>;
   exportar: () => Promise<boolean>;
   importar: (arquivo: Progresso) => Promise<string[]>;
-  /** Muda a cada importação. */
+  /** Muda quando o perfil vem de fora: de uma importação ou da conta. */
   perfilImportado: number;
   ultimaCopia: string | null;
   lembrarCopia: boolean;
@@ -94,6 +98,7 @@ export interface Dados {
 export function useDados() {
   const hoje = useHoje();
   const [progresso, setProgresso] = useState<Progresso | null>(null);
+  const [pendentes, setPendentes] = useState(0);
   const [erro, setErro] = useState<string | null>(null);
   const [ultimaCopia, setUltimaCopia] = useState(() => localStorage.getItem(ULTIMA_COPIA));
   const [perfilImportado, setPerfilImportado] = useState(0);
@@ -104,7 +109,9 @@ export function useDados() {
 
   const recarregar = useCallback(async () => {
     try {
-      setProgresso(await carregar());
+      const [lido, faltam] = await Promise.all([carregar(), contarPendentes()]);
+      setProgresso(lido);
+      setPendentes(faltam);
     } catch {
       setErro('Não consegui abrir os dados deste aparelho. Feche a navegação anônima, se estiver usando, e recarregue a página.');
     }
@@ -115,6 +122,11 @@ export function useDados() {
     return aoMudarEmOutraAba(() => void recarregar());
   }, [recarregar]);
 
+  const conta = useConta(pendentes, useCallback(async (perfilMudou: boolean) => {
+    await recarregar();
+    if (perfilMudou) setPerfilImportado((n) => n + 1);
+  }, [recarregar]));
+
   const gravar = async (acao: () => Promise<void>) => {
     try {
       await acao();
@@ -124,12 +136,15 @@ export function useDados() {
       return false;
     }
     await recarregar();
+    // Sem esperar: a falta de internet não pode atrasar nem impedir o registro.
+    void conta.sincronizar();
     return true;
   };
 
   const dados: Dados | null = progresso && {
     hoje,
     progresso,
+    conta,
     marcar: (data, atividade, exercicio) => {
       void gravar(() => alternar(data, hoje, atividade, exercicio ?? null));
     },
@@ -144,6 +159,7 @@ export function useDados() {
     definirCorda,
     salvarCorda: (sessao, repeticoes) => gravar(() => gravarCorda(sessao.id, sessao.data, { ...sessao, repeticoes })),
     salvarMedida: (colecao, data, valor) => gravar(() => gravarMedida(colecao, data, valor)),
+    somarCaminhada: (data, minutos) => gravar(() => gravarCaminhada(data, minutos)),
     remover: (colecao, id) => gravar(() => apagar(colecao, id)),
     trocas,
     trocar: (data, escolha) => definirTrocas({ ...trocas, [data]: escolha }),
@@ -168,7 +184,7 @@ export function useDados() {
     },
     perfilImportado,
     ultimaCopia,
-    lembrarCopia: precisaDeCopia(progresso, ultimaCopia, hoje),
+    lembrarCopia: precisaDeCopia(progresso, ultimaCopia, hoje, conta.email ? 30 : 7),
   };
   return { dados, erro };
 }

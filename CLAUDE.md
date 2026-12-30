@@ -16,6 +16,7 @@ Site pessoal para acompanhar um ano de emagrecimento com academia, corda e camin
 | `dados/progresso.json` | Dados pessoais do usuário; fora do Git |
 | `dados/exemplo.json` | Dados fictícios para testes e telas de demonstração |
 | `nucleo/regras.mjs` | Regras do plano, em funções puras e testadas |
+| `nucleo/nuvem.mjs` | Chamadas ao Supabase; a ordem da sincronização e a sessão ficam em `src/conta.ts` |
 | `src/` | O site: `App.tsx` tem as abas, `telas/` tem uma tela por arquivo |
 
 ## Comandos

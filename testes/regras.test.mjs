@@ -32,19 +32,36 @@ test('dias de corda da agenda batem com a meta de cada fase', () => {
   for (let s = 1; s <= 20; s++) {
     let dias = 0;
     for (let d = 0; d < 7; d++) {
-      if (R.atividadeDoDia(plano, INICIO, R.somarDias(INICIO, (s - 1) * 7 + d)).tipo === 'corda') dias++;
+      const a = R.atividadeDoDia(plano, INICIO, R.somarDias(INICIO, (s - 1) * 7 + d));
+      if (a.tipo === 'corda' || a.aquecerComCorda) dias++;
     }
     assert.equal(dias, R.faseCorda(plano, s).diasPorSemana, `semana ${s}`);
   }
 });
 
-test('sábado é caminhada até a semana 4 e corda depois', () => {
-  assert.equal(R.atividadeDoDia(plano, INICIO, '2027-01-30').tipo, 'caminhada');
-  assert.equal(R.atividadeDoDia(plano, INICIO, '2027-02-06').tipo, 'corda');
+test('corda na segunda, quarta, quinta e sábado: nunca três dias seguidos', () => {
+  const temCorda = (d) => {
+    const a = R.atividadeDoDia(plano, INICIO, R.somarDias(INICIO, d));
+    return a.tipo === 'corda' || a.aquecerComCorda === true;
+  };
+  assert.deepEqual([0, 1, 2, 3, 4, 5, 6].map(temCorda), [true, false, true, true, false, true, false]);
+});
+
+test('corda antes do treino não troca o treino do dia nem conta como exercício', () => {
+  const quarta = '2027-01-06';
+  const p = vazio();
+  p.feitos = [R.alternarFeito(undefined, quarta, { tipo: 'corda' }, null, em)];
+  const ver = (escolha) => R.situacaoDoDia(plano, p, quarta, escolha);
+  assert.deepEqual([ver().atividade.treino, ver().situacao], ['B', 'nada']);
+  assert.equal(ver({ tipo: 'academia', treino: 'B' }).atividade.aquecerComCorda, true);
+  assert.equal(ver({ tipo: 'academia', treino: 'A' }).atividade.aquecerComCorda, undefined);
+  p.treinos = [treino(quarta, 'agachamento', 20, [12], { treino: 'B' })];
+  assert.deepEqual([ver().atividade.treino, ver().situacao], ['B', 'parte']);
+  assert.equal(R.resumoDaSemana(plano, p, quarta).corda.feitos, 1);
 });
 
 test('carga só aumenta com todas as séries no topo da faixa', () => {
-  const s = (reps, extra) => R.sugestaoDeCarga(plano, [treino('2027-02-08', 'leg-press', 100, reps, extra)], 'leg-press', 6);
+  const s = (reps, extra) => R.sugestaoDeCarga(plano, [treino('2027-02-08', 'supino-halteres', 100, reps, extra)], 'supino-halteres', 6);
   assert.deepEqual([s([8, 8, 8]).deKg, s([8, 8, 8]).ateKg], [102, 105]);
   assert.equal(s([8, 8, 7]).acao, 'manter');
   assert.equal(s([8, 8]).acao, 'manter');
@@ -55,12 +72,130 @@ test('na adaptação a faixa é de 10 a 12', () => {
   assert.equal(R.sugestaoDeCarga(plano, [treino('2027-01-04', 'leg-press', 100, [10, 10, 10])], 'leg-press', 1).acao, 'manter');
 });
 
-test('estagnação: mais repetições na mesma carga conta como evolução', () => {
-  const montar = (repsFinais) => ['leg-press', 'supino-halteres'].flatMap((e) => [
-    treino('2027-02-01', e, 50, [6, 6, 6]), treino('2027-02-08', e, 50, [6, 6, 6]),
-    treino('2027-02-15', e, 50, [6, 6, 6]), treino('2027-02-22', e, 50, repsFinais)]);
-  assert.equal(R.estagnacao(plano, montar([6, 6, 6]), '2027-02-28').estagnado, true);
-  assert.equal(R.estagnacao(plano, montar([7, 7, 7]), '2027-02-28').estagnado, false);
+const semanaDe = (n, dia = 0) => R.somarDias(INICIO, (n - 1) * 7 + dia);
+
+test('estagnação compara 3 semanas com as 3 anteriores; mais repetições é evolução', () => {
+  const montar = (repsFinais, faltas = []) => ['leg-press', 'supino-halteres'].flatMap((e) => [6, 7, 8, 9, 10, 11]
+    .filter((s) => !faltas.includes(s)).map((s) => treino(semanaDe(s), e, 50, s === 11 ? repsFinais : [6, 6, 6])));
+  const ver = (...a) => R.estagnacao(plano, montar(...a), semanaDe(11, 6));
+  assert.equal(ver([6, 6, 6]).estagnado, true);
+  assert.equal(ver([7, 7, 7]).estagnado, false);
+  assert.equal(ver([6, 6, 6], [10]).estagnado, true, 'uma falta ainda permite avaliar');
+  assert.equal(ver([6, 6, 6], [9, 10]).avaliados, 0);
+});
+
+test('estagnação só mexe na corda quando a maioria parada é de perna', () => {
+  const alerta = (ids) => {
+    const p = { ...vazio(), treinos: ids.flatMap((e) => [10, 11, 12, 13, 14, 15].map((s) => treino(semanaDe(s), e, 50, [6, 6, 6]))) };
+    p.cordas = sessoes(1, 14);
+    return R.resumoDaSemana(plano, p, semanaDe(15, 6)).alertas.find((a) => a.startsWith('Sem evolução'));
+  };
+  assert.match(alerta(['leg-press', 'agachamento']), /tire a corda de um dos dias/);
+  assert.doesNotMatch(alerta(['supino-halteres', 'puxada-frente']), /corda/);
+  assert.match(alerta(['supino-halteres', 'puxada-frente']), /semana leve: 2 séries/);
+});
+
+test('com sobra no topo, ou em exercício de perna, a carga pode subir até 10%', () => {
+  const s = (id, reps, semana = 5) => R.sugestaoDeCarga(plano, [treino('2027-01-29', id, 100, reps)], id, semana);
+  assert.deepEqual([s('supino-halteres', [12, 12, 12]).ateKg, s('supino-halteres', [12, 12, 12]).comSobra], [110, true]);
+  assert.deepEqual([s('supino-halteres', [10, 10, 9]).ateKg, s('supino-halteres', [10, 10, 9]).comSobra], [105, false]);
+  assert.equal(s('leg-press', [8, 8, 8]).ateKg, 110);
+  assert.equal(s('panturrilha', [15, 15]).ateKg, 105);
+});
+
+test('terra romeno fica em 8 a 10 na fase de força', () => {
+  const s = (reps) => R.sugestaoDeCarga(plano, [treino('2027-02-12', 'terra-romeno', 50, reps)], 'terra-romeno', 7);
+  assert.equal(s([8, 8, 8]).acao, 'manter');
+  assert.equal(s([10, 10, 10]).acao, 'aumentar');
+  assert.equal(R.valoresDaSerie(plano, 'terra-romeno', 5, [], null).reps, 8);
+});
+
+/** Três dias de corda por semana, o mínimo para avançar. */
+function sessoes(de, ate, dias = [0, 2, 3]) {
+  const lista = [];
+  for (let s = de; s <= ate; s++) {
+    for (const d of dias) lista.push({ id: `c-${s}-${d}`, data: semanaDe(s, d), repeticoes: 6, pularS: 20, descansarS: 40, atualizadoEm: em });
+  }
+  return lista;
+}
+const semanaDaCorda = (p, data, hoje) => R.semanaDaCorda(plano, { ...vazio(), ...p }, data, hoje);
+
+test('corda avança uma semana só depois de 3 dias pulados e sem dor', () => {
+  assert.equal(semanaDaCorda({ cordas: sessoes(1, 6) }, semanaDe(7)), 7);
+  assert.equal(semanaDaCorda({ cordas: [...sessoes(1, 3), ...sessoes(4, 4, [0, 2]), ...sessoes(5, 6)] }, semanaDe(7)), 6);
+  assert.equal(semanaDaCorda({}, R.somarDias(INICIO, -1)), 0);
+  const marcas = [0, 2, 3].map((d) => ({ id: `f${d}`, data: semanaDe(1, d), tipo: 'corda', atualizadoEm: em }));
+  assert.equal(semanaDaCorda({ feitos: marcas }, semanaDe(2)), 2, 'marcação também conta');
+});
+
+test('corda volta uma fase depois de dor, e não de novo se a pessoa parou de pular', () => {
+  const dor = (s) => ({ id: `d${s}`, data: semanaDe(s), tipo: 'caminhada', dor: { local: 'canela', nivel: 3 }, atualizadoEm: em });
+  const base = { cordas: sessoes(1, 9), feitos: [dor(9)] };
+  assert.equal(semanaDaCorda({ ...base }, semanaDe(9, 6)), 9, 'a semana em curso não muda no meio');
+  assert.equal(semanaDaCorda({ ...base }, semanaDe(10)), 7);
+  assert.equal(semanaDaCorda({ ...base, feitos: [dor(9), dor(10)] }, semanaDe(11)), 7);
+  assert.equal(semanaDaCorda({ cordas: sessoes(1, 1), feitos: [dor(1)] }, semanaDe(2)), 1);
+});
+
+test('corda volta uma fase com 2 semanas parada e duas com 4', () => {
+  const parada = (n) => semanaDaCorda({ cordas: sessoes(1, 13) }, semanaDe(14 + n));
+  assert.deepEqual([0, 1, 2, 3, 4, 7].map(parada), [14, 14, 11, 11, 9, 9]);
+});
+
+test('dias futuros supõem o plano seguido', () => {
+  const p = { ...vazio(), cordas: sessoes(1, 2) };
+  assert.equal(R.semanaDaCorda(plano, p, semanaDe(11), semanaDe(3)), 11);
+});
+
+test('progressão da corda: sobe pouco por vez, sem saltos no total nem no tempo seguido', () => {
+  const { fases } = plano.corda;
+  const minutos = (f, i = 0) => ((2 * f.antesDoTreino + 2 * f.repeticoes[i]) * f.pularS) / 60;
+  assert.ok(minutos(fases[0]) <= 5);
+  fases.slice(1).forEach((f, i) => {
+    const antes = fases[i];
+    assert.ok(minutos(f) >= minutos(antes) && minutos(f) <= minutos(antes) * 1.2501, `total na semana ${f.daSemana}`);
+    assert.ok(f.pularS <= antes.pularS * 1.5, `tempo seguido na semana ${f.daSemana}`);
+  });
+});
+
+test('caminhada completa o aeróbico até a corda substituir tudo', () => {
+  const total = (f) => {
+    const vezes = 2 * f.antesDoTreino + 2 * f.repeticoes[0];
+    // Corda é intensa e conta em dobro; marcha antes e depois soma 20 min por semana.
+    return 2 * (vezes * (f.pularS + f.descansarS)) / 60 + 20 + f.caminhadaMin;
+  };
+  const { fases } = plano.corda;
+  for (const f of fases.slice(1)) assert.ok(total(f) >= 140 && total(f) <= 165, `semana ${f.daSemana}: ${total(f)}`);
+  assert.equal(fases.at(-1).caminhadaMin, 0);
+  for (const f of fases) assert.equal(f.caminhadaMin % plano.caminhada.blocoMin, 0);
+});
+
+test('caminhada soma em blocos no dia, sem trocar o treino', () => {
+  let p = vazio();
+  const andar = (min, data = INICIO) => {
+    const r = R.somarCaminhada(p.caminhadas, data, min, em);
+    if (r) p = { ...p, caminhadas: [...p.caminhadas.filter((c) => c.id !== r.id), r] };
+  };
+  andar(10); andar(10); andar(10, '2027-01-10'); andar(10, '2027-01-11');
+  assert.deepEqual(R.minutosDeCaminhada(p, INICIO), { semana: 30, dia: 20 });
+  assert.equal(R.situacaoDoDia(plano, p, INICIO).atividade.treino, 'A');
+  assert.equal(R.resumoDaSemana(plano, p, '2027-01-10').caminhadaMeta, 70);
+  andar(-10); andar(-10);
+  assert.equal(p.caminhadas.find((c) => c.data === INICIO).excluido, true);
+  assert.equal(R.somarCaminhada(p.caminhadas, INICIO, -10, em), null);
+  assert.deepEqual(R.validar(plano, { ...semNada(), caminhadas: p.caminhadas }), []);
+  andar(10);
+  assert.deepEqual(R.minutosDeCaminhada(p, INICIO), { semana: 20, dia: 10 });
+});
+
+test('corda antes do treino é curta e não sobe na semana em que a carga muda', () => {
+  for (const f of plano.corda.fases) {
+    assert.ok(f.antesDoTreino * (f.pularS + f.descansarS) <= 360, `semana ${f.daSemana}`);
+    assert.ok(f.antesDoTreino < f.repeticoes[0]);
+  }
+  for (const { daSemana } of plano.academia.fases.slice(1)) {
+    assert.equal(R.faseCorda(plano, daSemana), R.faseCorda(plano, daSemana - 1));
+  }
 });
 
 test('tendência de peso', () => {
@@ -139,14 +274,14 @@ test('dia de academia passa de nada para parte e feito, e desmarcar volta', () =
   assert.equal(situacao(), 'parte');
 });
 
-test('corda e caminhada têm uma marcação só; descanso e antes do início não têm', () => {
-  for (const data of ['2027-01-05', '2027-01-09']) {
+test('corda tem uma marcação só; descanso e antes do início não têm', () => {
+  for (const data of ['2027-01-07', '2027-01-09']) {
     let p = marcar(vazio(), data);
     assert.equal(R.situacaoDoDia(plano, p, data).situacao, 'feito');
     p = marcar(p, data);
     assert.equal(R.situacaoDoDia(plano, p, data).situacao, 'nada');
   }
-  assert.equal(R.podeMarcar(plano, INICIO, '2027-01-05', '2027-01-05'), true);
+  assert.equal(R.podeMarcar(plano, INICIO, '2027-01-07', '2027-01-07'), true);
   assert.equal(R.podeMarcar(plano, INICIO, '2027-01-04', '2027-01-05'), true);
   assert.equal(R.podeMarcar(plano, INICIO, '2027-01-06', '2027-01-05'), false);
   assert.equal(R.podeMarcar(plano, INICIO, '2027-01-03', '2027-01-05'), false);
@@ -154,21 +289,22 @@ test('corda e caminhada têm uma marcação só; descanso e antes do início nã
 });
 
 test('registros completos também aparecem como feitos', () => {
-  for (const data of ['2027-01-04', '2027-01-05', '2027-01-09']) {
+  for (const data of ['2027-01-04', '2027-01-07', '2027-01-09']) {
     assert.equal(R.situacaoDoDia(plano, exemplo, data).situacao, 'feito', data);
   }
 });
 
 test('marcações contam no resumo sem somar duas vezes', () => {
   let p = marcar(vazio(), '2027-01-04', 'leg-press');
-  p = marcar(marcar(p, '2027-01-05'), '2027-01-09');
-  p.cordas.push({ id: 'c', data: '2027-01-05', repeticoes: 6, pularS: 20, descansarS: 40, atualizadoEm: em });
+  p = marcar(p, '2027-01-07');
+  p.feitos.push(R.alternarFeito(undefined, '2027-01-09', { tipo: 'caminhada' }, null, em));
+  p.cordas.push({ id: 'c', data: '2027-01-07', repeticoes: 6, pularS: 20, descansarS: 40, atualizadoEm: em });
   const r = R.resumoDaSemana(plano, p, '2027-01-10');
   assert.deepEqual([r.academia.feitos, r.corda.feitos, r.caminhadaMin, r.caminhadasSemTempo], [1, 1, 0, 1]);
 });
 
 test('validação e junção aceitam arquivos com e sem marcações', () => {
-  const p = { ...structuredClone(exemplo), feitos: marcar(marcar(vazio(), '2027-01-04', 'prancha'), '2027-01-05').feitos };
+  const p = { ...structuredClone(exemplo), feitos: marcar(marcar(vazio(), '2027-01-04', 'prancha'), '2027-01-07').feitos };
   assert.deepEqual(R.validar(plano, p), []);
   assert.equal(R.juntar(exemplo, p).feitos.length, 2);
   assert.equal(R.juntar(p, exemplo).feitos.length, 2);
@@ -272,8 +408,8 @@ test('exercício fica feito com todas as séries da fase, ou pela marcação', (
 
 test('na dupla o descanso só vem depois dos dois exercícios', () => {
   const passo = (id, contagem, feitos = []) => R.proximoPasso(plano, 'A', 1, id, contagem, feitos);
-  assert.deepEqual(passo('leg-press', { 'leg-press': 1 }), { descansoS: 60, proximo: 'leg-press' });
-  assert.deepEqual(passo('leg-press', { 'leg-press': 3 }), { descansoS: 60, proximo: 'supino-halteres' });
+  assert.deepEqual(passo('leg-press', { 'leg-press': 1 }), { descansoS: 90, proximo: 'leg-press' });
+  assert.deepEqual(passo('leg-press', { 'leg-press': 3 }), { descansoS: 90, proximo: 'supino-halteres' });
   const base = { 'leg-press': 3, 'supino-halteres': 3 };
   assert.deepEqual(passo('remada-baixa', { ...base, 'remada-baixa': 1 }), { descansoS: 0, proximo: 'cadeira-flexora' });
   assert.deepEqual(passo('cadeira-flexora', { ...base, 'remada-baixa': 1, 'cadeira-flexora': 1 }), { descansoS: 60, proximo: 'remada-baixa' });
@@ -322,9 +458,9 @@ test('o dia mostra o que foi feito quando não era o previsto', () => {
   const p = vazio();
   const tipo = (escolha) => R.situacaoDoDia(plano, p, INICIO, escolha).atividade;
   assert.equal(tipo().treino, 'A');
-  assert.equal(tipo({ tipo: 'corda' }).tipo, 'corda');
-  p.feitos = [R.alternarFeito(undefined, INICIO, { tipo: 'corda' }, null, em)];
-  assert.deepEqual([tipo().tipo, R.situacaoDoDia(plano, p, INICIO).situacao], ['corda', 'feito']);
+  assert.equal(tipo({ tipo: 'caminhada' }).tipo, 'caminhada');
+  p.feitos = [R.alternarFeito(undefined, INICIO, { tipo: 'caminhada' }, null, em)];
+  assert.deepEqual([tipo().tipo, R.situacaoDoDia(plano, p, INICIO).situacao], ['caminhada', 'feito']);
   p.treinos = [treino(INICIO, 'leg-press', 80, [12])];
   assert.equal(tipo().tipo, 'academia');
   const domingo = '2027-01-10';
@@ -337,7 +473,7 @@ const corda = (semana, repeticoes) => {
 };
 
 test('corda: cada momento da sessão sai do tempo decorrido', () => {
-  const s = corda(1);
+  const s = corda(1, 6);
   const em = (t) => { const { etapa, intervalo, faltaS, feitos } = R.momentoDaCorda(s, t); return [etapa, intervalo, faltaS, feitos]; };
   assert.deepEqual(em(-R.PREPARO_S), ['preparar', 1, 5, 0]);
   assert.deepEqual(em(0), ['pular', 1, 20, 0]);
@@ -362,7 +498,7 @@ test('corda: toda fase termina em repetições vezes pular mais descansar', () =
 });
 
 test('corda: os sinais tocam nas trocas, com contagem antes de pular', () => {
-  const s = corda(1);
+  const s = corda(1, 6);
   const sinais = R.sinaisDaCorda(s);
   const de = (tipo) => sinais.filter((x) => x.tipo === tipo).map((x) => x.s);
   assert.deepEqual(de('pular'), [0, 60, 120, 180, 240, 300]);
@@ -429,4 +565,30 @@ test('dor do domingo ainda segura as cargas na segunda', () => {
   p.cordas.at(-1).dor = { local: 'joelho', nivel: 3 };
   assert.deepEqual(R.resumoDaSemana(plano, p, '2027-02-15').cargas, []);
   assert.ok(R.resumoDaSemana(plano, p, '2027-02-21').cargas.length > 0);
+});
+
+const peso = (id, hora, extra = {}) => ({ id, data: '2027-01-04', kg: 100, atualizadoEm: `2027-01-04T${hora}:00Z`, ...extra });
+
+test('sincronizar: cada lado recebe só o que não tem ou tem mais antigo', () => {
+  const aqui = { ...semNada(), pesos: [peso('a', '10:00'), peso('b', '12:00', { kg: 99 }), peso('c', '10:00')] };
+  const conta = { ...semNada(), pesos: [peso('b', '10:00'), peso('c', '10:00'), peso('d', '10:00')] };
+  const junto = R.juntar(aqui, conta);
+  const ids = (lista) => lista.map((l) => `${l.colecao}:${l.dados.id}`);
+  assert.deepEqual(ids(R.novidades(junto, conta)), ['pesos:a', 'pesos:b']);
+  assert.deepEqual(ids(R.novidades(junto, aqui)), ['pesos:d']);
+});
+
+test('sincronizar: exclusão mais nova vai para a conta e não volta', () => {
+  const aqui = { ...semNada(), pesos: [peso('a', '12:00', { excluido: true })] };
+  const conta = { ...semNada(), pesos: [peso('a', '10:00')] };
+  const junto = R.juntar(aqui, conta);
+  assert.equal(R.novidades(junto, conta)[0].dados.excluido, true);
+  assert.deepEqual(R.novidades(junto, aqui), []);
+});
+
+test('sincronizar: perfil vazio não vai; preenchido vai uma vez', () => {
+  const cheio = { ...semNada(), perfil: { ...exemplo.perfil, atualizadoEm: em } };
+  assert.deepEqual(R.novidades(semNada(), semNada()), []);
+  assert.deepEqual(R.novidades(cheio, semNada()), [{ colecao: 'perfil', dados: cheio.perfil }]);
+  assert.deepEqual(R.novidades(cheio, cheio), []);
 });

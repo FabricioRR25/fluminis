@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import type { ReactNode } from 'react';
-import { acharTreino, dorRecente, LIMITES, proximoPasso, sugestaoDeCarga, ultimaVez, valoresDaSerie } from '../../nucleo/regras.mjs';
+import { acharTreino, alvoDoExercicio, dorRecente, LIMITES, proximoPasso, sugestaoDeCarga, ultimaVez, valoresDaSerie } from '../../nucleo/regras.mjs';
 import type { Serie, Treino as RegistroDeTreino } from '../banco';
 import type { Dados, Rascunho } from '../estado';
 import { diaCurtoComMes, faixa, lerNumero, numero } from '../formato';
@@ -10,7 +10,7 @@ import { prepararSom } from '../sinal';
 import { BotaoComoFazer } from './ComoFazer';
 
 interface UltimaVez { data: string; series: Serie[] }
-interface Sugestao { acao: 'aumentar' | 'manter'; deKg: number; ateKg: number }
+interface Sugestao { acao: 'aumentar' | 'manter'; deKg: number; ateKg: number; comSobra: boolean; repsComSobra: number }
 
 const medida = (s: Serie) => (s.segundos ? `${s.segundos} s` : `${s.reps}`);
 const descrever = (s: Serie) =>
@@ -23,9 +23,9 @@ function resumir({ series }: UltimaVez) {
   return `${primeira.kg === undefined ? '' : `${numero(primeira.kg)} kg x `}${series.map(medida).join(', ')}`;
 }
 
-export function Treino({ dados, data, letra, semana, fase, pode, feitos, porSeries, marca }: {
+export function Treino({ aquecimento, dados, data, letra, semana, fase, pode, feitos, porSeries, marca }: {
   dados: Dados; data: string; letra: Letra; semana: number; fase: FaseAcademia; pode: boolean;
-  feitos: string[]; porSeries: string[]; marca: (chave: string, conteudo: ReactNode, exercicio?: string) => ReactNode;
+  aquecimento: string; feitos: string[]; porSeries: string[]; marca: (chave: string, conteudo: ReactNode, exercicio?: string) => ReactNode;
 }) {
   const lista = plano.academia.treinos[letra];
   const blocos = [...new Set(lista.map((e) => e.bloco))];
@@ -60,7 +60,7 @@ export function Treino({ dados, data, letra, semana, fase, pode, feitos, porSeri
     <>
       <section className="bloco">
         <h3>Aquecimento</h3>
-        <p>{plano.academia.aquecimento}.</p>
+        <p>{aquecimento}.</p>
       </section>
       {blocos.map((bloco) => (
         <section key={bloco} className={`bloco ${bloco}`}>
@@ -85,7 +85,9 @@ export function Treino({ dados, data, letra, semana, fase, pode, feitos, porSeri
                   {ultima && <p className="ultima">Última vez, {diaCurtoComMes(ultima.data)}: {resumir(ultima)}</p>}
                   {sugestao?.acao === 'aumentar' && (
                     <p className="sugestao">
-                      Dá para subir para {numero(sugestao.deKg)} a {numero(sugestao.ateKg)} kg. Se o próximo peso passar disso, faça mais repetições antes.
+                      Dá para subir para {numero(sugestao.deKg)} a {numero(sugestao.ateKg)} kg. {sugestao.comSobra
+                        ? 'Se o próximo peso passar disso, já pode usá-lo, começando com menos repetições.'
+                        : `Se o próximo peso passar disso, chegue antes a ${sugestao.repsComSobra} repetições em todas as séries.`}
                     </p>
                   )}
                   {minhas.length > 0 && (
@@ -192,7 +194,7 @@ function Passo({ nome, unidade, texto, passo, minimo, mudar }: {
 }
 
 function meta(e: Exercicio, fase: FaseAcademia) {
-  const alvo = fase.blocos[e.bloco];
+  const alvo = alvoDoExercicio(fase, e);
   return e.medida === 'segundos'
     ? `${alvo.series} x ${faixa([e.segundosMin!, e.segundosMax!])} s`
     : `${alvo.series} x ${faixa([alvo.repsMin, alvo.repsMax])}`;

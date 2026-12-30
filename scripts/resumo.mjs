@@ -29,8 +29,8 @@ const f = r.corda.fase;
 const vezes = f.repeticoes[0] === f.repeticoes[1] ? f.repeticoes[0] : f.repeticoes.join(' a ');
 console.log(`Semana ${r.semana} (${r.de} a ${r.ate}), fase ${r.fase}`);
 console.log(`Academia: ${r.academia.feitos} de ${r.academia.meta}`);
-console.log(`Corda: ${r.corda.feitos} de ${r.corda.meta} (fase atual: ${vezes}x ${f.pularS} s / ${f.descansarS} s)`);
-console.log(`Caminhada: ${r.caminhadaMin} min${r.caminhadasSemTempo ? ` e ${r.caminhadasSemTempo} marcada(s) sem tempo` : ''}`);
+console.log(`Corda: ${r.corda.feitos} de ${r.corda.meta} (fase atual: ${vezes}x ${f.pularS} s / ${f.descansarS} s${r.corda.semana < r.semana ? `, semana ${r.corda.semana} da progressão` : ''})`);
+if (r.caminhadaMin || r.caminhadaMeta || r.caminhadasSemTempo) console.log(`Caminhada: ${r.caminhadaMin}${r.caminhadaMeta ? ` de ${r.caminhadaMeta}` : ''} min${r.caminhadasSemTempo ? ` e ${r.caminhadasSemTempo} marcada(s) sem tempo` : ''}`);
 console.log(r.peso ? `Último peso: ${n(r.peso.kg)} kg em ${r.peso.data}` : 'Peso: sem registro');
 console.log(r.tendenciaKgPorSemana === null
   ? 'Tendência: ainda faltam pesagens (3 em pelo menos 14 dias)'

@@ -1,0 +1,61 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { criarNuvem } from '../nucleo/nuvem.mjs';
+
+const sessao = { usuario: 'u1', email: 'a@exemplo.com', acesso: 'token', renovacao: 'r1', expiraEm: 0 };
+const resposta = (status, corpo) => new Response(corpo === undefined ? null : JSON.stringify(corpo), { status });
+
+/** Troca a rede por uma função e guarda os pedidos feitos. */
+function comRede(responder) {
+  const pedidos = [];
+  const nuvem = criarNuvem({
+    url: 'https://banco.exemplo/', chave: 'publica',
+    buscar: async (url, opcoes) => {
+      const pedido = { url: new URL(url), ...opcoes, corpo: opcoes.body && JSON.parse(opcoes.body) };
+      pedidos.push(pedido);
+      return responder(pedido);
+    },
+  });
+  return { nuvem, pedidos };
+}
+
+test('baixar segue até acabar, mesmo se o servidor entregar páginas menores', async () => {
+  const todas = ['a', 'b', 'c', 'd', 'e'].map((id) => ({ id, colecao: 'pesos', dados: { id } }));
+  const { nuvem } = comRede(({ url }) => {
+    const depois = url.searchParams.get('id')?.replace('gt.', '') ?? '';
+    return resposta(200, todas.filter((l) => l.id > depois).slice(0, 2));
+  });
+  assert.deepEqual((await nuvem.baixar(sessao)).map((l) => l.id), ['a', 'b', 'c', 'd', 'e']);
+});
+
+test('enviar divide em lotes e usa a data do registro como versão', async () => {
+  const { nuvem, pedidos } = comRede(() => resposta(201));
+  const linhas = Array.from({ length: 501 }, (_, i) => ({ id: `p${i}`, colecao: 'pesos', dados: { id: `p${i}`, atualizadoEm: '2027-01-04T10:00:00Z' } }));
+  await nuvem.enviar(sessao, linhas);
+  assert.deepEqual(pedidos.map((p) => p.corpo.length), [500, 1]);
+  assert.equal(pedidos[0].url.searchParams.get('on_conflict'), 'usuario,id');
+  assert.equal(pedidos[0].headers.Authorization, 'Bearer token');
+  assert.deepEqual(pedidos[1].corpo[0], {
+    usuario: 'u1', id: 'p500', colecao: 'pesos', dados: linhas[500].dados, atualizado_em: '2027-01-04T10:00:00Z',
+  });
+});
+
+test('entrar devolve a sessão; senha errada tem erro próprio', async () => {
+  const certo = comRede(() => resposta(200, {
+    access_token: 't', refresh_token: 'r', expires_in: 3600, user: { id: 'u1', email: 'a@exemplo.com' },
+  }));
+  const antes = Date.now();
+  const { expiraEm, ...resto } = await certo.nuvem.entrar('a@exemplo.com', 'senha');
+  assert.deepEqual(resto, { usuario: 'u1', email: 'a@exemplo.com', acesso: 't', renovacao: 'r' });
+  assert.ok(expiraEm >= antes + 3_600_000);
+  const errado = comRede(() => resposta(400, { error_code: 'invalid_credentials' }));
+  await assert.rejects(errado.nuvem.entrar('a@exemplo.com', 'x'), { tipo: 'acesso', codigo: 'invalid_credentials' });
+});
+
+test('só a recusa da conta encerra a sessão; queda de rede ou do servidor, não', async () => {
+  const tipoDe = async (responder) => comRede(responder).nuvem.renovar(sessao).then(() => null, (e) => e.tipo);
+  assert.equal(await tipoDe(() => resposta(400, { error_code: 'refresh_token_not_found' })), 'acesso');
+  assert.equal(await tipoDe(() => resposta(429, {})), 'falha');
+  assert.equal(await tipoDe(() => new Response('<html>', { status: 503 })), 'falha');
+  assert.equal(await tipoDe(() => { throw new TypeError('sem rede'); }), 'sem-conexao');
+});
