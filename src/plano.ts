@@ -1,5 +1,5 @@
 import dados from '../dados/plano.json';
-import { comoProprio, planoDoDia } from '../nucleo/regras.mjs';
+import { originalRefeito, planoDoDia } from '../nucleo/regras.mjs';
 import type { Progresso } from './banco';
 
 export type Bloco = 'principal' | 'dupla' | 'final';
@@ -89,5 +89,5 @@ export interface PlanoProprio {
   caminhada?: FaseCaminhada[];
 }
 
-/** O plano padrão como plano próprio, para quem escolhe ficar com ele. */
-export const padraoComoProprio = () => comoProprio(planoPadrao) as PlanoProprio;
+/** O plano original, com a musculação refeita, para a conta que pode escolhê-lo. */
+export const planoOriginal = () => originalRefeito(planoPadrao) as unknown as PlanoProprio;

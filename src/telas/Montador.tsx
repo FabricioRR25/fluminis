@@ -6,7 +6,7 @@ import { semanaDoPrograma } from '../../nucleo/regras.mjs';
 import { useLocal } from '../estado';
 import type { Dados } from '../estado';
 import { diaPorExtenso, numero } from '../formato';
-import { padraoComoProprio } from '../plano';
+import { planoOriginal } from '../plano';
 import type { PlanoProprio } from '../plano';
 import { PropostaDoCadastro, SlideDoCadastro } from './Cadastro';
 import { BotaoMensagem } from './Mensagens';
@@ -213,12 +213,12 @@ function Original({ dados, aoTerminar }: { dados: Dados; aoTerminar?: (data: str
     <details className="caminho-original">
       <summary>Usar o meu plano original</summary>
       <p>
-        É o plano de academia em 3 dias, com corda em 4. Ele não considera dor, idade nem peso: use só se tem liberação para treinar.
+        Academia na segunda, quarta e sexta, agora com braço e ombro, e a corda em 4 dias, como sempre foi. Ele não considera dor, idade nem peso: use só se tem liberação para treinar.
         {aoTerminar && ` Vale a partir de ${diaPorExtenso(data)}.`}
       </p>
       <button
         type="button" className="secundario"
-        onClick={() => usar(data, padraoComoProprio())}
+        onClick={() => usar(data, planoOriginal())}
       >
         Usar o plano original
       </button>

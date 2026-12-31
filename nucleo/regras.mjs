@@ -57,6 +57,12 @@ export const catalogo = (padrao) => [...exercicios(padrao), ...(padrao.catalogo 
 
 export const proprioDoDia = (progresso, data) => ativos(progresso.planos ?? []).filter((p) => p.data <= data).sort(porData).at(-1);
 
+/**
+ * O plano original como ele é escolhido hoje: mesma semana e mesma corda, com a musculação refeita.
+ * A lista antiga continua em `treinos`, para não mudar os dias de quem a segue sem ter plano próprio.
+ */
+export const originalRefeito = (padrao) => ({ semana: padrao.semana, treinos: padrao.academia.refeito });
+
 /** O plano padrão no formato de plano próprio. */
 export const comoProprio = (padrao) => ({
   semana: padrao.semana,

@@ -21,13 +21,13 @@ Os números usados pelo código estão em `dados/plano.json`. Como executar cada
 | Principal 1 | Leg press | Agachamento com halteres, no banco | Levantamento terra romeno |
 | Principal 2 | Supino com halteres | Puxada na frente | Supino inclinado com halteres |
 | Dupla | Remada baixa + cadeira flexora | Desenvolvimento + elevação pélvica | Remada na máquina + cadeira extensora |
-| Final | Prancha | Panturrilha leve | Abdominal |
+| Final | Rosca inclinada, tríceps francês e panturrilha leve | Elevação lateral e prancha | Rosca scott, tríceps na polia com corda e abdominal |
 
 | Bloco | Semanas 1 a 4 | Semana 5 em diante |
 |---|---|---|
 | Principal | 3 x 10 a 12, descanso de 90 s | 3 x 6 a 8, descanso de 2 min; terra romeno, 3 x 8 a 10 |
 | Dupla | 3 x 10 a 12, descanso de 60 a 90 s após os dois | 3 x 8 a 10, descanso de 60 a 90 s após os dois |
-| Final | 2 x 12 a 15, ou prancha de 20 a 40 s | igual |
+| Final | 2 x 12 a 15, ou prancha de 20 a 40 s; elevação lateral, 2 x 10 a 15 | igual |
 
 - Aquecimento, sem esteira nem bicicleta: 5 min de marcha no lugar e mobilidade (na segunda e na quarta, 2 min e a corda) e 2 séries leves do primeiro exercício. Antes do segundo, mais 1 série leve dele.
 - Termine cada série sentindo que faria mais 2 repetições.
@@ -37,7 +37,15 @@ Os números usados pelo código estão em `dados/plano.json`. Como executar cada
 - Sem evolução em 3 semanas: confira sono, faltas e dores. Se a maioria dos exercícios parados for de perna, tire a corda de um dos dias de academia. Se continuar, faça uma semana leve, com 2 séries e cerca de 10% menos carga.
 - Solte o ar ao fazer força; não prenda a respiração.
 
-O catálogo de trocas tem outros exercícios comuns de academia, inclusive de bíceps e tríceps. Este plano não tem exercício só de braço; os planos do montador têm.
+O catálogo de trocas tem outros exercícios comuns de academia, inclusive de bíceps e tríceps.
+
+### O que mudou na revisão da musculação
+Vale para quem escolhe o plano original a partir de agora (`academia.refeito`, em `dados/plano.json`). A lista antiga, em `academia.treinos`, segue valendo para quem já a usava sem ter escolhido um plano, para não mudar dias passados: nela, o final é prancha em A, panturrilha em B e abdominal em C. A corda, a caminhada e os dias da semana são os mesmos nas duas.
+
+- **Ficam** os principais e as duplas: cada movimento já tinha 9 séries por semana, em 3 dias, e o histórico de carga continua valendo.
+- **Entram** bíceps e tríceps na segunda e na sexta e ombro lateral na quarta, sempre 2 séries e depois dos principais. O ganho extra dos exercícios só de braço é incerto; entram por preferência, em dose pequena.
+- **Panturrilha** passa da quarta para a segunda: na quarta, era véspera da corda. É prudência, sem estudo direto. A prancha vai para a quarta.
+- **Quarta** é o treino mais curto, por ser véspera de corda.
 
 ## Corda
 
@@ -97,7 +105,16 @@ Revisão feita em dezembro de 2026, a partir dos resumos dos estudos. Não subst
 |---|---|
 | Séries, repetições e frequência da musculação | [ACSM, 2026](https://pmc.ncbi.nlm.nih.gov/articles/PMC12965823) |
 | Aeróbico perto de 150 min por semana, somando corda e caminhada | [OMS, 2020](https://doi.org/10.1136/bjsports-2020-102955) e [metanálise de 116 ensaios, 2024](https://doi.org/10.1001/jamanetworkopen.2024.52185) |
-| Corda junto com musculação | [Metanálise, 2022](https://pmc.ncbi.nlm.nih.gov/articles/PMC8891239/), feita com bicicleta e corrida |
+| Corda junto com musculação | [Metanálise, 2022](https://pmc.ncbi.nlm.nih.gov/articles/PMC8891239/), feita com bicicleta e corrida. [Outra, de 2024](https://doi.org/10.1007/s40279-023-01943-9), achou uma perda pequena de força nas pernas em homens |
+| Corpo inteiro em 3 dias, sem dividir por músculo | [Metanálise, 2024](https://doi.org/10.1519/JSC.0000000000004774): com as mesmas séries, dividir ou não dá resultado parecido |
+| Principais primeiro, braço e ombro no fim | [Metanálise, 2021](https://doi.org/10.1080/17461391.2020.1733672): a força cresce mais no que vem antes; para músculo, a ordem não fez diferença |
+| Duplas de músculos que não competem | [Metanálise, 2025](https://doi.org/10.1007/s40279-025-02176-8): poupam tempo e mantêm o volume, mas cansam mais |
+| Descanso acima de 60 s | [Metanálise, 2024](https://doi.org/10.3389/fspor.2024.1429789): vantagem pequena para músculo; acima de 90 s, sem diferença clara |
+| Tríceps com o braço acima da cabeça, na segunda | [Ensaio, 2023](https://doi.org/10.1080/17461391.2022.2100279): cresceu mais que com o braço ao lado do corpo. Foi feito na polia; aqui é com halter |
+| Duas roscas diferentes | [Ensaio, 2026](https://doi.org/10.1080/02640414.2026.2741751): inclinada e scott deram um total parecido, com ênfases diferentes |
+| Cadeira flexora, sentado | [Ensaio, 2021](https://doi.org/10.1249/MSS.0000000000002523): cresceu mais que na mesa, deitado |
+| Panturrilha em pé | [Ensaio, 2023](https://doi.org/10.3389/fphys.2023.1272106): cresceu mais que sentado |
+| Elevação lateral com halteres | [Ensaio, 2025](https://doi.org/10.3389/fphys.2025.1611468): parecido com a polia |
 | Começar com pouco impacto | [Ensaio com corredores iniciantes com obesidade, 2018](https://doi.org/10.26603/ijspt20180943), resultado não conclusivo |
 | Aumento de carga de 2 a 10% | [ACSM, 2009](https://pubmed.ncbi.nlm.nih.gov/19204579/) |
 

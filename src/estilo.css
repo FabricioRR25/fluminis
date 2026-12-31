@@ -593,9 +593,7 @@ summary { min-height: 3rem; line-height: 3rem; color: var(--acao); font-weight: 
   .resumo-dia .selo { width: 2.75rem; height: 2.75rem; }
   .resumo-dia .secundario { min-height: 3rem; }
   .resumo-topo p, .dia-popup > header p { font-size: .9375rem; }
-  /* Os músculos cabem em uma linha; o resto está no popup. */
   .resumo-texto { font-size: .9375rem; }
-  .resumo-texto p { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .resumo-dia { position: sticky; bottom: calc(var(--barra-abas) + .5rem + env(safe-area-inset-bottom)); width: 100%; max-width: 40rem; box-shadow: 0 -.5rem 1.5rem rgb(0 0 0 / .45); }
 }
 
