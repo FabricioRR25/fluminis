@@ -23,7 +23,7 @@ interface Situacao {
   porSeries: string[];
   total: number;
 }
-const situacaoDe = (dados: Dados, data: string) => situacaoDoDia(planoDe(dados.progresso, data), dados.progresso, data, dados.trocas[data]) as Situacao;
+export const situacaoDe = (dados: Dados, data: string) => situacaoDoDia(planoDe(dados.progresso, data), dados.progresso, data, dados.trocas[data]) as Situacao;
 
 /** A atividade do dia, já com a troca feita na tela. */
 export const atividadeDe = (dados: Dados, data: string) => situacaoDe(dados, data).atividade;

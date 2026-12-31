@@ -52,7 +52,7 @@ Alternativas descartadas: só arquivo no aparelho (PC e celular ficariam diferen
 - Depois do perfil e em Conta > Meu treino > "Refazer meu treino". Uma pergunta por slide, com botões e barra de andamento. "Voltar", na tela ou no gesto do celular, mostra a resposta dada, que pode ser mantida ou trocada
 - Termina em um plano, com avisos, ou na orientação de procurar um profissional. Regras e fontes em `docs/montador.md`
 - Quem não tem a corda como recomendação pode tocar em "Quero corda": vê os motivos e escolhe entre o recomendado e seguir mesmo assim
-- "Usar o meu plano original" só aparece na conta marcada com `plano_original` em `app_metadata` (`supabase/plano-original.sql`). É uma opção de tela, não um segredo: o plano está no código público
+- "Usar o meu plano original" só aparece na conta dona (`dono`, `supabase/dono.sql`) ou na marcada com `plano_original` (`supabase/plano-original.sql`), as duas em `app_metadata`. É uma opção de tela, não um segredo: o plano está no código público
 - Salvar um treino (montador, plano original ou próxima etapa da corda) usa o mesmo popup da troca de exercício, com o boneco pulando no círculo
 - Altura e peso vêm do perfil e da última pesagem, sem perguntar de novo
 - "Já tenho o treino da academia" cadastra a ficha da pessoa, também uma pergunta por vez: quantos treinos, os exercícios (por parte do corpo ou pelo nome, na ordem do toque), as séries e repetições e os dias. No fim, mostra o que foge do recomendado para ela; dá para usar mesmo assim
@@ -75,7 +75,8 @@ Alternativas descartadas: só arquivo no aparelho (PC e celular ficariam diferen
 
 ### Calendário
 - Mês atual pela data do aparelho, com o previsto e o que foi feito, completo ou em parte
-- Tocar em um dia mostra o treino. Dias passados podem ser marcados; futuros são só consulta
+- Tocar em um dia mostra o resumo dele: o previsto, os músculos, o que foi feito e a dor registrada. No celular, o resumo fica preso acima do menu
+- O botão do resumo abre o dia inteiro em um popup, com os mesmos cartões de Hoje. Dias passados podem ser marcados ali; futuros são só consulta
 - Dia sem marcação aparece neutro
 - A data muda sozinha à meia-noite e ao voltar ao site
 

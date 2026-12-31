@@ -4,14 +4,14 @@ import type { Dados } from '../estado';
 import { diaPorExtenso, minutosESegundos } from '../formato';
 import { Icone } from './Icone';
 
-type Item =
+export type Item =
   | { tipo: 'academia'; treino: string; exercicios: number; series: number }
   | { tipo: 'corda'; intervalos: number; segundos: number }
   | { tipo: 'caminhada'; minutos: number };
 
-const contar = (n: number, um: string, varios: string) => `${n} ${n === 1 ? um : varios}`;
+export const contar = (n: number, um: string, varios: string) => `${n} ${n === 1 ? um : varios}`;
 
-function descrever(item: Item): [string, string] {
+export function descrever(item: Item): [string, string] {
   if (item.tipo === 'academia') {
     const series = item.series > 0 && contar(item.series, 'série registrada', 'séries registradas');
     return [`Treino ${item.treino}`, [contar(item.exercicios, 'exercício', 'exercícios'), series].filter(Boolean).join(', ')];
