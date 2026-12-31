@@ -7,7 +7,8 @@ import { BotaoComoFazer, imagemDe } from './ComoFazer';
 const ESPERA_MS = 2500;
 const PRONTO_MS = 1500;
 
-type Etapa = 'escolher' | 'trocando' | 'pronto';
+/** `salvando`: o círculo fechou e a gravação começou; não dá mais para cancelar. */
+type Etapa = 'escolher' | 'trocando' | 'salvando' | 'pronto';
 
 /** Popup para trocar um exercício por outro do mesmo movimento, só no dia ou de vez. */
 export function Troca({ de, opcoes, hoje, trocar, fechar }: {
@@ -27,15 +28,15 @@ export function Troca({ de, opcoes, hoje, trocar, fechar }: {
     // O botão tocado some a cada etapa; o foco vai para o título novo.
     titulo.current?.focus();
     if (etapa === 'escolher') return;
-    let valendo = true;
+    if (etapa === 'salvando') return;
     const relogio = setTimeout(async () => {
       if (etapa === 'pronto') return void janela.current?.close();
+      setEtapa('salvando');
       const deuCerto = await acao.current.trocar(para!, soNoDia);
-      if (!valendo) return;
       setFalhou(!deuCerto);
       setEtapa(deuCerto ? 'pronto' : 'escolher');
     }, etapa === 'pronto' ? PRONTO_MS : ESPERA_MS);
-    return () => { valendo = false; clearTimeout(relogio); };
+    return () => clearTimeout(relogio);
   }, [etapa]);
 
   const comecar = (so: boolean) => { setSoNoDia(so); setFalhou(false); setEtapa('trocando'); };
@@ -68,7 +69,7 @@ export function Troca({ de, opcoes, hoje, trocar, fechar }: {
         </div>
       ) : (
         <div className="troca trocando">
-          <div className={etapa === 'pronto' ? 'progresso-troca pronto' : 'progresso-troca'} style={{ '--espera': `${ESPERA_MS}ms` } as CSSProperties}>
+          <div className={`progresso-troca ${etapa}`} style={{ '--espera': `${ESPERA_MS}ms` } as CSSProperties}>
             <img src={imagemDe(para.id)} alt="" />
             <svg viewBox="0 0 120 120" aria-hidden="true">
               <circle className="trilho" cx="60" cy="60" r="56" />
@@ -76,7 +77,7 @@ export function Troca({ de, opcoes, hoje, trocar, fechar }: {
             </svg>
             {etapa === 'pronto' && <i className="completo" aria-hidden="true">✓</i>}
           </div>
-          <h2 id="troca-titulo" ref={titulo} tabIndex={-1}>{etapa === 'pronto' ? 'Exercício trocado' : 'Trocando o exercício…'}</h2>
+          <h2 id="troca-titulo" ref={titulo} tabIndex={-1}>{{ trocando: 'Trocando o exercício…', salvando: 'Salvando a troca…', pronto: 'Exercício trocado' }[etapa]}</h2>
           <p>{etapa === 'pronto' ? 'Agora é' : `${de.nome} dá lugar a`} <strong>{para.nome}</strong>. {quando}.</p>
           {etapa === 'trocando' && <button type="button" className="secundario" onClick={() => setEtapa('escolher')}>Cancelar</button>}
         </div>
