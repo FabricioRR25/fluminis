@@ -28,6 +28,17 @@ test('baixar segue até acabar, mesmo se o servidor entregar páginas menores', 
   assert.deepEqual((await nuvem.baixar(sessao)).map((l) => l.id), ['a', 'b', 'c', 'd', 'e']);
 });
 
+test('com o total na resposta, baixar para na última página, sem um pedido a mais', async () => {
+  const todas = ['a', 'b', 'c'].map((id) => ({ id, colecao: 'pesos', dados: { id } }));
+  const { nuvem, pedidos } = comRede(({ url }) => {
+    const depois = url.searchParams.get('id')?.replace('gt.', '') ?? '';
+    const restam = todas.filter((l) => l.id > depois);
+    return new Response(JSON.stringify(restam.slice(0, 2)), { headers: { 'content-range': `0-1/${restam.length}` } });
+  });
+  assert.deepEqual((await nuvem.baixar(sessao)).map((l) => l.id), ['a', 'b', 'c']);
+  assert.equal(pedidos.length, 2);
+});
+
 test('enviar divide em lotes e usa a data do registro como versão', async () => {
   const { nuvem, pedidos } = comRede(() => resposta(201));
   const linhas = Array.from({ length: 501 }, (_, i) => ({ id: `p${i}`, colecao: 'pesos', dados: { id: `p${i}`, atualizadoEm: '2027-01-04T10:00:00Z' } }));

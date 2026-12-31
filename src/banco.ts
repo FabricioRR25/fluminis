@@ -176,6 +176,11 @@ async function comLinhas<T>(modo: IDBTransactionMode, usar: (linhas: Linha[], lo
   });
 }
 
+/** O que ainda não foi para a conta, com a versão de cada um. */
+export const lerPendentes = () => comLinhas('readonly', (linhas) => {
+  const enviar = linhas.filter(pendente);
+  return { enviar, versoes: new Map(enviar.map((l) => [l.id, versao(l.dados)])) };
+});
 export const contarPendentes = () => comLinhas('readonly', (linhas) => linhas.filter(pendente).length);
 export const temDados = () => comLinhas('readonly', (linhas) => linhas.length > 0);
 

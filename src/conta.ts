@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { criarNuvem, ErroDaNuvem, lerRetorno } from '../nucleo/nuvem.mjs';
 import type { Mensagem, Sessao } from '../nucleo/nuvem.mjs';
-import { apagarTudo, contarPendentes, esquecerEnvios, marcarEnviados, temDados, unirComConta } from './banco';
+import { apagarTudo, contarPendentes, esquecerEnvios, lerPendentes, marcarEnviados, temDados, unirComConta } from './banco';
 
 const PREFIXO = 'treino-2027:';
 const SESSAO = `${PREFIXO}sessao`;
@@ -66,6 +66,22 @@ const comAcesso = <T,>(acao: (sessao: Sessao) => Promise<T>) => comTrava(async (
     return acao(nova);
   }
 });
+
+/** Depois de um registro, só ele sobe. O banco recusa o que for mais velho do que já tem (supabase/esquema.sql). */
+async function soEnviar(): Promise<Resultado> {
+  const fim = (situacao: Situacao): Resultado => ({ situacao, recebeu: false, perfilMudou: false });
+  try {
+    await comAcesso(async (sessao) => {
+      const { enviar, versoes } = await lerPendentes();
+      await nuvem!.enviar(sessao, enviar);
+      await marcarEnviados(versoes);
+    });
+    return fim('sincronizado');
+  } catch (erro) {
+    if (lerSessao()?.encerrada) return fim('encerrada');
+    return fim(erro instanceof ErroDaNuvem && erro.tipo === 'sem-conexao' ? 'sem-conexao' : 'falha');
+  }
+}
 
 interface Resultado { situacao: Situacao; recebeu: boolean; perfilMudou: boolean }
 
@@ -167,6 +183,8 @@ export interface Conta {
   situacao: Situacao;
   pendentes: number;
   sincronizar: () => Promise<void>;
+  /** Sobe só o que mudou aqui, sem baixar a conta de novo. */
+  enviar: () => Promise<void>;
   /** Os dados da conta já chegaram desde que a pessoa entrou ou abriu o site. */
   buscou: boolean;
   buscarDeNovo: () => void;
@@ -219,7 +237,7 @@ export function useMensagens(dono: boolean) {
 }
 export type Caixa = ReturnType<typeof useMensagens>;
 
-export function useConta(pendentes: number, aoAtualizar: (perfilMudou: boolean) => Promise<void>): Conta {
+export function useConta(pendentes: number, aoAtualizar: (mudou: { recebeu: boolean; perfilMudou: boolean }) => Promise<void>): Conta {
   const [sessao, setSessao] = useState(lerSessao);
   const [situacao, setSituacao] = useState<Situacao>('sincronizando');
   const [buscou, setBuscou] = useState(false);
@@ -227,8 +245,10 @@ export function useConta(pendentes: number, aoAtualizar: (perfilMudou: boolean) 
   const caixa = useMensagens(sessao?.dono === true && !sessao.encerrada);
   const rodando = useRef<Promise<void> | null>(null);
   const repetir = useRef(false);
+  /** Falta uma volta completa: ao abrir o site, ao voltar para ele, ao trocar de conta ou depois de uma falha. */
+  const completa = useRef(true);
 
-  const sincronizar = useCallback((): Promise<void> => {
+  const rodarUma = useCallback((): Promise<void> => {
     if (!lerSessao()) return Promise.resolve();
     // Um registro salvo durante o envio pede mais uma volta, em vez de outra em paralelo.
     if (rodando.current) {
@@ -238,9 +258,12 @@ export function useConta(pendentes: number, aoAtualizar: (perfilMudou: boolean) 
     const rodar = async () => {
       do {
         repetir.current = false;
-        const { situacao: nova, perfilMudou } = await comTrava(baixarUnirEnviar);
+        const inteira = completa.current;
+        completa.current = false;
+        const { situacao: nova, recebeu, perfilMudou } = await (inteira ? comTrava(baixarUnirEnviar) : soEnviar());
+        if (nova !== 'sincronizado') completa.current = true;
         // Os dados primeiro: a tela de perfil não pode aparecer antes do perfil que acabou de chegar.
-        await aoAtualizar(perfilMudou);
+        await aoAtualizar({ recebeu, perfilMudou });
         setSituacao(nova);
         if (nova === 'sincronizado') setBuscou(true);
       } while (repetir.current);
@@ -249,6 +272,7 @@ export function useConta(pendentes: number, aoAtualizar: (perfilMudou: boolean) 
     rodando.current = rodar().finally(() => { rodando.current = null; });
     return rodando.current;
   }, [aoAtualizar]);
+  const sincronizar = useCallback(() => { completa.current = true; return rodarUma(); }, [rodarUma]);
 
   useEffect(() => {
     // Voltar à aba dispara dois eventos; o segundo encontra a sincronização em andamento.
@@ -303,6 +327,7 @@ export function useConta(pendentes: number, aoAtualizar: (perfilMudou: boolean) 
     situacao: sessao?.encerrada ? 'encerrada' : situacao,
     pendentes,
     sincronizar,
+    enviar: rodarUma,
     buscou,
     buscarDeNovo: () => {
       setSituacao('sincronizando');

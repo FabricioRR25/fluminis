@@ -2,37 +2,43 @@ import { createContext, useContext, useEffect, useRef, useState } from 'react';
 import type { CSSProperties, ReactNode } from 'react';
 import { Pulador } from './Pulador';
 
-/** Tempo do círculo: dá para ler o que vai mudar e cancelar. A gravação só começa no fim dele. */
-const ESPERA_MS = 2500;
-const PRONTO_MS = 1500;
+/** Tempo do círculo. A gravação começa junto com ele, no toque: aqui é só o bastante para dar para ver. */
+const ESPERA_MS = 500;
+const PRONTO_MS = 700;
 
-/** `salvando`: o círculo fechou e a gravação começou; não dá mais para cancelar. */
+/** `salvando`: o círculo fechou e a gravação ainda não terminou. */
 export type Passo = 'parado' | 'esperando' | 'salvando' | 'pronto';
 
-/** Espera, grava, mostra que deu certo e fecha. Se a gravação falhar, volta a `parado` com `falhou`. */
+/** Grava, mostra que deu certo e fecha. Se a gravação falhar, volta a `parado` com `falhou`. */
 export function useAndamento(inicial: Passo, gravar: () => Promise<boolean>, fechar: () => void) {
   const [passo, setPasso] = useState(inicial);
   const [falhou, setFalhou] = useState(false);
   const titulo = useRef<HTMLHeadingElement>(null);
   const acao = useRef({ gravar, fechar });
   acao.current = { gravar, fechar };
+  const gravacao = useRef<Promise<boolean> | null>(null);
   useEffect(() => {
     // O botão tocado some a cada passo; o foco vai para o título novo.
     titulo.current?.focus();
-    if (passo === 'parado' || passo === 'salvando') return;
-    const relogio = setTimeout(async () => {
-      if (passo === 'pronto') return acao.current.fechar();
-      setPasso('salvando');
-      const deuCerto = await acao.current.gravar();
-      setFalhou(!deuCerto);
-      setPasso(deuCerto ? 'pronto' : 'parado');
-    }, passo === 'pronto' ? PRONTO_MS : ESPERA_MS);
-    return () => clearTimeout(relogio);
+    if (passo === 'parado') return;
+    let valendo = true;
+    if (passo === 'salvando') {
+      void gravacao.current!.then((deuCerto) => {
+        gravacao.current = null;
+        if (!valendo) return;
+        setFalhou(!deuCerto);
+        setPasso(deuCerto ? 'pronto' : 'parado');
+      });
+    }
+    // Uma gravação por vez, mesmo que o React repita o efeito.
+    if (passo === 'esperando') gravacao.current ??= acao.current.gravar();
+    const relogio = passo === 'salvando' ? undefined
+      : setTimeout(() => (passo === 'pronto' ? acao.current.fechar() : setPasso('salvando')), passo === 'pronto' ? PRONTO_MS : ESPERA_MS);
+    return () => { valendo = false; clearTimeout(relogio); };
   }, [passo]);
   return {
     passo, falhou, titulo,
     comecar: () => { setFalhou(false); setPasso('esperando'); },
-    cancelar: () => setPasso('parado'),
   };
 }
 
@@ -78,7 +84,7 @@ function Popup({ pedido, fechar }: { pedido: Pedido; fechar: () => void }) {
         <h2 id="salvar-titulo" ref={titulo} tabIndex={-1}>{passo === 'parado' ? 'Não deu para salvar' : pedido[passo]}</h2>
         <p>{passo === 'parado' ? 'Confira o espaço livre do aparelho e tente de novo.' : pedido.detalhe}</p>
         {passo === 'parado' && <button type="button" className="botao" onClick={comecar}>Tentar de novo</button>}
-        {(passo === 'esperando' || passo === 'parado') && <button type="button" className="secundario" onClick={() => janela.current?.close()}>Cancelar</button>}
+        {passo === 'parado' && <button type="button" className="secundario" onClick={() => janela.current?.close()}>Cancelar</button>}
       </div>
     </dialog>
   );

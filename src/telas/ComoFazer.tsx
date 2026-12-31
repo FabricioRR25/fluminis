@@ -30,7 +30,7 @@ export function BotaoComoFazer({ id, nome }: { id: string; nome: string }) {
         type="button" className="miniatura" aria-label={`Como fazer: ${nome}`}
         onClick={() => { setAberta(true); janela.current?.showModal(); }}
       >
-        <img src={imagemDe(id)} alt="" />
+        <img src={imagemDe(id)} alt="" loading="lazy" decoding="async" />
         <span>Como fazer</span>
       </button>
       <dialog

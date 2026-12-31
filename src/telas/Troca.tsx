@@ -16,7 +16,7 @@ export function Troca({ de, opcoes, hoje, trocar, fechar }: {
   const janela = useRef<HTMLDialogElement>(null);
   const [para, setPara] = useState<Exercicio | null>(null);
   const [soNoDia, setSoNoDia] = useState(true);
-  const { passo, falhou, titulo, comecar, cancelar } = useAndamento('parado', () => trocar(para!, soNoDia), () => janela.current?.close());
+  const { passo, falhou, titulo, comecar } = useAndamento('parado', () => trocar(para!, soNoDia), () => janela.current?.close());
   useEffect(() => { janela.current?.showModal(); }, []);
   const escolher = (so: boolean) => { setSoNoDia(so); comecar(); };
   // Primeiro os do mesmo músculo; entre eles, os feitos com peso, quando o atual também é.
@@ -54,7 +54,6 @@ export function Troca({ de, opcoes, hoje, trocar, fechar }: {
           <Circulo passo={passo}><img src={imagemDe(para.id)} alt="" /></Circulo>
           <h2 id="troca-titulo" ref={titulo} tabIndex={-1}>{{ esperando: 'Trocando o exercício…', salvando: 'Salvando a troca…', pronto: 'Exercício trocado' }[passo]}</h2>
           <p>{passo === 'pronto' ? 'Agora é' : `${de.nome} dá lugar a`} <strong>{para.nome}</strong>. {quando}.</p>
-          {passo === 'esperando' && <button type="button" className="secundario" onClick={() => cancelar()}>Cancelar</button>}
         </div>
       )}
     </dialog>

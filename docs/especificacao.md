@@ -16,7 +16,8 @@ Alternativas descartadas: só arquivo no aparelho (PC e celular ficariam diferen
 ## Sincronização
 - Tabela única `registros`, criada por `supabase/esquema.sql`. Cada item das listas vira uma linha com o mesmo `id`; `dados` guarda o registro inteiro. O perfil usa `id` e `colecao` iguais a `perfil`
 - Quando: ao entrar, ao salvar, ao voltar a internet e ao reabrir a aba
-- Ordem: baixar tudo em páginas (o Supabase limita as linhas por consulta), unir com `juntar`, salvar no aparelho e enviar por `upsert` só o que é mais novo aqui
+- Depois de um registro, só ele é enviado: o banco recusa o que for mais velho do que já tem. A volta completa, abaixo, roda ao abrir o site, ao voltar para ele, em "Sincronizar agora" e depois de uma falha
+- Ordem da volta completa: baixar tudo em páginas (o Supabase limita as linhas por consulta), unir com `juntar`, salvar no aparelho e enviar por `upsert` só o que é mais novo aqui
 - O que não foi enviado fica marcado no aparelho e é tentado de novo. A falha nunca impede registrar treino
 - Mostrar o estado de forma discreta: sincronizado, pendente ou sem conexão
 - Conflito: vale o último alterado, inclusive nas exclusões. O banco também recusa versão mais antiga
@@ -67,7 +68,7 @@ Alternativas descartadas: só arquivo no aparelho (PC e celular ficariam diferen
 
 ### Trocar exercício
 - Em cada exercício ainda não começado, de hoje em diante. Oferece só o mesmo `movimento`, entre os `permitidos` do plano; sem essa lista, o catálogo todo
-- Abre um popup. Depois da escolha, um círculo enche por 2,5 s, com "Cancelar"; a troca só é gravada quando ele fecha. Se o aparelho demorar para gravar, o círculo gira até terminar, sem "Cancelar"
+- Abre um popup. A troca é gravada no toque da escolha, enquanto um círculo enche por meio segundo. Se o aparelho demorar para gravar, o círculo gira até terminar. Não há "Cancelar": para desfazer, é só trocar de novo
 - "Só hoje" grava o plano trocado no dia e o de antes no dia seguinte. "Daqui em diante" vale naquele treino e nos planos futuros em que couber
 - Some quando não há opção, como na panturrilha
 

@@ -36,7 +36,7 @@ export function lerRetorno(hash) {
 export function criarNuvem({ url, chave, buscar = (...a) => fetch(...a) }) {
   const base = url.replace(/\/+$/, '');
 
-  async function pedir(caminho, { metodo = 'POST', acesso = '', corpo = undefined, extras = {} } = {}) {
+  async function pedir(caminho, { metodo = 'POST', acesso = '', corpo = undefined, extras = {}, comTotal = false } = {}) {
     let resposta;
     let texto;
     try {
@@ -62,7 +62,8 @@ export function criarNuvem({ url, chave, buscar = (...a) => fetch(...a) }) {
       // Página de erro ou de login de Wi-Fi no lugar da resposta esperada.
       throw new ErroDaNuvem('falha', `${resposta.status}`);
     }
-    if (resposta.ok) return lido;
+    // Content-Range: 0-24/25. Sem ele, o total fica desconhecido (NaN).
+    if (resposta.ok) return comTotal ? { lido, total: Number(resposta.headers.get('content-range')?.split('/')[1] ?? NaN) } : lido;
     const recusou = [400, 401, 403].includes(resposta.status);
     throw new ErroDaNuvem(recusou ? 'acesso' : 'falha', lido?.error_code ?? lido?.code ?? `${resposta.status}`);
   }
@@ -117,9 +118,12 @@ export function criarNuvem({ url, chave, buscar = (...a) => fetch(...a) }) {
       for (let ultimo = null; ;) {
         const filtro = new URLSearchParams({ select: 'id,colecao,dados', order: 'id.asc', limit: `${PAGINA}` });
         if (ultimo !== null) filtro.set('id', `gt.${ultimo}`);
-        const pagina = await pedir(`/rest/v1/registros?${filtro}`, { metodo: 'GET', acesso: sessao.acesso });
-        if (!pagina.length) return linhas;
+        const { lido: pagina, total } = await pedir(`/rest/v1/registros?${filtro}`, {
+          metodo: 'GET', acesso: sessao.acesso, extras: { Prefer: 'count=exact' }, comTotal: true,
+        });
         linhas.push(...pagina);
+        // Com o total, dispensa o pedido a mais que só confirmaria o fim.
+        if (!pagina.length || pagina.length >= total) return linhas;
         ultimo = pagina.at(-1).id;
       }
     },

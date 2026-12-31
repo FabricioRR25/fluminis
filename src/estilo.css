@@ -71,6 +71,9 @@ h2 { font-size: 1.25rem; line-height: 1.3; text-wrap: balance; }
 h3 { font-size: 1.25rem; font-weight: 600; line-height: 1.3; }
 .topo p { margin-top: .5rem; color: var(--apoio); }
 
+/* Resposta imediata ao toque, antes de a tela mudar. */
+button:active, .botao:active, .secundario:active, .opcao:active { opacity: .7; }
+
 /* Abas: embaixo no celular, ao lado no PC */
 .abas {
   position: fixed; inset: auto 0 0; z-index: 1;

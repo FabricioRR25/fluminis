@@ -125,8 +125,10 @@ export function useDados() {
     return aoMudarEmOutraAba(() => void recarregar());
   }, [recarregar]);
 
-  const conta = useConta(pendentes, useCallback(async (perfilMudou: boolean) => {
-    await recarregar();
+  const conta = useConta(pendentes, useCallback(async ({ recebeu, perfilMudou }: { recebeu: boolean; perfilMudou: boolean }) => {
+    // Sem nada novo da conta, só a contagem muda, e a tela não precisa ser refeita.
+    if (recebeu) await recarregar();
+    else setPendentes(await contarPendentes());
     if (perfilMudou) setPerfilImportado((n) => n + 1);
   }, [recarregar]));
 
@@ -140,7 +142,7 @@ export function useDados() {
     }
     await recarregar();
     // Sem esperar: a falta de internet não pode atrasar nem impedir o registro.
-    void conta.sincronizar();
+    void conta.enviar();
     return true;
   };
 
