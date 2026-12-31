@@ -10,6 +10,7 @@ import { Calendario } from './telas/Calendario';
 import { Progresso } from './telas/Progresso';
 import { Ajustes } from './telas/Ajustes';
 import { textoDaSincronizacao } from './conta';
+import { naoLidas } from './telas/Mensagens';
 import { jaEscolheuPlano, portaDeEntrada } from '../nucleo/regras.mjs';
 import { Marca } from './telas/Pulador';
 import { Buscando, Entrada } from './telas/Entrada';
@@ -68,6 +69,7 @@ export function App() {
 function Site({ dados, aviso }: { dados: Dados; aviso: ReactNode }) {
   const [aba, setAba] = useState(abaDoEndereco);
   const indice = ABAS.indexOf(aba);
+  const novas = naoLidas(dados.conta);
   const { area, pista, vizinha } = useArraste(IDS, indice, (novo) => {
     history.pushState(null, '', `#${IDS[novo]}`);
     setAba(ABAS[novo]);
@@ -102,6 +104,7 @@ function Site({ dados, aviso }: { dados: Dados; aviso: ReactNode }) {
           <a key={a.id} href={`#${a.id}`} aria-current={a === aba ? 'page' : undefined}>
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d={a.icone} /></svg>
             {a.nome}
+            {a.id === 'ajustes' && novas > 0 && <small className="novas"><span aria-hidden="true">{novas}</span><span className="so-leitor">, {novas === 1 ? '1 mensagem nova' : `${novas} mensagens novas`}</span></small>}
           </a>
         ))}
       </nav>

@@ -25,7 +25,7 @@ export function useHoje() {
 }
 
 /** Estado de tela guardado neste aparelho, para continuar de onde parou. Não entra na cópia nem na sincronização. */
-function useLocal<T>(chave: string, inicial: T) {
+export function useLocal<T>(chave: string, inicial: T) {
   const nome = `treino-2027:${chave}`;
   const [valor, setValor] = useState<T>(() => {
     try {

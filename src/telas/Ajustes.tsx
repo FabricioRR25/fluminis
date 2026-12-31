@@ -5,6 +5,7 @@ import { SecaoConta } from './Conta';
 import { Exportar, Importar } from './Copia';
 import { EntradaCorda } from './EntradaCorda';
 import { Montador } from './Montador';
+import { CaixaDeMensagens } from './Mensagens';
 import { FormularioPerfil } from './Perfil';
 
 export function Ajustes({ dados }: { dados: Dados }) {
@@ -26,10 +27,12 @@ export function Ajustes({ dados }: { dados: Dados }) {
         <p>{conta.email ? 'Seus dados ficam neste navegador e na sua conta.' : 'Seus dados ficam salvos só neste navegador.'}</p>
       </header>
 
+      <CaixaDeMensagens conta={conta} />
+
       <h2>Meu treino</h2>
       {trocou && <p role="status"><strong>Treino novo salvo.</strong> Ele vale a partir de {diaPorExtenso(trocou)}.</p>}
       <EntradaCorda dados={dados} />
-      <p>Mudou de lugar, de objetivo, de peso ou sentiu dor? Responda de novo e o treino é refeito. O que você já registrou continua.</p>
+      <p>Mudou de lugar, de objetivo, de peso ou sentiu dor? Responda de novo e o treino é refeito. Se a academia passou uma ficha, dá para cadastrar aqui também. O que você já registrou continua.</p>
       <button type="button" className="secundario" onClick={() => { setTrocou(''); setMontando(true); }}>Refazer meu treino</button>
 
       <h2>Perfil</h2>

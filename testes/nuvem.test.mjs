@@ -95,3 +95,20 @@ test('o retorno do e-mail é reconhecido, sem confundir com as abas', () => {
   assert.deepEqual(lerRetorno('#access_token=t&refresh_token=r&type=signup'), { tipo: 'confirmado' });
   assert.deepEqual(lerRetorno('#error=access_denied&error_code=otp_expired&error_description=x'), { tipo: 'vencido' });
 });
+
+test('a mensagem leva só o assunto e o texto; quem mandou é o banco que diz', async () => {
+  const { nuvem, pedidos } = comRede(() => resposta(201));
+  await nuvem.enviarMensagem(sessao, { assunto: 'exercicio', texto: 'Falta a remada', email: 'outro@exemplo.com' });
+  assert.equal(pedidos[0].url.pathname, '/rest/v1/mensagens');
+  assert.deepEqual(pedidos[0].corpo, { assunto: 'exercicio', texto: 'Falta a remada' });
+  assert.equal(pedidos[0].headers.Authorization, 'Bearer token');
+  await nuvem.marcarLida(sessao, 'm1');
+  await nuvem.apagarMensagem(sessao, 'm1');
+  assert.deepEqual(pedidos.slice(1).map((p) => [p.method, p.url.search]), [['PATCH', '?id=eq.m1'], ['DELETE', '?id=eq.m1']]);
+});
+
+test('a conta dona vem só do que o banco marcou', async () => {
+  const usuario = (extra) => comRede(() => resposta(200, { user: { id: 'u1', email: 'a@exemplo.com', ...extra }, access_token: 't', refresh_token: 'r', expires_in: 3600 })).nuvem;
+  assert.equal((await usuario({ app_metadata: { dono: true } }).entrar('a@exemplo.com', 'senha')).dono, true);
+  assert.equal((await usuario({ user_metadata: { dono: true }, app_metadata: {} }).entrar('a@exemplo.com', 'senha')).dono, undefined);
+});

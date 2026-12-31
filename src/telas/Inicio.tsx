@@ -28,7 +28,7 @@ export function Inicio({ dados }: { dados: Dados }) {
 /** O plano do primeiro acesso, logo depois do perfil. */
 export function PrimeiroPlano({ dados }: { dados: Dados }) {
   return (
-    <Moldura titulo="Vamos montar seu treino">
+    <Moldura titulo="Seu treino">
       <Montador dados={dados} />
       {dados.conta.email && (
         <details>

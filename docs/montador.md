@@ -46,6 +46,27 @@ São os exercícios comuns de academia, em `dados/plano.json`. O montador começ
 
 As respostas não são gravadas nem enviadas. Só o plano é salvo, com a lista de exercícios permitidos para trocas, sem dizer por que algum ficou fora.
 
+## Cadastrar o treino da academia
+A pessoa responde às mesmas perguntas de saúde e copia a ficha: quantos treinos, os exercícios de cada um, as séries e repetições e os dias. A lógica está em `nucleo/cadastro.mjs`; os limites e textos, em `cadastro`, no `dados/montador.json`; os testes, em `testes/cadastro.test.mjs`.
+
+- Os **bloqueios continuam valendo**: menor de 18, gravidez ou parto recente, sintoma, doença ou dor com sinal de alerta sem avaliação.
+- O resto é **aviso, não impedimento**. A ficha pode ter vindo de um profissional que conhece a pessoa: o site mostra o que foge e ela decide.
+
+| Avisa quando | Para quem |
+|---|---|
+| O exercício está nas listas `evitar` | Quem tem dor, começa, tem 65 ou mais ou, pelo peso e altura, evita impacto |
+| Mais de 3 dias por semana | Quem começa, tem dor, 65 ou mais ou treina com liberação médica |
+| O mesmo movimento em dias seguidos | Os mesmos |
+| Mais de 12 séries por movimento na semana | Os mesmos; para os demais, mais de 20 |
+| Menos de 8 repetições | Os mesmos |
+| Falta um dos quatro movimentos principais, ou ele aparece em 1 dia só | Todos |
+| Nenhum dia sem musculação | Todos |
+| Equilíbrio em menos de 3 dias | 65 ou mais |
+
+- Só contam para movimento e séries os exercícios que não têm `alvo` no catálogo: crucifixo e elevação lateral não valem como o principal do peito e ombros.
+- Nas trocas entram os exercícios recomendados para a pessoa, com as séries da ficha.
+- Os dias da ficha não mudam. A caminhada ou a corda ocupam os dias livres, sempre sobrando um de descanso.
+
 ## Em que cada regra se apoia
 Pesquisa de dezembro de 2026. **T**: trechos do texto completo consultados. **R**: só o resumo.
 
@@ -58,6 +79,8 @@ Pesquisa de dezembro de 2026. **T**: trechos do texto completo consultados. **R*
 | Exercício próprio para bíceps e tríceps, com poucas séries | [Rosa 2022](https://www.researchgate.net/publication/359785878_Hypertrophic_Effects_of_Single-_Versus_Multi-Joint_Exercise_of_the_Limb_Muscles_A_Systematic_Review_and_Meta-analysis) (R), 7 estudos: crescimento parecido com exercícios de uma ou de várias articulações. [Ensaio com homens treinados](https://www.researchgate.net/publication/275018077_The_effects_of_adding_single-joint_exercises_to_a_multi-joint_exercise_resistance_training_program_on_upper_body_muscle_strength_and_size_in_trained_men) (R): somar os isolados não mudou o resultado em 8 semanas. [Rosca contra remada](https://pubmed.ncbi.nlm.nih.gov/31268995/) (R): o bíceps cresceu mais com a rosca | Baixa: o ganho extra é incerto. Entra por preferência, em dose pequena |
 | Parar com 2 a 3 repetições de sobra | ACSM 2026 (T): ir até a falha não traz ganho | Boa; o número exato é incerto |
 | 4 a 12 séries por movimento na semana | [Pelland 2026](https://doi.org/10.1007/s40279-025-02344-w) (R): mais séries ajudam cada vez menos | Boa para a direção; os limites são escolha nossa |
+| Avisar acima de 20 séries por semana, para quem já treina | [Baz-Valle 2022](https://pubmed.ncbi.nlm.nih.gov/35291645/) (R), 7 estudos: 12 a 20 séries por músculo parecem bastar; acima disso, sem diferença na coxa e no bíceps, com vantagem no tríceps | Baixa: homens jovens treinados. Contar por movimento, e não por músculo, é escolha nossa |
+| Dias seguidos: avisar só quem começa ou precisa de folga | [Ensaio de 12 semanas, 2018](https://pmc.ncbi.nlm.nih.gov/articles/PMC6015912/) (R) e [ensaio de 7 semanas](https://pubmed.ncbi.nlm.nih.gov/27682004/) (R): resultado parecido em 3 dias seguidos ou alternados | Baixa: poucos homens jovens e ativos. Para os outros casos não achamos estudo; avisar é prudência |
 | 6 a 8 repetições para força; faixas mais altas também servem para músculo | ACSM 2026 (T); [Lopez 2021](https://doi.org/10.1249/mss.0000000000002585) (R) | Boa |
 | Casa e elástico funcionam | ACSM 2026 (T); [Lopes 2019](https://doi.org/10.1177/2050312119831116) (R) | Moderada |
 | Flexão no lugar do supino | [Calatayud 2015](https://doi.org/10.1519/jsc.0000000000000589) (R) | Baixa: 30 jovens treinados, 5 semanas |

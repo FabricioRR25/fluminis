@@ -3,7 +3,7 @@ import { diasEntre, faseAcademia, segundaDaSemana, somarDias } from '../../nucle
 import { planoDe } from '../plano';
 import type { FaseAcademia } from '../plano';
 import type { Dados } from '../estado';
-import { diaPorExtenso } from '../formato';
+import { diaPorExtenso, textoDaFase } from '../formato';
 import { EntradaCorda } from './EntradaCorda';
 import { atividadeDe, DiaBotao, DiaDetalhe, nomeDaAtividade } from './Dia';
 
@@ -27,7 +27,7 @@ export function Hoje({ dados }: { dados: Dados }) {
         <h1>{atividade ? nomeDaAtividade(atividade) : 'Antes do início'}</h1>
         <p>
           {data === hoje ? `Hoje, ${diaPorExtenso(data)}` : diaPorExtenso(data)}
-          {atividade && `. Semana ${atividade.semana}, fase de ${(faseAcademia(plano, atividade.semana) as FaseAcademia).nome.toLowerCase()}`}
+          {atividade && `. Semana ${atividade.semana}, ${textoDaFase((faseAcademia(plano, atividade.semana) as FaseAcademia).nome)}`}
         </p>
       </header>
       {faltam > 0 && (

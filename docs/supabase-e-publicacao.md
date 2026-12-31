@@ -31,9 +31,28 @@ Para abrir sem internet, `scripts/sem-internet.mjs` gera um `sw.js` que guarda o
 ### Ao publicar uma versão com lista nova no banco
 Rode `supabase/esquema.sql` de novo no **SQL Editor antes** de publicar. A versão com o montador grava a lista `planos`; sem isso, o banco recusa e a sincronização para. O arquivo pode ser rodado de novo sem apagar dados.
 
-## 3. Conferência
+## 3. Mensagens das pessoas para você
+Tudo no **SQL Editor** do Supabase. A ordem importa. Nunca grave o seu e-mail nem a chave em um arquivo desta pasta.
+
+1. **Ligar as mensagens.** Cole e rode `supabase/mensagens.sql`.
+2. **Dizer que a conta dona é a sua.** Cole `supabase/dono.sql`, troque `e-mail-da-conta` pelo e-mail com que você entra no site e rode. O resultado precisa mostrar uma linha com `true`. Depois, saia e entre de novo no site: aparece **Ajustes > Mensagens**.
+
+Só com isso as mensagens já chegam no site. Para receber também por e-mail:
+
+3. **Criar a conta no [Resend](https://resend.com)**, que envia o e-mail, com o mesmo endereço em que você quer receber. Sem um domínio próprio, ele [só entrega para o e-mail da conta](https://resend.com/docs/knowledge-base/403-error-resend-dev-domain), que é o que precisamos. O plano gratuito envia [até 100 por dia](https://resend.com/docs/knowledge-base/account-quotas-and-limits).
+4. **Criar a chave** no painel do Resend, em *API Keys*, com permissão só de envio.
+5. **Guardar a chave e o endereço no cofre do Supabase.** Rode, com os seus dados no lugar dos exemplos:
+   ```sql
+   select vault.create_secret('sua-chave-do-resend', 'resend_chave');
+   select vault.create_secret('seu-email', 'email_do_dono');
+   ```
+6. **Ligar o aviso.** Cole e rode `supabase/aviso-por-email.sql`.
+7. **Testar.** No site, mande uma mensagem em "Pedir ajuda com o treino". Se não chegar, olhe o spam e depois rode `select status_code, content from net._http_response order by created desc limit 3;`, que mostra a resposta do Resend.
+
+## 4. Conferência
 - `dist/` não contém `progresso.json` nem chave secreta.
 - Uma conta nova, com e-mail de fora da equipe, recebe o link, confirma, entra e preenche o perfil. "Esqueci a senha" troca a senha.
 - Duas contas diferentes não veem os dados uma da outra.
 - Sem entrar na conta, consultar `registros` com a chave pública é negado.
+- Uma conta comum não vê **Ajustes > Mensagens**, e consultar `mensagens` com o acesso dela não devolve nada.
 - Os dados pertencem ao endereço em que foram gravados: o que estiver só em `localhost` aparece no site publicado depois de sincronizar.

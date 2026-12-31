@@ -1,28 +1,23 @@
 import { useEffect, useRef, useState } from 'react';
 import montador from '../../dados/montador.json';
+import { conversaDoCadastro } from '../../nucleo/cadastro.mjs';
 import { conversa, montar } from '../../nucleo/montador.mjs';
-import { ativos, catalogo, historico, pesoAtual, segundaDaSemana, semanaDoPrograma, somarDias } from '../../nucleo/regras.mjs';
+import { semanaDoPrograma } from '../../nucleo/regras.mjs';
+import { useLocal } from '../estado';
 import type { Dados } from '../estado';
 import { diaPorExtenso, numero } from '../formato';
-import { padraoComoProprio, planoPadrao } from '../plano';
-import type { Exercicio, PlanoProprio } from '../plano';
-import { usePopupDeSalvar } from './Andamento';
+import { padraoComoProprio } from '../plano';
+import type { PlanoProprio } from '../plano';
+import { PropostaDoCadastro, SlideDoCadastro } from './Cadastro';
+import { BotaoMensagem } from './Mensagens';
+import { corpoDe, EXERCICIOS, inicios, NOMES, Quando, SuaSemana, useSalvarTreino } from './Proposta';
+import type { Pergunta, Resposta, Respostas, Titulo } from './Proposta';
 
-interface Opcao { id: string; texto: string }
-interface Pergunta { id: string; texto: string; dica?: string; itens?: string[]; opcoes: Opcao[]; varias?: boolean; nenhuma?: string }
-type Resposta = string | string[];
-type Respostas = Record<string, Resposta>;
 interface Conversa {
   passos: { pergunta: Pergunta; resposta: Resposta }[];
   proxima: Pergunta | null;
   bloqueio: { titulo: string; texto: string; urgente?: string } | null;
 }
-
-const NOMES = new Map((catalogo(planoPadrao) as Exercicio[]).map((e) => [e.id, e.nome]));
-const DIAS = { segunda: 'segunda', terca: 'terça', quarta: 'quarta', quinta: 'quinta', sexta: 'sexta', sabado: 'sábado', domingo: 'domingo' };
-
-/** Altura e peso já estão no perfil e nas pesagens; o montador não pergunta de novo. */
-const corpoDe = ({ progresso, hoje }: Dados) => ({ alturaCm: progresso.perfil.alturaCm!, pesoKg: pesoAtual(progresso, hoje) as number });
 
 /** A posição entra no histórico do navegador, para o botão ou o gesto de voltar do celular voltar uma pergunta. */
 function useSlides() {
@@ -48,14 +43,23 @@ function useSlides() {
   };
 }
 
+/** O que é da ficha da academia, e não de saúde. */
+const daFicha = (id: string) => /^(quantos|semana|exercicios-|alvos-)/.test(id);
+
 /**
- * Uma pergunta por slide, até o plano. Voltar mostra a resposta dada, que pode ser trocada.
- * As respostas vivem só nesta tela: por serem de saúde, não são gravadas.
+ * Uma pergunta por slide, até o plano: montado pelas regras ou cadastrado pela pessoa. Voltar mostra a resposta dada,
+ * que pode ser trocada. As respostas de saúde vivem só nesta tela e não são gravadas. A ficha fica no aparelho até
+ * virar treino: é comum sair para olhar o aplicativo da academia, e o celular pode recarregar a página.
  */
 export function Montador({ dados, aoTerminar, aoCancelar }: { dados: Dados; aoTerminar?: (data: string) => void; aoCancelar?: () => void }) {
-  const [respostas, setRespostas] = useState<Respostas>({});
+  const [cadastro, setCadastro] = useState(false);
+  const [saude, setSaude] = useState<Respostas>({});
+  const [ficha, setFicha] = useLocal<Respostas>('ficha', {});
+  const respostas = { ...saude, ...ficha };
+  const guardar = (id: string, r: Resposta) => (daFicha(id) ? setFicha({ ...ficha, [id]: r }) : setSaude({ ...saude, [id]: r }));
   const { posicao, sentido, avancar, voltar, encerrar } = useSlides();
-  const { passos, proxima, bloqueio } = conversa(montador, respostas, corpoDe(dados)) as Conversa;
+  const { passos, proxima, bloqueio } = (cadastro
+    ? conversaDoCadastro(montador, EXERCICIOS, respostas, corpoDe(dados)) : conversa(montador, respostas, corpoDe(dados))) as unknown as Conversa;
   // O slide 0 é a apresentação; depois das perguntas vem o plano ou a orientação.
   const indice = Math.min(posicao - 1, passos.length);
   const pergunta = passos[indice]?.pergunta ?? (indice >= 0 ? proxima : null);
@@ -68,16 +72,31 @@ export function Montador({ dados, aoTerminar, aoCancelar }: { dados: Dados; aoTe
     window.scrollTo(0, 0);
     titulo.current?.focus({ preventScroll: true });
   }, [onde]);
-  const terminou = (data: string) => { encerrar(); aoTerminar?.(data); };
+  const terminou = (data: string) => { if (cadastro) setFicha({}); encerrar(); aoTerminar?.(data); };
+  const comecar = (comFicha: boolean) => { setCadastro(comFicha); avancar(); };
+  const Fim = cadastro ? PropostaDoCadastro : Proposta;
 
   if (indice < 0) {
     return (
       <div className="montador">
         <div className={`slide ${sentido}`}>
-          <p>São perguntas rápidas, uma por vez, e dá para voltar quando quiser. O treino sai de regras baseadas em pesquisas, sem inteligência artificial, e não substitui a avaliação de um profissional.</p>
+          <p>São perguntas rápidas, começando pelas de saúde. Dá para voltar quando quiser.</p>
+          <div className="caminho">
+            <button type="button" className="botao" onClick={() => comecar(false)}>Montar um treino para mim</button>
+            <p>Sai de regras baseadas em pesquisas, sem inteligência artificial. Não substitui a avaliação de um profissional.</p>
+          </div>
+          <div className="caminho">
+            <button type="button" className="secundario" onClick={() => comecar(true)}>{ficha.quantos ? 'Continuar o cadastro do meu treino' : 'Já tenho o treino da academia'}</button>
+            <p>Você escolhe os exercícios de cada treino, e o site avisa o que foge do recomendado para você.</p>
+          </div>
+          {dados.conta.email && (
+            <div className="caminho">
+              <BotaoMensagem conta={dados.conta} assunto="treino" rotulo="Pedir ajuda com o treino" />
+              <p>Envia uma mensagem para quem cuida do site.</p>
+            </div>
+          )}
           <p>A altura e o peso vêm do que você já informou: {numero(corpoDe(dados).alturaCm)} cm e {numero(corpoDe(dados).pesoKg)} kg.{aoCancelar && ' Se o peso mudou, registre em Progresso antes de começar.'}</p>
-          <p>Suas respostas não são guardadas nem enviadas. Só o treino pronto é salvo.</p>
-          <button type="button" className="botao" onClick={avancar}>{passos.length ? 'Continuar as perguntas' : 'Começar as perguntas'}</button>
+          <p>As respostas de saúde não são guardadas nem enviadas. Só o treino pronto é salvo.</p>
           {dados.conta.planoOriginal && <Original dados={dados} aoTerminar={aoTerminar} />}
           {aoCancelar && <button type="button" className="texto" onClick={aoCancelar}>Cancelar e voltar aos ajustes</button>}
         </div>
@@ -90,12 +109,17 @@ export function Montador({ dados, aoTerminar, aoCancelar }: { dados: Dados; aoTe
         <button type="button" className="texto" onClick={voltar}>‹ Voltar</button>
         {pergunta && <span>Pergunta {indice + 1}</span>}
         {/* A quantidade muda com as respostas; a barra conta com as perguntas mais comuns. */}
-        <progress max={1} value={pergunta ? Math.min(.95, indice / 11) : 1} aria-label="Andamento das perguntas" />
+        <progress max={1} value={pergunta ? Math.min(.95, indice / (cadastro ? 10 + 2 * Number(respostas.quantos ?? 3) : 11)) : 1} aria-label="Andamento das perguntas" />
       </div>
-      {pergunta ? (
+      {pergunta?.tipo ? (
+        <SlideDoCadastro
+          key={pergunta.id} dados={dados} pergunta={pergunta} respostas={respostas} sentido={sentido} titulo={titulo}
+          mudar={(r) => guardar(pergunta.id, r)} responder={(r) => { guardar(pergunta.id, r); avancar(); }}
+        />
+      ) : pergunta ? (
         <Slide
           key={pergunta.id} pergunta={pergunta} dada={passos[indice]?.resposta} sentido={sentido} titulo={titulo}
-          responder={(r) => { setRespostas({ ...respostas, [pergunta.id]: r }); avancar(); }}
+          responder={(r) => { guardar(pergunta.id, r); avancar(); }}
         />
       ) : bloqueio ? (
         <section className={`slide ${sentido}`}>
@@ -104,17 +128,15 @@ export function Montador({ dados, aoTerminar, aoCancelar }: { dados: Dados; aoTe
           {bloqueio.urgente && <p className="aviso"><strong>{bloqueio.urgente}</strong></p>}
           <p>Tocou errado? Use "Voltar" e troque a resposta.</p>
         </section>
-      ) : <Proposta dados={dados} respostas={respostas} titulo={titulo} sentido={sentido} aoTerminar={terminou} emAjustes={!!aoTerminar} />}
+      ) : <Fim dados={dados} respostas={respostas} titulo={titulo} sentido={sentido} aoTerminar={terminou} emAjustes={!!aoTerminar} />}
     </div>
   );
 }
 
-type Titulo = React.RefObject<HTMLHeadingElement | null>;
-
 function Slide({ pergunta: p, dada, sentido, titulo, responder }: {
   pergunta: Pergunta; dada?: Resposta; sentido: string; titulo: Titulo; responder: (r: Resposta) => void;
 }) {
-  const [marcadas, setMarcadas] = useState<string[]>(p.varias && dada ? [dada].flat() : []);
+  const [marcadas, setMarcadas] = useState<string[]>(p.varias && Array.isArray(dada) ? dada : []);
   const escolhida = (id: string) => (p.varias ? marcadas.includes(id) : dada === id);
   const tocar = (id: string) => {
     if (!p.varias) responder(id);
@@ -130,37 +152,12 @@ function Slide({ pergunta: p, dada, sentido, titulo, responder }: {
         {p.opcoes.map((o) => (
           <button key={o.id} type="button" aria-pressed={p.varias || dada ? escolhida(o.id) : undefined} onClick={() => tocar(o.id)}>{o.texto}</button>
         ))}
-        {p.varias && <button type="button" aria-pressed={!marcadas.length && dada?.length === 0} onClick={() => responder([])}>{p.nenhuma}</button>}
+        {p.varias && <button type="button" aria-pressed={!marcadas.length && Array.isArray(dada) && !dada.length} onClick={() => responder([])}>{p.nenhuma}</button>}
       </div>
       {marcadas.length > 0 && <p className="slide-rodape"><button type="button" className="botao" onClick={() => responder(marcadas)}>Continuar</button></p>}
       {!p.varias && dada && <p className="slide-rodape"><button type="button" className="botao" onClick={() => responder(dada)}>Manter resposta</button></p>}
     </section>
   );
-}
-
-/** Quando o plano novo pode começar. Hoje só se nada foi registrado, para o dia não mudar depois de feito. */
-function inicios({ hoje, progresso }: Dados) {
-  if (!ativos(progresso.planos).length || hoje < progresso.perfil.dataInicio!) return [hoje];
-  const segunda: string = segundaDaSemana(somarDias(hoje, 7));
-  const fezHoje = (historico(progresso, hoje) as { data: string }[]).some((d) => d.data === hoje);
-  return fezHoje ? [segunda] : [segunda, hoje];
-}
-
-/** Salva o treino pelo popup, que só grava depois do tempo para cancelar. */
-function useSalvarTreino(dados: Dados, aoTerminar?: (data: string) => void) {
-  const abrir = usePopupDeSalvar();
-  return (data: string, plano: PlanoProprio) => {
-    const dias = Object.values(plano.semana).filter((d) => d.tipo === 'academia').length;
-    abrir({
-      esperando: 'Preparando seu treino…', salvando: 'Salvando seu treino…', pronto: 'Treino salvo',
-      detalhe: `Musculação em ${dias} dias por semana, a partir de ${data === dados.hoje ? 'hoje' : diaPorExtenso(data)}.`,
-      gravar: async () => {
-        const deuCerto = await dados.salvarPlano(data, plano);
-        if (deuCerto) aoTerminar?.(data);
-        return deuCerto;
-      },
-    });
-  };
 }
 
 function Proposta({ dados, respostas, titulo, sentido, aoTerminar, emAjustes }: {
@@ -170,7 +167,7 @@ function Proposta({ dados, respostas, titulo, sentido, aoTerminar, emAjustes }: 
   const datas = inicios(dados);
   const [escolhida, setEscolhida] = useState(datas[0]);
   const data = datas.includes(escolhida) ? escolhida : datas[0];
-  const { plano, avisos } = montar(montador, catalogo(planoPadrao), respostas, {
+  const { plano, avisos } = montar(montador, EXERCICIOS, respostas, {
     ...corpoDe(dados), semana: semanaDoPrograma(dataInicio, data), data,
   }) as unknown as { plano: PlanoProprio; avisos: string[] };
   const fases = plano.fases!;
@@ -181,20 +178,7 @@ function Proposta({ dados, respostas, titulo, sentido, aoTerminar, emAjustes }: 
   return (
     <section className={`slide proposta ${sentido}`}>
       <h2 ref={titulo} tabIndex={-1}>Seu treino está pronto</h2>
-      <div className="bloco">
-        <h3>Sua semana</h3>
-        <dl className="quadro">
-          {Object.entries(DIAS).map(([dia, nome]) => {
-            const a = plano.semana[dia];
-            const oQue = a.tipo === 'academia' ? `Treino ${a.treino}${a.aquecerComCorda ? ', com corda antes' : ''}`
-              : { corda: 'Corda', caminhada: 'Caminhada', descanso: 'Descanso' }[a.tipo];
-            return <div key={dia} style={{ display: 'contents' }}><dt>{nome}</dt><dd>{oQue}</dd></div>;
-          })}
-        </dl>
-        {plano.caminhada ? (
-          <p>Caminhada: comece com {plano.caminhada[0].minutos} min por semana, somados em qualquer dia{plano.caminhada.length > 1 && `, até chegar a ${plano.caminhada.at(-1)!.minutos}`}.</p>
-        ) : <p>Caminhada: comece com {planoPadrao.corda.fases[0].caminhadaMin} min por semana, somados em qualquer dia. Conforme a corda cresce, ela diminui, até ficar só a corda.</p>}
-      </div>
+      <SuaSemana plano={plano} />
       {Object.entries(plano.treinos).map(([letra, lista]) => (
         <div key={letra} className="bloco">
           <h3>Treino {letra}</h3>
@@ -216,16 +200,7 @@ function Proposta({ dados, respostas, titulo, sentido, aoTerminar, emAjustes }: 
         <ul className="lista">{avisos.map((a) => <li key={a}>{a}</li>)}</ul>
         <p>Dor no peito, tontura ou falta de ar fora do normal durante o treino: pare e procure atendimento de urgência.</p>
       </div>
-      {datas.length > 1 && (
-        <div className="opcoes" role="group" aria-label="Quando começar">
-          {datas.map((d) => (
-            <button key={d} type="button" aria-pressed={d === data} onClick={() => setEscolhida(d)}>
-              {d === dados.hoje ? 'Começar hoje' : `Começar ${diaPorExtenso(d)}`}
-            </button>
-          ))}
-        </div>
-      )}
-      {datas.length === 1 && emAjustes && <p>Vale a partir de {diaPorExtenso(data)}.</p>}
+      <Quando hoje={dados.hoje} datas={datas} data={data} escolher={setEscolhida} emAjustes={emAjustes} />
       <p className="slide-rodape"><button type="button" className="botao" onClick={() => usar(data, plano)}>Usar este treino</button></p>
     </section>
   );

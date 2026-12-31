@@ -53,8 +53,17 @@ Alternativas descartadas: só arquivo no aparelho (PC e celular ficariam diferen
 - "Usar o meu plano original" só aparece na conta marcada com `plano_original` em `app_metadata` (`supabase/plano-original.sql`). É uma opção de tela, não um segredo: o plano está no código público
 - Salvar um treino (montador, plano original ou próxima etapa da corda) usa o mesmo popup da troca de exercício, com o boneco pulando no círculo
 - Altura e peso vêm do perfil e da última pesagem, sem perguntar de novo
+- "Já tenho o treino da academia" cadastra a ficha da pessoa, também uma pergunta por vez: quantos treinos, os exercícios (por parte do corpo ou pelo nome, na ordem do toque), as séries e repetições e os dias. No fim, mostra o que foge do recomendado para ela; dá para usar mesmo assim
+- A ficha fica no aparelho até virar treino, para não se perder se o celular recarregar a página. As respostas de saúde, não
 - As respostas ficam só na tela; o plano entra na lista `planos` e vale a partir de hoje ou da próxima segunda
 - Exercício sem carga: ao chegar ao topo das repetições em todas as séries, sem dor, a tela sugere a forma mais difícil (`maisDificil`)
+
+### Mensagens
+- "Não achei um exercício", no cadastro, e "Pedir ajuda com o treino", na entrada, abrem um popup que manda uma mensagem para quem cuida do site. Precisa de conta e de internet; se falhar, o texto continua na tela
+- A pessoa é avisada de que o e-mail dela vai junto e de que não deve escrever dados de saúde
+- Quem lê é só a conta marcada com `dono` em `app_metadata` (`supabase/dono.sql`): em Ajustes > Mensagens, com o número de novas na aba. Quem garante isso é o banco (`supabase/mensagens.sql`), não a tela
+- O aviso por e-mail sai do próprio banco (`supabase/aviso-por-email.sql`). A chave e o endereço ficam no cofre do Supabase, nunca no código. Se o e-mail falhar, a mensagem continua salva
+- Até 5 mensagens por pessoa em 24 horas
 
 ### Trocar exercício
 - Em cada exercício ainda não começado, de hoje em diante. Oferece só o mesmo `movimento`, entre os `permitidos` do plano; sem essa lista, o catálogo todo

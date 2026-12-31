@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { criarNuvem, ErroDaNuvem, lerRetorno } from '../nucleo/nuvem.mjs';
-import type { Sessao } from '../nucleo/nuvem.mjs';
+import type { Mensagem, Sessao } from '../nucleo/nuvem.mjs';
 import { apagarTudo, contarPendentes, esquecerEnvios, marcarEnviados, temDados, unirComConta } from './banco';
 
 const PREFIXO = 'treino-2027:';
@@ -49,6 +49,23 @@ async function renovar(sessao: Sessao) {
     return null;
   }
 }
+
+/** Um pedido em nome de quem entrou. Renova o acesso vencido e tenta mais uma vez. */
+const comAcesso = <T,>(acao: (sessao: Sessao) => Promise<T>) => comTrava(async () => {
+  const semSessao = () => new ErroDaNuvem('acesso', 'encerrada');
+  let sessao: Sessao | null = lerSessao();
+  if (!sessao || (sessao as SessaoLocal).encerrada) throw semSessao();
+  if (sessao.expiraEm - 60_000 < Date.now()) sessao = await renovar(sessao);
+  if (!sessao) throw semSessao();
+  try {
+    return await acao(sessao);
+  } catch (erro) {
+    if (!(erro instanceof ErroDaNuvem && erro.tipo === 'acesso')) throw erro;
+    const nova = await renovar(sessao);
+    if (!nova) throw semSessao();
+    return acao(nova);
+  }
+});
 
 interface Resultado { situacao: Situacao; recebeu: boolean; perfilMudou: boolean }
 
@@ -107,6 +124,9 @@ const MENSAGENS: Record<string, string> = {
   validation_failed: 'Confira o e-mail digitado.',
   email_address_not_authorized: 'O site ainda não consegue enviar e-mails para este endereço. Avise quem cuida do site.',
   signup_disabled: 'O site não está aceitando contas novas no momento.',
+  P0005: 'Você já mandou 5 mensagens nas últimas 24 horas. Tente de novo amanhã.',
+  PGRST205: 'As mensagens ainda não foram ligadas neste site.',
+  encerrada: 'Seu acesso terminou. Entre de novo em Ajustes.',
 };
 
 function mensagemDeErro(erro: unknown) {
@@ -141,6 +161,9 @@ export interface Conta {
   email: string | null;
   /** Conta marcada no banco para poder escolher o plano original. */
   planoOriginal: boolean;
+  /** Conta marcada no banco para ler as mensagens do site. */
+  dono: boolean;
+  caixa: Caixa;
   situacao: Situacao;
   pendentes: number;
   sincronizar: () => Promise<void>;
@@ -150,11 +173,12 @@ export interface Conta {
   /** O que o link do e-mail trouxe; `null` em uma abertura comum. */
   retorno: typeof retornoInicial;
   esquecerRetorno: () => void;
-  // Os quatro devolvem o erro para mostrar; vazio quando deu certo.
+  // Os cinco devolvem o erro para mostrar; vazio quando deu certo.
   criarConta: (email: string, senha: string) => Promise<string>;
   reenviar: (email: string) => Promise<string>;
   recuperar: (email: string) => Promise<string>;
   trocarSenha: (senha: string) => Promise<string>;
+  enviarMensagem: (mensagem: Pick<Mensagem, 'assunto' | 'texto'>) => Promise<string>;
   /** Devolve um erro para mostrar, ou a pergunta a fazer quando os dados daqui são de outra conta. */
   entrar: (email: string, senha: string) => Promise<{ erro?: string; semConfirmar?: boolean; outra?: OutraConta }>;
   sair: (apagar: boolean) => Promise<void>;
@@ -169,11 +193,38 @@ export function textoDaSincronizacao({ situacao, pendentes }: Pick<Conta, 'situa
   return situacao === 'sincronizado' ? 'Sincronizado' : 'Sincronizando…';
 }
 
+/** As mensagens das pessoas, para a conta dona. `null` até chegarem. */
+export function useMensagens(dono: boolean) {
+  const [mensagens, setMensagens] = useState<Mensagem[] | null>(null);
+  const [erro, setErro] = useState('');
+  const fazer = useCallback((acao?: (s: Sessao) => Promise<unknown>) => tentar(async () => {
+    setMensagens(await comAcesso(async (s) => {
+      await acao?.(s);
+      return nuvem!.lerMensagens(s);
+    }));
+  }).then(setErro), []);
+  useEffect(() => {
+    if (!dono) return;
+    const aoVoltar = () => { if (document.visibilityState === 'visible') void fazer(); };
+    aoVoltar();
+    document.addEventListener('visibilitychange', aoVoltar);
+    return () => document.removeEventListener('visibilitychange', aoVoltar);
+  }, [dono, fazer]);
+  return {
+    mensagens, erro,
+    atualizar: () => fazer(),
+    marcarLida: (id: string) => fazer((s) => nuvem!.marcarLida(s, id)),
+    apagar: (id: string) => fazer((s) => nuvem!.apagarMensagem(s, id)),
+  };
+}
+export type Caixa = ReturnType<typeof useMensagens>;
+
 export function useConta(pendentes: number, aoAtualizar: (perfilMudou: boolean) => Promise<void>): Conta {
   const [sessao, setSessao] = useState(lerSessao);
   const [situacao, setSituacao] = useState<Situacao>('sincronizando');
   const [buscou, setBuscou] = useState(false);
   const [retorno, setRetorno] = useState(retornoInicial);
+  const caixa = useMensagens(sessao?.dono === true && !sessao.encerrada);
   const rodando = useRef<Promise<void> | null>(null);
   const repetir = useRef(false);
 
@@ -247,6 +298,8 @@ export function useConta(pendentes: number, aoAtualizar: (perfilMudou: boolean) 
     configurada: nuvem !== null,
     email: sessao?.email ?? null,
     planoOriginal: sessao?.planoOriginal === true,
+    dono: sessao?.dono === true,
+    caixa,
     situacao: sessao?.encerrada ? 'encerrada' : situacao,
     pendentes,
     sincronizar,
@@ -267,6 +320,7 @@ export function useConta(pendentes: number, aoAtualizar: (perfilMudou: boolean) 
     }),
     reenviar: (email) => tentar(() => nuvem!.reenviar(email, ENDERECO)),
     recuperar: (email) => tentar(() => nuvem!.recuperar(email, ENDERECO)),
+    enviarMensagem: (mensagem) => tentar(() => comAcesso((s) => nuvem!.enviarMensagem(s, mensagem))),
     trocarSenha: async (senha) => {
       if (retorno?.tipo !== 'recuperar') return 'Este link não vale mais. Peça outro.';
       const { acesso } = retorno;

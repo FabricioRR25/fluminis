@@ -1,6 +1,10 @@
 {
   "versao": 1,
   "perguntas": {
+    "quantos": {"texto": "Quantos treinos diferentes você tem?", "dica": "Conte as fichas: treino A, B, C. Se o mesmo treino se repete na semana, conte uma vez.", "opcoes": [{"id": "1", "texto": "1 treino"}, {"id": "2", "texto": "2 treinos (A e B)"}, {"id": "3", "texto": "3 treinos (A, B e C)"}, {"id": "4", "texto": "4 treinos (A a D)"}, {"id": "5", "texto": "5 treinos (A a E)"}]},
+    "exercicios": {"texto": "Quais exercícios têm no treino {treino}?", "tipo": "exercicios", "opcoes": []},
+    "alvos": {"texto": "Quantas séries e repetições no treino {treino}?", "tipo": "alvos", "opcoes": []},
+    "semana": {"texto": "Em que dias você faz cada treino?", "tipo": "semana", "opcoes": []},
     "idade": { "texto": "Qual é a sua idade?", "opcoes": [
       { "id": "menor", "texto": "Menos de 18" }, { "id": "adulto", "texto": "18 a 64" }, { "id": "idoso", "texto": "65 ou mais" } ] },
     "sintomas": { "texto": "Nos últimos meses, você sentiu algo desta lista?",
@@ -54,7 +58,7 @@
   "bloqueios": {
     "menor": { "titulo": "Este montador é só para adultos", "texto": "Antes dos 18 anos, o treino deve ser montado e acompanhado por um profissional de educação física, com o conhecimento dos responsáveis." },
     "gestacao": { "titulo": "Você precisa de um plano só seu", "texto": "Exercício costuma fazer bem na gravidez e depois do parto, mas os cuidados mudam de uma pessoa para outra. Converse com quem acompanha você e peça a orientação de um profissional." },
-    "liberacao": { "titulo": "Antes de treinar, passe por uma avaliação", "texto": "O que você marcou pede uma conversa com um médico antes de começar. Depois de liberado, volte aqui e o treino será montado em ritmo leve.", "urgente": "Se sentir agora dor no peito, falta de ar fora do normal ou desmaio, procure atendimento de urgência ou ligue 192 (SAMU)." },
+    "liberacao": { "titulo": "Antes de treinar, passe por uma avaliação", "texto": "O que você marcou pede uma conversa com um médico antes de começar. Depois de liberado, volte aqui para continuar.", "urgente": "Se sentir agora dor no peito, falta de ar fora do normal ou desmaio, procure atendimento de urgência ou ligue 192 (SAMU)." },
     "alerta": { "titulo": "Essa dor precisa ser avaliada primeiro", "texto": "O que você marcou precisa ser visto por um médico ou fisioterapeuta antes de um treino novo.", "urgente": "Perda de força, dormência entre as pernas ou dificuldade nova com urina ou fezes: procure atendimento de urgência agora. Vale o mesmo depois de uma queda forte." }
   },
   "imcSemImpacto": 30,
@@ -199,5 +203,54 @@
     "forcaSemPeso": "Só com o peso do corpo dá para ganhar força, mas o avanço tende a parar mais cedo. Halteres ou academia ajudam a continuar.",
     "emagrecer": "O exercício ajuda, mas sozinho costuma mudar o peso em poucos quilos. A alimentação pesa mais: um nutricionista pode orientar você.",
     "sempre": "Termine cada série sentindo que ainda faria mais 2 ou 3 repetições. Não precisa ir até a falha."
+  },
+  "cadastro": {
+    "grupos": [
+      {"nome": "Peito e ombros", "movimentos": ["empurrar"]},
+      {"nome": "Costas", "movimentos": ["puxar"]},
+      {"nome": "Bíceps", "movimentos": ["biceps"]},
+      {"nome": "Tríceps", "movimentos": ["triceps"]},
+      {"nome": "Coxas", "movimentos": ["joelho"]},
+      {"nome": "Glúteos e posterior", "movimentos": ["quadril"]},
+      {"nome": "Panturrilha", "movimentos": ["panturrilha"]},
+      {"nome": "Abdômen e equilíbrio", "movimentos": ["centro", "equilibrio"]}
+    ],
+    "principais": {"empurrar": "peito e ombros", "puxar": "costas", "joelho": "frente das coxas", "quadril": "glúteos e parte de trás das coxas"},
+    "repeticoes": [[5, 5], [6, 6], [6, 8], [8, 8], [8, 10], [8, 12], [10, 10], [10, 12], [12, 12], [12, 15], [15, 15], [15, 20], [20, 20]],
+    "seriesMax": 6,
+    "alvoInicial": {"series": 3, "repsMin": 8, "repsMax": 12},
+    "fase": {
+      "nome": "Treino cadastrado",
+      "blocos": {
+        "principal": {"series": 3, "repsMin": 8, "repsMax": 12, "descansoS": [90, 120]},
+        "dupla": {"series": 3, "repsMin": 8, "repsMax": 12, "descansoS": [90, 120]},
+        "final": {"series": 3, "repsMin": 8, "repsMax": 12, "descansoS": [90, 120]}
+      }
+    },
+    "diasDeCorda": {"sem": 2, "entrada": 2, "completa": 4},
+    "limites": {"diasCuidado": 3, "seriesCuidado": 12, "series": 20, "repsCuidado": 8, "diasDeEquilibrio": 3},
+    "motivos": {
+      "joelho": "Pode incomodar quem tem dor no joelho, na canela ou no tornozelo",
+      "ombro": "Pode incomodar quem tem dor no ombro",
+      "lombar": "Pode incomodar quem tem dor na parte de baixo das costas",
+      "comecando": "Pede técnica ou alguém por perto: quem está começando deve fazer com um professor ao lado",
+      "idoso": "Aos 65 anos ou mais, faça só com um professor ao lado",
+      "semImpacto": "Pelo seu peso e altura, exige sustentar muito peso do corpo"
+    },
+    "fora": {
+      "dias": "São {n} dias de musculação por semana. Pelo que você respondeu, o recomendado é até {max}, com folga entre eles.",
+      "diasComecando": "São {n} dias de musculação por semana. Para quem está começando, 2 ou 3 já funcionam bem.",
+      "seguidos": "Em dias seguidos: {lista}. Para o seu caso, é melhor ter um dia de folga antes de repetir.",
+      "falta": "Nenhum exercício principal para: {lista}. O recomendado é treinar o corpo todo.",
+      "umaVez": "Só 1 dia por semana para: {lista}. O recomendado são 2 dias ou mais.",
+      "volume": "Mais de {max} séries por semana para: {lista}. Para o seu caso, passar disso cansa mais e tende a acrescentar pouco.",
+      "reps": "Menos de {min} repetições pede muito peso, e isso não é o recomendado para você agora: {lista}.",
+      "semDescanso": "A semana não tem nenhum dia sem musculação. Deixe pelo menos um.",
+      "equilibrio": "Falta equilíbrio em {min} dias por semana, que ajuda a prevenir quedas aos 65 anos ou mais."
+    },
+    "avisos": {
+      "liberado": "Leve este treino para o médico que liberou você e siga os limites que ele deu.",
+      "dor": "Avise a sua dor a quem montou o treino. Se ela aumentar ou não melhorar em algumas semanas, procure um fisioterapeuta ou médico."
+    }
   }
 }

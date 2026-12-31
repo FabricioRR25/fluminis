@@ -9,6 +9,7 @@ export interface Exercicio {
   id: string;
   nome: string;
   bloco: Bloco;
+  movimento: string;
   medida?: 'segundos';
   segundosMin?: number;
   segundosMax?: number;
@@ -78,6 +79,8 @@ export interface PlanoProprio {
   semana: Record<string, Escolha & { aquecerComCorda?: true }>;
   treinos: Partial<Record<Letra, { id: string; bloco: Bloco }[]>>;
   fases?: FaseAcademia[];
+  /** Treino que a pessoa já tinha: séries e repetições vêm da ficha, em `excecoes`. */
+  cadastrado?: true;
   /** Do montador: o que pode entrar em uma troca. Ausente, o catálogo todo. Não diz o motivo de um exercício ficar fora. */
   permitidos?: string[];
   /** Só para quem entra na corda aos poucos. */

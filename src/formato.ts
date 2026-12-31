@@ -4,6 +4,9 @@ export function hojeLocal(agora = new Date()): string {
   return `${agora.getFullYear()}-${dois(agora.getMonth() + 1)}-${dois(agora.getDate())}`;
 }
 
+/** "fase de força"; o treino cadastrado não tem fases. */
+export const textoDaFase = (nome: string) => (/^Treino/.test(nome) ? nome.toLowerCase() : `fase de ${nome.toLowerCase()}`);
+
 export const faixa = ([de, ate]: [number, number]) => (de === ate ? `${de}` : `${de} a ${ate}`);
 
 export const minutosESegundos = (s: number) => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;

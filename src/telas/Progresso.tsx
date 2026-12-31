@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { ativos, catalogo, cinturaPorMes, dorRecente, evolucaoDoExercicio, exercicios, proximaMeta, resumoDaSemana, retaDoPeso } from '../../nucleo/regras.mjs';
 import type { Medida as RegistroDeMedida, Meta } from '../banco';
 import type { Dados } from '../estado';
-import { casas, diaCurtoComMes, diaPorExtenso, mesPorExtenso, numero } from '../formato';
+import { casas, diaCurtoComMes, diaPorExtenso, mesPorExtenso, numero, textoDaFase } from '../formato';
 import { planoDe, planoPadrao } from '../plano';
 import type { Exercicio } from '../plano';
 import { Grafico } from './Grafico';
@@ -27,7 +27,7 @@ export function Progresso({ dados }: { dados: Dados }) {
     <>
       <header className="topo">
         <h1>Progresso</h1>
-        <p>{comecou ? `Semana ${resumo.semana}, fase de ${resumo.fase.toLowerCase()}` : inicio ? `O plano começa ${diaPorExtenso(inicio)}` : 'Falta escolher a data de início'}</p>
+        <p>{comecou ? `Semana ${resumo.semana}, ${textoDaFase(resumo.fase)}` : inicio ? `O plano começa ${diaPorExtenso(inicio)}` : 'Falta escolher a data de início'}</p>
       </header>
       {!inicio && <p><a className="botao" href="#hoje">Escolher a data de início</a></p>}
       {comecou && resumo.alertas.map((a) => <p key={a} className="aviso">{a.replace(/\d{4}-\d{2}-\d{2}/, (d) => diaPorExtenso(d))}</p>)}

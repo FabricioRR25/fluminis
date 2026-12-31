@@ -14,6 +14,7 @@ Site pessoal para acompanhar um ano de emagrecimento com academia, corda e camin
 | `dados/exercicios.json` | Guia de cada exercício: passos, erros, imagens e vídeo |
 | `public/exercicios/` | Ilustrações e `CREDITOS.md` |
 | `supabase/esquema.sql` | Tabela e regras de acesso do banco |
+| `supabase/mensagens.sql`, `dono.sql`, `aviso-por-email.sql` | Mensagens das pessoas para quem cuida do site |
 | `dados/progresso.json` | Dados pessoais do usuário; fora do Git |
 | `dados/exemplo.json` | Dados fictícios para testes e telas de demonstração |
 | `nucleo/regras.mjs` | Regras do plano, em funções puras e testadas |

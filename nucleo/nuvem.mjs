@@ -28,8 +28,9 @@ export function lerRetorno(hash) {
 }
 
 /**
- * @typedef {{ usuario: string, email: string, acesso: string, renovacao: string, expiraEm: number, planoOriginal?: true }} Sessao
+ * @typedef {{ usuario: string, email: string, acesso: string, renovacao: string, expiraEm: number, planoOriginal?: true, dono?: true }} Sessao
  * @typedef {{ id: string, colecao: string, dados: any }} Linha
+ * @typedef {{ id: string, email: string | null, assunto: 'exercicio' | 'treino', texto: string, criada_em: string, lida_em: string | null }} Mensagem
  * @param {{ url: string, chave: string, buscar?: (url: string, opcoes: RequestInit) => Promise<Response> }} opcoes
  */
 export function criarNuvem({ url, chave, buscar = (...a) => fetch(...a) }) {
@@ -77,6 +78,8 @@ export function criarNuvem({ url, chave, buscar = (...a) => fetch(...a) }) {
       expiraEm: Date.now() + r.expires_in * 1000,
       // Só o dono do banco altera app_metadata (supabase/plano-original.sql).
       ...(r.user.app_metadata?.plano_original === true && { planoOriginal: true }),
+      // Decide só o que a tela mostra; quem pode ler as mensagens é o banco que confere (supabase/mensagens.sql).
+      ...(r.user.app_metadata?.dono === true && { dono: true }),
     };
   }
 
@@ -95,6 +98,17 @@ export function criarNuvem({ url, chave, buscar = (...a) => fetch(...a) }) {
     renovar: (/** @type {Sessao} */ sessao) => autenticar('refresh_token', { refresh_token: sessao.renovacao }),
     /** Encerra só a sessão deste aparelho. */
     sair: (/** @type {Pick<Sessao, 'acesso'>} */ sessao) => pedir('/auth/v1/logout?scope=local', { acesso: sessao.acesso }),
+
+    /** O banco preenche quem mandou. */
+    enviarMensagem: (/** @type {Sessao} */ sessao, /** @type {Pick<Mensagem, 'assunto' | 'texto'>} */ { assunto, texto }) =>
+      pedir('/rest/v1/mensagens', { acesso: sessao.acesso, extras: { Prefer: 'return=minimal' }, corpo: { assunto, texto } }),
+    /** As mais novas primeiro. Só a conta dona recebe alguma. @returns {Promise<Mensagem[]>} */
+    lerMensagens: (/** @type {Sessao} */ sessao) =>
+      pedir('/rest/v1/mensagens?select=id,email,assunto,texto,criada_em,lida_em&order=criada_em.desc&limit=200', { metodo: 'GET', acesso: sessao.acesso }),
+    marcarLida: (/** @type {Sessao} */ sessao, /** @type {string} */ id) =>
+      pedir(`/rest/v1/mensagens?id=eq.${encodeURIComponent(id)}`, { metodo: 'PATCH', acesso: sessao.acesso, extras: { Prefer: 'return=minimal' }, corpo: { lida_em: new Date().toISOString() } }),
+    apagarMensagem: (/** @type {Sessao} */ sessao, /** @type {string} */ id) =>
+      pedir(`/rest/v1/mensagens?id=eq.${encodeURIComponent(id)}`, { metodo: 'DELETE', acesso: sessao.acesso, extras: { Prefer: 'return=minimal' } }),
 
     /** @returns {Promise<Linha[]>} */
     async baixar(/** @type {Sessao} */ sessao) {

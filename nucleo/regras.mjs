@@ -72,7 +72,11 @@ export function planoDoDia(padrao, progresso, data) {
   if (!proprio) return padrao;
   const porId = new Map(catalogo(padrao).map((e) => [e.id, e]));
   const treinos = Object.fromEntries(Object.entries(proprio.treinos)
-    .map(([letra, lista]) => [letra, lista.map(({ id, bloco }) => ({ ...porId.get(id), bloco }))]));
+    .map(([letra, lista]) => [letra, lista.map(({ id, bloco }) => {
+      const e = porId.get(id);
+      // O que é do bloco final no plano padrão segue podendo ser salvo sem carga em outro bloco.
+      return { ...e, bloco, ...(e.bloco === 'final' && bloco !== 'final' && { cargaOpcional: true }) };
+    })]));
   const { etapa, desde } = proprio.corda ?? {};
   const corda = etapa ? { ...padrao.corda, ...(etapa === 'entrada' && padrao.corda.entrada), desde } : padrao.corda;
   return { ...padrao, semana: proprio.semana, corda, academia: { ...padrao.academia, fases: proprio.fases ?? padrao.academia.fases, treinos },
@@ -110,8 +114,10 @@ export function trocarExercicio(padrao, progresso, data, letra, de, para, soNoDi
   const antes = proprioDoDia(progresso, data) ?? comoProprio(padrao);
   const cabe = (p) => opcoesNoPlano(padrao, p, letra, de).some((e) => e.id === para);
   if (!cabe(antes)) return [];
+  // No treino cadastrado, as séries e repetições são da ficha: passam para o exercício que entra.
+  const comAlvo = (f) => (f.excecoes?.[de] && !f.excecoes[para] ? { ...f, excecoes: { ...f.excecoes, [para]: f.excecoes[de] } } : f);
   const trocado = (p) => ({
-    ...p, atualizadoEm: agora, treinos: { ...p.treinos, [letra]: p.treinos[letra].map((e) => (e.id === de ? { ...e, id: para } : e)) },
+    ...p, atualizadoEm: agora, ...(p.cadastrado && { fases: p.fases.map(comAlvo) }), treinos: { ...p.treinos, [letra]: p.treinos[letra].map((e) => (e.id === de ? { ...e, id: para } : e)) },
   });
   const em = (p, dia) => ({ ...p, id: p.data === dia ? p.id : `plano-${dia}`, data: dia, atualizadoEm: agora });
   const depois = ativos(progresso.planos ?? []).filter((p) => p.data > data);
@@ -247,11 +253,11 @@ export function situacaoDoDia(plano, progresso, data, escolha) {
   let comecou = false;
   if (tipo === 'academia') {
     previstos = plano.academia.treinos[atividade.treino].map((e) => e.id);
-    const { blocos } = faseAcademia(plano, atividade.semana);
+    const fase = faseAcademia(plano, atividade.semana);
     const series = doDia('treinos').filter((t) => t.treino === atividade.treino).flatMap((t) => t.series);
     comecou = series.length > 0;
     porSeries = plano.academia.treinos[atividade.treino]
-      .filter((e) => series.filter((s) => s.exercicio === e.id).length >= blocos[e.bloco].series).map((e) => e.id);
+      .filter((e) => series.filter((s) => s.exercicio === e.id).length >= alvoDoExercicio(fase, e).series).map((e) => e.id);
     const marcados = marca?.treino === atividade.treino ? marca.exercicios : [];
     feitos = previstos.filter((id) => marcados.includes(id) || porSeries.includes(id));
   } else {
@@ -299,13 +305,13 @@ export function dorRecente(progresso, data) {
 /** O que vem depois de uma série. Na dupla, faz os dois exercícios antes de descansar. */
 export function proximoPasso(plano, letra, semana, exercicioId, contagem, feitos) {
   const lista = plano.academia.treinos[letra];
-  const { blocos } = faseAcademia(plano, semana);
+  const fase = faseAcademia(plano, semana);
   const quantas = (e) => contagem[e.id] ?? 0;
-  const falta = (e) => !feitos.includes(e.id) && quantas(e) < blocos[e.bloco].series;
+  const falta = (e) => !feitos.includes(e.id) && quantas(e) < alvoDoExercicio(fase, e).series;
   const atual = lista.find((e) => e.id === exercicioId);
   const pendentes = lista.filter(falta);
   if (!pendentes.length) return { descansoS: 0, proximo: null };
-  const descansoS = blocos[atual.bloco].descansoS[0];
+  const descansoS = alvoDoExercicio(fase, atual).descansoS[0];
   if (atual.bloco === 'dupla') {
     const dupla = pendentes.filter((e) => e.bloco === 'dupla').sort((a, b) => quantas(a) - quantas(b));
     if (dupla.length) {

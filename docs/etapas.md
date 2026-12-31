@@ -26,5 +26,7 @@ Faça uma por vez, com `/proxima-etapa`. Marque a caixa só depois de conferir o
   *Pronto quando:* um plano só com exercícios de casa abre, registra e mostra os guias; cada exercício diz o que pede (nada, halteres ou elástico).
 - [ ] **11. Montador de treino.** Perguntas com botões, por regras, sem IA paga. Aparece depois do perfil e em Ajustes. Com peso alto para a altura, oferece a entrada gradual na corda, em três etapas. Cada exercício ainda não começado tem "Trocar exercício", só no dia ou de vez. Fontes e limites em `docs/montador.md`. Construído e conferido no navegador; faltam a publicação e a revisão de um profissional, que deve vir antes de divulgar o site.
   *Pronto quando:* toda combinação de respostas termina em um plano aceito ou em orientação para procurar um profissional; refazer não muda os dias anteriores; as respostas não ficam gravadas.
+- [ ] **12. Treino da academia e mensagens** (pedido do usuário). A pessoa cadastra a ficha que já tem, com aviso do que foge do recomendado para ela, e pode escrever para quem cuida do site. Construído; falta rodar os arquivos de `supabase/` da seção 3 de `docs/supabase-e-publicacao.md` no projeto real.
+  *Pronto quando:* a ficha cadastrada aparece igual no dia de treino; toda fuga do recomendado gera aviso; uma mensagem mandada por outra conta chega em Ajustes > Mensagens e no e-mail da conta dona, e nenhuma outra conta consegue lê-la.
 
 As etapas 6 e 7 podem vir logo depois da 3, se o usuário quiser usar no celular antes.

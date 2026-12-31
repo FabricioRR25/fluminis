@@ -107,7 +107,7 @@ export function Treino({ aquecimento, dados, data, letra, semana, fase, pode, fe
           <ul className="exercicios">
             {lista.filter((e) => e.bloco === bloco).map((e) => {
               const minhas = doExercicio(e.id);
-              const alvo = fase.blocos[bloco].series;
+              const alvo = alvoDoExercicio(fase, e).series;
               const ultima = ultimaDe(e.id);
               const sugestao = comDor ? null : (sugestaoDeCarga(plano, anteriores, e.id, semana) as Sugestao | null);
               const maisDificil: string | null = comDor ? null : sugestaoSemCarga(plano, anteriores, e.id, semana);
