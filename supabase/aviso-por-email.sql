@@ -19,11 +19,11 @@ begin
     url := 'https://api.resend.com/emails',
     headers := jsonb_build_object('Authorization', 'Bearer ' || chave, 'Content-Type', 'application/json'),
     body := jsonb_strip_nulls(jsonb_build_object(
-      'from', 'Treino 2027 <onboarding@resend.dev>',
+      'from', 'Fluminis <onboarding@resend.dev>',
       'to', jsonb_build_array(destino),
       'reply_to', new.email,
-      'subject', case new.assunto when 'exercicio' then 'Treino 2027: falta um exercício' else 'Treino 2027: pedido de treino' end,
-      'text', new.texto || E'\n\nDe: ' || coalesce(new.email, 'sem e-mail') || E'\nTambém está em Ajustes > Mensagens, no site.'
+      'subject', case new.assunto when 'exercicio' then 'Fluminis: falta um exercício' else 'Fluminis: pedido de treino' end,
+      'text', new.texto || E'\n\nDe: ' || coalesce(new.email, 'sem e-mail') || E'\nTambém está em Conta > Mensagens, no site.'
     ))
   );
   return null;

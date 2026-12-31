@@ -47,7 +47,7 @@ Alternativas descartadas: só arquivo no aparelho (PC e celular ficariam diferen
 - Botão "Senti dor": pede local e nível, de 1 a 10
 
 ### Montador
-- Depois do perfil e em Ajustes > "Refazer meu treino". Uma pergunta por slide, com botões e barra de andamento. "Voltar", na tela ou no gesto do celular, mostra a resposta dada, que pode ser mantida ou trocada
+- Depois do perfil e em Conta > Meu treino > "Refazer meu treino". Uma pergunta por slide, com botões e barra de andamento. "Voltar", na tela ou no gesto do celular, mostra a resposta dada, que pode ser mantida ou trocada
 - Termina em um plano, com avisos, ou na orientação de procurar um profissional. Regras e fontes em `docs/montador.md`
 - Quem não tem a corda como recomendação pode tocar em "Quero corda": vê os motivos e escolhe entre o recomendado e seguir mesmo assim
 - "Usar o meu plano original" só aparece na conta marcada com `plano_original` em `app_metadata` (`supabase/plano-original.sql`). É uma opção de tela, não um segredo: o plano está no código público
@@ -61,7 +61,7 @@ Alternativas descartadas: só arquivo no aparelho (PC e celular ficariam diferen
 ### Mensagens
 - "Não achei um exercício", no cadastro, e "Pedir ajuda com o treino", na entrada, abrem um popup que manda uma mensagem para quem cuida do site. Precisa de conta e de internet; se falhar, o texto continua na tela
 - A pessoa é avisada de que o e-mail dela vai junto e de que não deve escrever dados de saúde
-- Quem lê é só a conta marcada com `dono` em `app_metadata` (`supabase/dono.sql`): em Ajustes > Mensagens, com o número de novas na aba. Quem garante isso é o banco (`supabase/mensagens.sql`), não a tela
+- Quem lê é só a conta marcada com `dono` em `app_metadata` (`supabase/dono.sql`): em Conta > Mensagens, com o número de novas na aba. Quem garante isso é o banco (`supabase/mensagens.sql`), não a tela
 - O aviso por e-mail sai do próprio banco (`supabase/aviso-por-email.sql`). A chave e o endereço ficam no cofre do Supabase, nunca no código. Se o e-mail falhar, a mensagem continua salva
 - Até 5 mensagens por pessoa em 24 horas
 
@@ -107,7 +107,8 @@ Alternativas descartadas: só arquivo no aparelho (PC e celular ficariam diferen
 - A caminhada tem meta semanal (`caminhadaMin` da fase da corda) e é somada em blocos em qualquer dia, sem trocar a atividade. Um registro por dia, com `id` `caminhada-<data>`
 - Alertas de `resumoDaSemana`
 
-### Ajustes
+### Conta
+- Abre em um menu; cada opção tem a sua tela e o seu endereço (`#conta/treino`, `mensagens`, `perfil`, `acesso`, `copia`), e o voltar do celular volta ao menu. Mensagens só aparece para a conta dona
 - Perfil: altura, peso inicial, data de início e metas
 - Entrar, sair e estado da sincronização
 - Créditos das ilustrações
@@ -164,9 +165,9 @@ Alternativas descartadas: só arquivo no aparelho (PC e celular ficariam diferen
 Legível a um braço de distância: números grandes, contraste alto, alvos de toque de pelo menos 48 px. Usável com uma mão em telas a partir de 360 px. No PC, aproveita a largura: treino e guia lado a lado, gráficos maiores.
 
 - **Cores:** fundo grafite, laranja para agir e para a corda, verde para o que foi feito. Sempre escuro, mesmo com o aparelho no tema claro. Títulos e números em Barlow Condensed e textos em Barlow, servidas pelo próprio site (`public/fontes/`, licença OFL)
-- **Marca:** a figura pulando, com a corda por cima da cabeça. Nunca só o arco sob o nome, que lembra a marca de outra empresa
+- **Marca:** um halter branco acima de um rio laranja. Vem do nome: *fluminis* é "do rio" em latim. O boneco pulando fica só no que é da corda e no círculo de salvar
 - **Colunas:** toda tela tem uma coluna centralizada (`--coluna`: 40rem; Calendário e Progresso, 60rem)
-- **Abertura:** a figura pula corda acima do nome e some assim que os dados chegam, sem espera artificial
+- **Abertura:** a água balança embaixo do halter, acima do nome, e a tela some assim que os dados chegam, sem espera artificial
 - **Dias em círculos:** o anel fecha conforme o que foi feito. Um dia perdido fica neutro, e não há contagem de dias seguidos
 - **Cronômetro de corda:** o anel é a corda e encurta com o tempo; a figura pula ou repousa. A cor da tela inteira muda a cada troca
 - **Histórico em Progresso:** os dias com atividade, do mais novo para o mais antigo, por `historico` em `nucleo/regras.mjs`

@@ -98,7 +98,7 @@ export function Montador({ dados, aoTerminar, aoCancelar }: { dados: Dados; aoTe
           <p>A altura e o peso vêm do que você já informou: {numero(corpoDe(dados).alturaCm)} cm e {numero(corpoDe(dados).pesoKg)} kg.{aoCancelar && ' Se o peso mudou, registre em Progresso antes de começar.'}</p>
           <p>As respostas de saúde não são guardadas nem enviadas. Só o treino pronto é salvo.</p>
           {dados.conta.planoOriginal && <Original dados={dados} aoTerminar={aoTerminar} />}
-          {aoCancelar && <button type="button" className="texto" onClick={aoCancelar}>Cancelar e voltar aos ajustes</button>}
+          {aoCancelar && <button type="button" className="texto" onClick={aoCancelar}>Cancelar</button>}
         </div>
       </div>
     );
@@ -128,7 +128,7 @@ export function Montador({ dados, aoTerminar, aoCancelar }: { dados: Dados; aoTe
           {bloqueio.urgente && <p className="aviso"><strong>{bloqueio.urgente}</strong></p>}
           <p>Tocou errado? Use "Voltar" e troque a resposta.</p>
         </section>
-      ) : <Fim dados={dados} respostas={respostas} titulo={titulo} sentido={sentido} aoTerminar={terminou} emAjustes={!!aoTerminar} />}
+      ) : <Fim dados={dados} respostas={respostas} titulo={titulo} sentido={sentido} aoTerminar={terminou} refazendo={!!aoTerminar} />}
     </div>
   );
 }
@@ -160,8 +160,8 @@ function Slide({ pergunta: p, dada, sentido, titulo, responder }: {
   );
 }
 
-function Proposta({ dados, respostas, titulo, sentido, aoTerminar, emAjustes }: {
-  dados: Dados; respostas: Respostas; titulo: Titulo; sentido: string; aoTerminar: (data: string) => void; emAjustes: boolean;
+function Proposta({ dados, respostas, titulo, sentido, aoTerminar, refazendo }: {
+  dados: Dados; respostas: Respostas; titulo: Titulo; sentido: string; aoTerminar: (data: string) => void; refazendo: boolean;
 }) {
   const { dataInicio } = dados.progresso.perfil;
   const datas = inicios(dados);
@@ -200,7 +200,7 @@ function Proposta({ dados, respostas, titulo, sentido, aoTerminar, emAjustes }: 
         <ul className="lista">{avisos.map((a) => <li key={a}>{a}</li>)}</ul>
         <p>Dor no peito, tontura ou falta de ar fora do normal durante o treino: pare e procure atendimento de urgência.</p>
       </div>
-      <Quando hoje={dados.hoje} datas={datas} data={data} escolher={setEscolhida} emAjustes={emAjustes} />
+      <Quando hoje={dados.hoje} datas={datas} data={data} escolher={setEscolhida} refazendo={refazendo} />
       <p className="slide-rodape"><button type="button" className="botao" onClick={() => usar(data, plano)}>Usar este treino</button></p>
     </section>
   );

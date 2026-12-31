@@ -9,7 +9,7 @@ interface MetaDigitada { chave: number; mes: string; minKg: string; maxKg: strin
 
 const dentro = (n: number | null, [min, max]: number[]) => n !== null && n >= min && n <= max;
 
-/** Perfil, usado no primeiro acesso e em Ajustes. As metas só aparecem em Ajustes. */
+/** Perfil, usado no primeiro acesso e em Conta. As metas só aparecem em Conta. */
 export function FormularioPerfil({ dados, botao, comMetas = false }: { dados: Dados; botao: string; comMetas?: boolean }) {
   const { perfil } = dados.progresso;
   const [altura, setAltura] = useState(numero(perfil.alturaCm));

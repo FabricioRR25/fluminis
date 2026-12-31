@@ -12,7 +12,7 @@ interface Situacao {
   caminhadaMinima: number; marcada: string | null; pronto: boolean;
 }
 
-/** O caminho gradual da caminhada até a corda. Em Hoje aparece só na hora de passar de etapa; em Ajustes, sempre. */
+/** O caminho gradual da caminhada até a corda. Em Hoje aparece só na hora de passar de etapa; em Conta > Meu treino, sempre. */
 export function EntradaCorda({ dados, soPronto }: { dados: Dados; soPronto?: boolean }) {
   const abrir = usePopupDeSalvar();
   const s = entradaNaCorda(planoPadrao, dados.progresso, dados.hoje) as Situacao | null;

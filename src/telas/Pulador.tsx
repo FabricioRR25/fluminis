@@ -14,9 +14,6 @@ export function Pulador({ estado = '' }: { estado?: 'pulando' | 'descansando' | 
   );
 }
 
-/** A marca do site: alguém pulando, com a corda por cima. */
-export const Marca = ({ classe }: { classe: string }) => <p className={classe}><Pulador />Treino 2027</p>;
-
 const RAIO = 146;
 
 /** Anel feito de corda, que encurta conforme o tempo da etapa acaba. */

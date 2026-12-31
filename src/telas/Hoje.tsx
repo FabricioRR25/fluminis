@@ -43,7 +43,7 @@ export function Hoje({ dados }: { dados: Dados }) {
       {data === hoje && <EntradaCorda dados={dados} soPronto />}
       <DiaDetalhe dados={dados} data={data} />
       {dados.lembrarCopia && (
-        <p className="aviso">Faz mais de uma semana que seus dados não têm uma cópia nova. <a href="#ajustes">Exportar em Ajustes</a></p>
+        <p className="aviso">Faz mais de uma semana que seus dados não têm uma cópia nova. <a href="#conta/copia">Exportar agora</a></p>
       )}
     </>
   );

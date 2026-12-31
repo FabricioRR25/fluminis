@@ -126,7 +126,7 @@ const MENSAGENS: Record<string, string> = {
   signup_disabled: 'O site não está aceitando contas novas no momento.',
   P0005: 'Você já mandou 5 mensagens nas últimas 24 horas. Tente de novo amanhã.',
   PGRST205: 'As mensagens ainda não foram ligadas neste site.',
-  encerrada: 'Seu acesso terminou. Entre de novo em Ajustes.',
+  encerrada: 'Seu acesso terminou. Entre de novo em Conta.',
 };
 
 function mensagemDeErro(erro: unknown) {
@@ -186,7 +186,7 @@ export interface Conta {
 
 export function textoDaSincronizacao({ situacao, pendentes }: Pick<Conta, 'situacao' | 'pendentes'>) {
   const faltam = pendentes ? `, ${pendentes} para enviar` : '';
-  if (situacao === 'encerrada') return `Entre de novo em Ajustes para sincronizar${faltam}`;
+  if (situacao === 'encerrada') return `Entre de novo em Conta para sincronizar${faltam}`;
   if (situacao === 'sem-conexao') return `Sem conexão${faltam}`;
   if (situacao === 'falha' || situacao === 'nao-reconhecido') return `Não sincronizado${faltam}`;
   if (pendentes) return `Pendente${faltam}`;

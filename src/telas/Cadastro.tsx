@@ -163,8 +163,8 @@ function Semana({ pergunta, respostas, mudar, responder }: Passo) {
 }
 
 /** O treino cadastrado, para conferir, com o que foge do recomendado para a pessoa. */
-export function PropostaDoCadastro({ dados, respostas, titulo, sentido, aoTerminar, emAjustes }: {
-  dados: Dados; respostas: Respostas; titulo: Titulo; sentido: string; aoTerminar: (data: string) => void; emAjustes: boolean;
+export function PropostaDoCadastro({ dados, respostas, titulo, sentido, aoTerminar, refazendo }: {
+  dados: Dados; respostas: Respostas; titulo: Titulo; sentido: string; aoTerminar: (data: string) => void; refazendo: boolean;
 }) {
   const datas = inicios(dados);
   const [escolhida, setEscolhida] = useState(datas[0]);
@@ -200,7 +200,7 @@ export function PropostaDoCadastro({ dados, respostas, titulo, sentido, aoTermin
         <ul className="lista">{avisos.map((a) => <li key={a}>{a}</li>)}</ul>
         <p>Dor no peito, tontura ou falta de ar fora do normal durante o treino: pare e procure atendimento de urgência.</p>
       </div>
-      <Quando hoje={dados.hoje} datas={datas} data={data} escolher={setEscolhida} emAjustes={emAjustes} />
+      <Quando hoje={dados.hoje} datas={datas} data={data} escolher={setEscolhida} refazendo={refazendo} />
       <p className="slide-rodape">
         <button type="button" className="botao" onClick={() => usar(data, plano)}>{fora.length ? 'Entendi, usar mesmo assim' : 'Usar este treino'}</button>
       </p>

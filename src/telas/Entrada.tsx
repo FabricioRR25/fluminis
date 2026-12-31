@@ -2,15 +2,16 @@ import { useEffect, useRef, useState } from 'react';
 import type { ReactNode } from 'react';
 import { SENHA_MIN } from '../../nucleo/regras.mjs';
 import type { Conta } from '../conta';
+import { NOME } from '../nome';
 import { FormularioConta } from './Conta';
-import { Marca } from './Pulador';
+import { Marca } from './Marca';
 
 /** Moldura das telas de antes dos treinos, sem o menu. */
 export function Moldura({ titulo, children }: { titulo: string; children: ReactNode }) {
   const topo = useRef<HTMLHeadingElement>(null);
   const primeira = useRef(titulo);
   useEffect(() => {
-    document.title = `${titulo} | Treino 2027`;
+    document.title = `${titulo} | ${NOME}`;
     window.scrollTo(0, 0);
     // Ao trocar de tela, o botão tocado some; o foco vai para o título, para o leitor de tela acompanhar.
     if (titulo !== primeira.current) topo.current?.focus();

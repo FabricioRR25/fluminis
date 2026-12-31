@@ -96,7 +96,7 @@ export function DiaDetalhe({ dados, data }: { dados: Dados; data: string }) {
       {!pode && (
         <div className="aviso">
           <p><strong>Ainda não dá para marcar este dia.</strong> A marcação abre {diaPorExtenso(data)}.</p>
-          {dados.hoje < inicio && <p><a className="secundario" href="#ajustes">Já comecei: mudar a data de início</a></p>}
+          {dados.hoje < inicio && <p><a className="secundario" href="#conta/perfil">Já comecei: mudar a data de início</a></p>}
         </div>
       )}
       {recente && (

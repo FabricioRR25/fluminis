@@ -1,6 +1,6 @@
 ---
 name: proxima-etapa
-description: Constrói a próxima etapa pendente do aplicativo Treino 2027. Usar quando o usuário pedir para começar, continuar ou avançar a construção do aplicativo.
+description: Constrói a próxima etapa pendente do aplicativo Fluminis. Usar quando o usuário pedir para começar, continuar ou avançar a construção do aplicativo.
 ---
 
 # Próxima etapa

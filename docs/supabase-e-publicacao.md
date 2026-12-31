@@ -35,7 +35,7 @@ Rode `supabase/esquema.sql` de novo no **SQL Editor antes** de publicar. A vers�
 Tudo no **SQL Editor** do Supabase. A ordem importa. Nunca grave o seu e-mail nem a chave em um arquivo desta pasta.
 
 1. **Ligar as mensagens.** Cole e rode `supabase/mensagens.sql`.
-2. **Dizer que a conta dona é a sua.** Cole `supabase/dono.sql`, troque `e-mail-da-conta` pelo e-mail com que você entra no site e rode. O resultado precisa mostrar uma linha com `true`. Depois, saia e entre de novo no site: aparece **Ajustes > Mensagens**.
+2. **Dizer que a conta dona é a sua.** Cole `supabase/dono.sql`, troque `e-mail-da-conta` pelo e-mail com que você entra no site e rode. O resultado precisa mostrar uma linha com `true`. Depois, saia e entre de novo no site: aparece **Conta > Mensagens**.
 
 Só com isso as mensagens já chegam no site. Para receber também por e-mail:
 
@@ -54,5 +54,5 @@ Só com isso as mensagens já chegam no site. Para receber também por e-mail:
 - Uma conta nova, com e-mail de fora da equipe, recebe o link, confirma, entra e preenche o perfil. "Esqueci a senha" troca a senha.
 - Duas contas diferentes não veem os dados uma da outra.
 - Sem entrar na conta, consultar `registros` com a chave pública é negado.
-- Uma conta comum não vê **Ajustes > Mensagens**, e consultar `mensagens` com o acesso dela não devolve nada.
+- Uma conta comum não vê **Conta > Mensagens**, e consultar `mensagens` com o acesso dela não devolve nada.
 - Os dados pertencem ao endereço em que foram gravados: o que estiver só em `localhost` aparece no site publicado depois de sincronizar.

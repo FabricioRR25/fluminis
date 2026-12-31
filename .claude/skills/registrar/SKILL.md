@@ -15,6 +15,6 @@ description: Registra peso, cintura, treino, corda, caminhada ou dor em dados/pr
 4. Se já houver registro igual no mesmo dia, pergunte se é correção ou um novo. Na correção, altere o registro e atualize `atualizadoEm`.
 5. Acrescente com `id` novo (`crypto.randomUUID()`) e `atualizadoEm` em UTC. Não altere outros registros. Para excluir, marque `"excluido": true`.
 6. Rode `npm run -s resumo`, que também valida o arquivo. Corrija se apontar erro.
-7. Responda em uma ou duas linhas com o que foi salvo e qualquer alerta. Se o site já estiver em uso, lembre que este arquivo é separado: para o registro aparecer lá, é preciso importar em Ajustes. No dia a dia, o melhor é registrar direto no site.
+7. Responda em uma ou duas linhas com o que foi salvo e qualquer alerta. Se o site já estiver em uso, lembre que este arquivo é separado: para o registro aparecer lá, é preciso importar em Conta > Cópia de segurança. No dia a dia, o melhor é registrar direto no site.
 
 Se o usuário relatar dor no peito, tontura ou falta de ar fora do normal, oriente primeiro a parar e procurar atendimento de urgência; registre depois.

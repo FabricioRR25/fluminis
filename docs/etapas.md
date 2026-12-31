@@ -2,7 +2,7 @@
 
 Faça uma por vez, com `/proxima-etapa`. Marque a caixa só depois de conferir o critério.
 
-- [x] **1. Estrutura.** Vite, React e TypeScript nesta pasta, sem apagar o que existe. Quatro abas: Hoje, Calendário, Progresso e Ajustes (a de corda saiu a pedido do usuário; ela fica no dia de treino). Lê `dados/plano.json` e usa `nucleo/regras.mjs`.
+- [x] **1. Estrutura.** Vite, React e TypeScript nesta pasta, sem apagar o que existe. Quatro abas: Hoje, Calendário, Progresso e Conta, antes chamada Ajustes (a de corda saiu a pedido do usuário; ela fica no dia de treino). Lê `dados/plano.json` e usa `nucleo/regras.mjs`.
   *Pronto quando:* `npm run dev` abre, as abas funcionam em 360 px e em 1280 px, `npm run build` e `npm test` passam.
 - [x] **1.1. Marcar e calendário** (pedido do usuário). Data de início, marcação do que foi feito, calendário e gravação em IndexedDB.
   *Pronto quando:* marcar, fechar e reabrir mantém tudo; o calendário destaca a data do aparelho e muda à meia-noite; dias futuros não podem ser marcados.
@@ -24,9 +24,9 @@ Faça uma por vez, com `/proxima-etapa`. Marque a caixa só depois de conferir o
   *Pronto quando:* com um plano próprio, os dias a partir da data dele mudam e os anteriores não; o plano sincroniza; quem não tem plano próprio não percebe diferença.
 - [x] **10. Exercícios para casa.** Oito exercícios novos, com guia e ilustração: flexão, flexão com apoio alto, remada com halter, remada com elástico, agachamento na cadeira, avanço, ponte de glúteos e terra romeno com halteres. O plano padrão não muda.
   *Pronto quando:* um plano só com exercícios de casa abre, registra e mostra os guias; cada exercício diz o que pede (nada, halteres ou elástico).
-- [ ] **11. Montador de treino.** Perguntas com botões, por regras, sem IA paga. Aparece depois do perfil e em Ajustes. Com peso alto para a altura, oferece a entrada gradual na corda, em três etapas. Cada exercício ainda não começado tem "Trocar exercício", só no dia ou de vez. Fontes e limites em `docs/montador.md`. Construído e conferido no navegador; faltam a publicação e a revisão de um profissional, que deve vir antes de divulgar o site.
+- [ ] **11. Montador de treino.** Perguntas com botões, por regras, sem IA paga. Aparece depois do perfil e em Conta > Meu treino. Com peso alto para a altura, oferece a entrada gradual na corda, em três etapas. Cada exercício ainda não começado tem "Trocar exercício", só no dia ou de vez. Fontes e limites em `docs/montador.md`. Construído e conferido no navegador; faltam a publicação e a revisão de um profissional, que deve vir antes de divulgar o site.
   *Pronto quando:* toda combinação de respostas termina em um plano aceito ou em orientação para procurar um profissional; refazer não muda os dias anteriores; as respostas não ficam gravadas.
 - [ ] **12. Treino da academia e mensagens** (pedido do usuário). A pessoa cadastra a ficha que já tem, com aviso do que foge do recomendado para ela, e pode escrever para quem cuida do site. Construído; falta rodar os arquivos de `supabase/` da seção 3 de `docs/supabase-e-publicacao.md` no projeto real.
-  *Pronto quando:* a ficha cadastrada aparece igual no dia de treino; toda fuga do recomendado gera aviso; uma mensagem mandada por outra conta chega em Ajustes > Mensagens e no e-mail da conta dona, e nenhuma outra conta consegue lê-la.
+  *Pronto quando:* a ficha cadastrada aparece igual no dia de treino; toda fuga do recomendado gera aviso; uma mensagem mandada por outra conta chega em Conta > Mensagens e no e-mail da conta dona, e nenhuma outra conta consegue lê-la.
 
 As etapas 6 e 7 podem vir logo depois da 3, se o usuário quiser usar no celular antes.

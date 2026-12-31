@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import type { Mensagem } from '../../nucleo/nuvem.mjs';
 import type { Conta } from '../conta';
 import { diaCurtoComMes, hojeLocal } from '../formato';
+import { NOME } from '../nome';
 
 const TEXTOS = {
   exercicio: { titulo: 'Qual exercício está faltando?', rotulo: 'Nome do exercício e em qual treino ele está', dica: 'Se ele tiver outro nome ou um link de vídeo, escreva também. Enquanto isso, você pode continuar com os outros.' },
@@ -76,8 +77,7 @@ export function CaixaDeMensagens({ conta }: { conta: Conta }) {
   const { mensagens, erro, atualizar } = conta.caixa;
   if (!conta.dono) return null;
   return (
-    <section aria-labelledby="titulo-mensagens" className="conta">
-      <h2 id="titulo-mensagens">Mensagens</h2>
+    <section className="conta">
       {erro && <p className="erro-campo" role="alert">{erro}</p>}
       {!mensagens ? !erro && <p>Buscando…</p> : !mensagens.length ? <p>Nenhuma mensagem por enquanto.</p> : (
         <ul className="mensagens">{mensagens.map((m) => <Item key={m.id} mensagem={m} conta={conta} />)}</ul>
@@ -92,11 +92,11 @@ function Item({ mensagem: m, conta }: { mensagem: Mensagem; conta: Conta }) {
   const assunto = m.assunto === 'exercicio' ? 'Falta um exercício' : 'Pedido de treino';
   return (
     <li className={`bloco conta ${m.lida_em ? '' : 'nova'}`}>
-      <h3>{assunto}{!m.lida_em && ' (nova)'}</h3>
+      <h2>{assunto}{!m.lida_em && ' (nova)'}</h2>
       <p className="escrita">{m.texto}</p>
       <p className="ultima">{m.email ?? 'Sem e-mail'}, {diaCurtoComMes(hojeLocal(new Date(m.criada_em)))}</p>
       <p className="videos">
-        {m.email && <a className="secundario" href={`mailto:${encodeURIComponent(m.email)}?subject=${encodeURIComponent('Treino 2027')}`}>Responder</a>}
+        {m.email && <a className="secundario" href={`mailto:${encodeURIComponent(m.email)}?subject=${encodeURIComponent(NOME)}`}>Responder</a>}
         {!m.lida_em && <button type="button" className="secundario" onClick={() => void conta.caixa.marcarLida(m.id)}>Marcar como lida</button>}
         {apagando
           ? <button type="button" className="secundario" onClick={() => void conta.caixa.apagar(m.id)}>Apagar de vez</button>

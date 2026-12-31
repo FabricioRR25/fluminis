@@ -1,4 +1,4 @@
-# Treino 2027
+# Fluminis
 
 Site pessoal para acompanhar um ano de emagrecimento com academia, corda e caminhada. É usado no navegador do PC e do celular, com os mesmos dados nos dois; na academia, muitas vezes sem internet. Dados no Supabase, site no GitHub Pages. Fale com o usuário em português do Brasil.
 

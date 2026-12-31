@@ -5,7 +5,7 @@ description: Analisa a semana de treino e o progresso com base em dados/progress
 
 # Revisar a semana
 
-1. Se o usuário já usa o site, peça para exportar em Ajustes, no PC, e confirme que o arquivo exportado mais recente está em `dados/progresso.json`. Antes de substituir o atual, guarde uma cópia em `dados/backups/`.
+1. Se o usuário já usa o site, peça para exportar em Conta > Cópia de segurança, no PC, e confirme que o arquivo exportado mais recente está em `dados/progresso.json`. Antes de substituir o atual, guarde uma cópia em `dados/backups/`.
 2. Rode `npm run -s resumo`. Para uma semana passada, use `npm run -s resumo -- --hoje=AAAA-MM-DD` com o domingo daquela semana. Os números vêm do comando; não calcule de cabeça.
 3. Leia as observações e dores do período no arquivo.
 4. Responda de forma curta:

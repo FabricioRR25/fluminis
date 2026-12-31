@@ -8,24 +8,29 @@ import { useDados } from './estado';
 import type { Dados } from './estado';
 import { Calendario } from './telas/Calendario';
 import { Progresso } from './telas/Progresso';
-import { Ajustes } from './telas/Ajustes';
+import { AbaConta } from './telas/AbaConta';
+import { NOME } from './nome';
 import { textoDaSincronizacao } from './conta';
 import { naoLidas } from './telas/Mensagens';
 import { jaEscolheuPlano, portaDeEntrada } from '../nucleo/regras.mjs';
-import { Marca } from './telas/Pulador';
+import { Marca } from './telas/Marca';
 import { Buscando, Entrada } from './telas/Entrada';
 import { Inicio, PrimeiroPlano } from './telas/Inicio';
 
-const ABAS: { id: string; nome: string; Tela: (p: { dados: Dados }) => ReactNode; icone: string }[] = [
+const ABAS: { id: string; nome: string; Tela: (p: { dados: Dados; parte: string }) => ReactNode; icone: string }[] = [
   { id: 'hoje', nome: 'Hoje', Tela: Hoje, icone: 'M2 12h3M19 12h3M5 7v10M8 5v14M16 5v14M19 7v10M8 12h8' },
   { id: 'calendario', nome: 'Calendário', Tela: Calendario, icone: 'M4 6h16v14H4zM4 11h16M8 3v5M16 3v5' },
   { id: 'progresso', nome: 'Progresso', Tela: Progresso, icone: 'M4 4v16h16M8 9l4 4 3-2 5 5' },
-  { id: 'ajustes', nome: 'Ajustes', Tela: Ajustes, icone: 'M4 7h9M17 7h3M4 17h3M11 17h9M15 5v4M9 15v4' },
+  { id: 'conta', nome: 'Conta', Tela: AbaConta, icone: 'M16 8a4 4 0 1 1-8 0 4 4 0 0 1 8 0M4 20c0-4 4-5.5 8-5.5s8 1.5 8 5.5' },
 ];
 
 const IDS = ABAS.map((a) => a.id);
 
-const abaDoEndereco = () => ABAS.find((a) => `#${a.id}` === location.hash) ?? ABAS[0];
+/** O endereço é `#aba` ou `#aba/parte`. `#ajustes` é o nome antigo da aba Conta, que pode estar salvo nos favoritos. */
+function lerEndereco() {
+  const [id, parte = ''] = location.hash.slice(1).split('/');
+  return { aba: ABAS.find((a) => a.id === (id === 'ajustes' ? 'conta' : id)) ?? ABAS[0], parte };
+}
 
 /** Conta, perfil e plano antes dos treinos. Isto organiza o acesso; quem protege os dados é o banco (supabase/esquema.sql). */
 export function App() {
@@ -67,12 +72,12 @@ export function App() {
 }
 
 function Site({ dados, aviso }: { dados: Dados; aviso: ReactNode }) {
-  const [aba, setAba] = useState(abaDoEndereco);
+  const [{ aba, parte }, setEndereco] = useState(lerEndereco);
   const indice = ABAS.indexOf(aba);
   const novas = naoLidas(dados.conta);
   const { area, pista, vizinha } = useArraste(IDS, indice, (novo) => {
     history.pushState(null, '', `#${IDS[novo]}`);
-    setAba(ABAS[novo]);
+    setEndereco({ aba: ABAS[novo], parte: '' });
     window.scrollTo(0, 0);
   });
 
@@ -80,7 +85,7 @@ function Site({ dados, aviso }: { dados: Dados; aviso: ReactNode }) {
     // Quem chega do perfil ou do montador vem de uma página rolada.
     window.scrollTo(0, 0);
     const trocar = () => {
-      setAba(abaDoEndereco());
+      setEndereco(lerEndereco());
       window.scrollTo(0, 0);
     };
     // popstate cobre o botão voltar depois de um arraste, que não muda o endereço por link.
@@ -93,7 +98,7 @@ function Site({ dados, aviso }: { dados: Dados; aviso: ReactNode }) {
   }, []);
 
   useEffect(() => {
-    document.title = `${aba.nome} | Treino 2027`;
+    document.title = `${aba.nome} | ${NOME}`;
   }, [aba]);
 
   return (
@@ -104,7 +109,7 @@ function Site({ dados, aviso }: { dados: Dados; aviso: ReactNode }) {
           <a key={a.id} href={`#${a.id}`} aria-current={a === aba ? 'page' : undefined}>
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d={a.icone} /></svg>
             {a.nome}
-            {a.id === 'ajustes' && novas > 0 && <small className="novas"><span aria-hidden="true">{novas}</span><span className="so-leitor">, {novas === 1 ? '1 mensagem nova' : `${novas} mensagens novas`}</span></small>}
+            {a.id === 'conta' && novas > 0 && <small className="novas"><span aria-hidden="true">{novas}</span><span className="so-leitor">, {novas === 1 ? '1 mensagem nova' : `${novas} mensagens novas`}</span></small>}
           </a>
         ))}
       </nav>
@@ -117,9 +122,9 @@ function Site({ dados, aviso }: { dados: Dados; aviso: ReactNode }) {
               // Ao lado da atual e na altura em que a tela está rolada, para aparecer pelo começo.
               style={a === aba ? undefined : { position: 'absolute', top: window.scrollY, left: `calc(${Math.sign(i - indice)} * (100% + 24px))` }}
             >
-              {/* Em Ajustes, a seção da conta já mostra o estado. */}
-              {dados.conta.email && a.id !== 'ajustes' && <p className="sincronia">{textoDaSincronizacao(dados.conta)}</p>}
-              <a.Tela dados={dados} />
+              {/* A aba Conta já mostra o estado na opção de login. */}
+              {dados.conta.email && a.id !== 'conta' && <p className="sincronia">{textoDaSincronizacao(dados.conta)}</p>}
+              <a.Tela dados={dados} parte={a === aba ? parte : ''} />
             </div>
           ))}
         </div>

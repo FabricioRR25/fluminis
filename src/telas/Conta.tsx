@@ -7,8 +7,7 @@ const registros = (n: number) => (n === 1 ? '1 registro' : `${n} registros`);
 export function SecaoConta({ conta }: { conta: Conta }) {
   if (!conta.configurada) return null;
   return (
-    <section className="conta" aria-labelledby="titulo-conta">
-      <h2 id="titulo-conta">Conta</h2>
+    <section className="conta">
       {conta.email && conta.situacao !== 'encerrada' ? <Conectada conta={conta} /> : (
         <>
           <p>
@@ -44,7 +43,7 @@ function Conectada({ conta }: { conta: Conta }) {
       )}
       {saindo ? (
         <div className="bloco conta" role="region" aria-label="Sair da conta">
-          <h3>Apagar os dados deste aparelho?</h3>
+          <h2>Apagar os dados deste aparelho?</h2>
           <p>O que já foi enviado continua na conta. Em um aparelho que não é seu, apague.</p>
           {pendentes > 0 && <p className="aviso">{registros(pendentes)} ainda não {pendentes === 1 ? 'foi enviado' : 'foram enviados'} à conta e {pendentes === 1 ? 'será perdido' : 'serão perdidos'} se você apagar.</p>}
           <p className="videos">

@@ -1,4 +1,4 @@
-# Treino 2027
+# Fluminis
 
 Base para criar, com o Claude Code, um site de acompanhamento de treino e peso, para usar no navegador do PC e do celular.
 

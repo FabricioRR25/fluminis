@@ -71,10 +71,10 @@ export function SuaSemana({ plano }: { plano: PlanoProprio }) {
 }
 
 /** A escolha da data, quando dá para começar em mais de uma. */
-export function Quando({ hoje, datas, data, escolher, emAjustes }: {
-  hoje: string; datas: string[]; data: string; escolher: (data: string) => void; emAjustes: boolean;
+export function Quando({ hoje, datas, data, escolher, refazendo }: {
+  hoje: string; datas: string[]; data: string; escolher: (data: string) => void; refazendo: boolean;
 }) {
-  if (datas.length === 1) return emAjustes ? <p>Vale a partir de {diaPorExtenso(data)}.</p> : null;
+  if (datas.length === 1) return refazendo ? <p>Vale a partir de {diaPorExtenso(data)}.</p> : null;
   return (
     <div className="opcoes" role="group" aria-label="Quando começar">
       {datas.map((d) => (

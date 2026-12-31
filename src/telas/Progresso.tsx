@@ -88,7 +88,7 @@ function Peso({ dados }: { dados: Dados }) {
       )}
       {meta
         ? <p>Meta do mês {meta.mes}, em {diaCurtoComMes(meta.data)} de {meta.data.slice(0, 4)}: de {numero(meta.minKg)} a {numero(meta.maxKg)} kg.</p>
-        : pontos.length > 0 && <p>Para ver a faixa da meta no gráfico, <a href="#ajustes">adicione uma em Ajustes</a>.</p>}
+        : pontos.length > 0 && <p>Para ver a faixa da meta no gráfico, <a href="#conta/perfil">adicione uma no perfil</a>.</p>}
       <Medida dados={dados} colecao="pesos" />
     </section>
   );
