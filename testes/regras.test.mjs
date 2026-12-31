@@ -622,3 +622,33 @@ test('histórico junta o que foi feito em cada dia, do mais novo para o mais ant
   ]);
   assert.deepEqual(R.historico(vazio(), '2027-01-10'), []);
 });
+
+test('perfil só está completo com altura, peso inicial e data de início', () => {
+  assert.ok(R.perfilCompleto(exemplo.perfil));
+  for (const campo of ['alturaCm', 'pesoInicialKg', 'dataInicio']) {
+    assert.equal(R.perfilCompleto({ ...exemplo.perfil, [campo]: null }), false);
+  }
+});
+
+test('a porta de entrada só abre os treinos com conta e perfil', () => {
+  const porta = (mudar) => R.portaDeEntrada({
+    configurada: true, entrou: true, encerrada: false, buscou: true, buscando: false, trocandoSenha: false, perfil: exemplo.perfil, ...mudar,
+  });
+  const perfil = { alturaCm: null, pesoInicialKg: null, dataInicio: null };
+  assert.equal(porta({}), 'treinos');
+  assert.equal(porta({ entrou: false }), 'login');
+  assert.equal(porta({ trocandoSenha: true }), 'nova-senha');
+  // Na academia: sem internet ou com o acesso vencido, quem já tem perfil continua.
+  assert.equal(porta({ buscou: false }), 'treinos');
+  assert.equal(porta({ buscou: false, encerrada: true }), 'treinos');
+  // Perfil em branco só depois de confirmar que a conta não tem um.
+  assert.equal(porta({ perfil, buscou: false, buscando: true }), 'buscando');
+  assert.equal(porta({ perfil, buscou: false }), 'sem-dados');
+  assert.equal(porta({ perfil, buscou: false, encerrada: true }), 'login');
+  assert.equal(porta({ perfil }), 'perfil');
+  // Uma falha depois da busca não apaga o que está sendo digitado.
+  assert.equal(porta({ perfil, buscando: true }), 'perfil');
+  // Desenvolvimento sem Supabase: não há onde entrar.
+  assert.equal(porta({ perfil, configurada: false, entrou: false }), 'perfil');
+  assert.equal(porta({ configurada: false, entrou: false }), 'treinos');
+});

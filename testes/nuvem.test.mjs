@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { criarNuvem } from '../nucleo/nuvem.mjs';
+import { criarNuvem, lerRetorno } from '../nucleo/nuvem.mjs';
 
 const sessao = { usuario: 'u1', email: 'a@exemplo.com', acesso: 'token', renovacao: 'r1', expiraEm: 0 };
 const resposta = (status, corpo) => new Response(corpo === undefined ? null : JSON.stringify(corpo), { status });
@@ -58,4 +58,36 @@ test('só a recusa da conta encerra a sessão; queda de rede ou do servidor, nã
   assert.equal(await tipoDe(() => resposta(429, {})), 'falha');
   assert.equal(await tipoDe(() => new Response('<html>', { status: 503 })), 'falha');
   assert.equal(await tipoDe(() => { throw new TypeError('sem rede'); }), 'sem-conexao');
+});
+
+const SITE = 'https://site.exemplo/treino/';
+
+test('criar conta, reenviar e recuperar mandam o endereço de volta', async () => {
+  const { nuvem, pedidos } = comRede(() => resposta(200, {}));
+  await nuvem.criarConta('a@exemplo.com', 'senha-longa', SITE);
+  await nuvem.reenviar('a@exemplo.com', SITE);
+  await nuvem.recuperar('a@exemplo.com', SITE);
+  assert.deepEqual(pedidos.map((p) => [p.url.pathname, p.url.searchParams.get('redirect_to'), p.corpo]), [
+    ['/auth/v1/signup', SITE, { email: 'a@exemplo.com', password: 'senha-longa' }],
+    ['/auth/v1/resend', SITE, { type: 'signup', email: 'a@exemplo.com' }],
+    ['/auth/v1/recover', SITE, { email: 'a@exemplo.com' }],
+  ]);
+});
+
+test('trocar a senha usa o acesso do link e devolve o e-mail', async () => {
+  const { nuvem, pedidos } = comRede(() => resposta(200, { id: 'u1', email: 'a@exemplo.com' }));
+  assert.equal(await nuvem.trocarSenha('do-link', 'senha-nova'), 'a@exemplo.com');
+  assert.equal(pedidos[0].method, 'PUT');
+  assert.equal(pedidos[0].url.pathname, '/auth/v1/user');
+  assert.equal(pedidos[0].headers.Authorization, 'Bearer do-link');
+  assert.deepEqual(pedidos[0].corpo, { password: 'senha-nova' });
+});
+
+test('o retorno do e-mail é reconhecido, sem confundir com as abas', () => {
+  assert.equal(lerRetorno(''), null);
+  assert.equal(lerRetorno('#calendario'), null);
+  assert.deepEqual(lerRetorno('#access_token=t&refresh_token=r&type=recovery'), { tipo: 'recuperar', acesso: 't' });
+  // A sessão da confirmação não é repassada: um link de outra pessoa não pode entrar na conta dela.
+  assert.deepEqual(lerRetorno('#access_token=t&refresh_token=r&type=signup'), { tipo: 'confirmado' });
+  assert.deepEqual(lerRetorno('#error=access_denied&error_code=otp_expired&error_description=x'), { tipo: 'vencido' });
 });

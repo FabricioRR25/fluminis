@@ -624,3 +624,20 @@ export function historico(progresso, hoje) {
     };
   }).filter((d) => d.itens.length > 0);
 }
+
+export const SENHA_MIN = 8;
+
+export const perfilCompleto = ({ alturaCm, pesoInicialKg, dataInicio }) => Boolean(alturaCm && pesoInicialKg && dataInicio);
+
+/**
+ * O que mostrar ao abrir o site. `buscou`: os dados da conta já chegaram desde que a pessoa entrou.
+ * O perfil só é pedido depois disso, para quem já tem um não preencher de novo.
+ */
+export function portaDeEntrada({ configurada, entrou, encerrada, buscou, buscando, trocandoSenha, perfil }) {
+  if (trocandoSenha) return 'nova-senha';
+  if (configurada && !entrou) return 'login';
+  if (perfilCompleto(perfil)) return 'treinos';
+  if (!configurada || buscou) return 'perfil';
+  if (encerrada) return 'login';
+  return buscando ? 'buscando' : 'sem-dados';
+}

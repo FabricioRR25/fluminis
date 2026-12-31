@@ -5,14 +5,12 @@ import type { FaseAcademia } from '../plano';
 import type { Dados } from '../estado';
 import { diaPorExtenso } from '../formato';
 import { atividadeDe, DiaBotao, DiaDetalhe, nomeDaAtividade } from './Dia';
-import { Inicio } from './Inicio';
 
 export function Hoje({ dados }: { dados: Dados }) {
   const { hoje, progresso } = dados;
-  const inicio = progresso.perfil.dataInicio;
+  const inicio = progresso.perfil.dataInicio!;
   // A escolha vale só para o dia em que foi feita: quando a data vira, a tela volta para hoje.
   const [escolha, setEscolha] = useState({ em: hoje, data: '' });
-  if (!inicio) return <Inicio dados={dados} />;
 
   const base = hoje < inicio ? inicio : hoje;
   const segunda = segundaDaSemana(base);
@@ -41,9 +39,6 @@ export function Hoje({ dados }: { dados: Dados }) {
         ))}
       </div>
       <DiaDetalhe dados={dados} data={data} />
-      {(progresso.perfil.alturaCm === null || progresso.perfil.pesoInicialKg === null) && (
-        <p className="aviso">Falta completar a altura e o peso inicial. <a href="#ajustes">Completar em Ajustes</a></p>
-      )}
       {dados.lembrarCopia && (
         <p className="aviso">Faz mais de uma semana que seus dados não têm uma cópia nova. <a href="#ajustes">Exportar em Ajustes</a></p>
       )}

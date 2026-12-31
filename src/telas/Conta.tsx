@@ -63,8 +63,10 @@ function Conectada({ conta }: { conta: Conta }) {
   );
 }
 
-export function FormularioConta({ conta }: { conta: Conta }) {
-  const [email, setEmail] = useState(conta.email ?? '');
+export function FormularioConta({ conta, inicial = conta.email ?? '', aoDigitar }: { conta: Conta; inicial?: string; aoDigitar?: (email: string) => void }) {
+  const [email, setEmail] = useState(inicial);
+  const [semConfirmar, setSemConfirmar] = useState(false);
+  const [aviso, setAviso] = useState('');
   const [senha, setSenha] = useState('');
   const [erro, setErro] = useState('');
   const [ocupado, setOcupado] = useState(false);
@@ -76,12 +78,24 @@ export function FormularioConta({ conta }: { conta: Conta }) {
       return;
     }
     setErro('');
+    setAviso('');
     setOcupado(true);
     const resposta = await conta.entrar(email.trim(), senha);
     setOcupado(false);
+    setSemConfirmar(resposta.semConfirmar ?? false);
     if (resposta.erro) setErro(resposta.erro);
     else setSenha('');
     setOutra(resposta.outra ?? null);
+  }
+
+  async function reenviar() {
+    setOcupado(true);
+    const problema = await conta.reenviar(email.trim());
+    setOcupado(false);
+    setErro(problema);
+    if (problema) return;
+    setSemConfirmar(false);
+    setAviso('Enviamos outro link. Procure também no spam.');
   }
 
   if (outra) {
@@ -109,13 +123,15 @@ export function FormularioConta({ conta }: { conta: Conta }) {
     <form className="formulario" noValidate onSubmit={(e) => { e.preventDefault(); void entrar(); }}>
       <div className="campo largo">
         <label htmlFor="email">E-mail</label>
-        <input id="email" type="email" autoComplete="username" value={email} onChange={(e) => setEmail(e.target.value)} />
+        <input id="email" type="email" autoComplete="username" value={email} onChange={(e) => { setEmail(e.target.value); setSemConfirmar(false); aoDigitar?.(e.target.value); }} />
       </div>
       <div className="campo largo">
         <label htmlFor="senha">Senha</label>
         <input id="senha" type="password" autoComplete="current-password" value={senha} onChange={(e) => setSenha(e.target.value)} />
       </div>
       {erro && <p className="erro-campo" role="alert">{erro}</p>}
+      {semConfirmar && <button type="button" className="secundario" disabled={ocupado} onClick={() => void reenviar()}>Enviar outro link</button>}
+      <p role="status">{aviso}</p>
       <button type="submit" className="botao" disabled={ocupado}>{ocupado ? 'Entrando…' : 'Entrar'}</button>
     </form>
   );

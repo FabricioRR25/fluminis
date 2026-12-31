@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { criarNuvem, ErroDaNuvem } from '../nucleo/nuvem.mjs';
+import { criarNuvem, ErroDaNuvem, lerRetorno } from '../nucleo/nuvem.mjs';
 import type { Sessao } from '../nucleo/nuvem.mjs';
 import { apagarTudo, contarPendentes, esquecerEnvios, marcarEnviados, temDados, unirComConta } from './banco';
 
@@ -11,6 +11,13 @@ const DONO = `${PREFIXO}dono`;
 const url = import.meta.env.VITE_SUPABASE_URL as string | undefined;
 const chave = import.meta.env.VITE_SUPABASE_CHAVE_PUBLICA as string | undefined;
 const nuvem = url && chave ? criarNuvem({ url, chave }) : null;
+
+/** Para onde o link do e-mail volta: este mesmo site, sem a aba aberta. */
+const ENDERECO = location.origin + location.pathname;
+
+// Lido uma vez, antes de as abas usarem o endereço, e apagado para não ficar no histórico.
+const retornoInicial = nuvem ? lerRetorno(location.hash) : null;
+if (retornoInicial) history.replaceState(null, '', ENDERECO);
 
 /** `encerrada`: a conta recusou renovar o acesso; é preciso digitar a senha de novo. */
 type SessaoLocal = Sessao & { encerrada?: true };
@@ -89,13 +96,33 @@ function assumir(sessao: SessaoLocal) {
   localStorage.setItem(DONO, JSON.stringify({ usuario: sessao.usuario, email: sessao.email }));
 }
 
-function mensagemDeEntrada(erro: unknown) {
-  if (!(erro instanceof ErroDaNuvem)) return 'Não consegui entrar. Recarregue a página e tente de novo.';
+const MENSAGENS: Record<string, string> = {
+  invalid_credentials: 'E-mail ou senha incorretos.',
+  email_not_confirmed: 'Falta confirmar o e-mail. Abra o link que enviamos ou peça outro.',
+  over_request_rate_limit: 'Muitas tentativas seguidas. Espere alguns minutos e tente de novo.',
+  over_email_send_rate_limit: 'Muitos e-mails enviados em pouco tempo. Espere alguns minutos e tente de novo.',
+  weak_password: 'Esta senha é fácil de descobrir. Use uma mais longa, com letras e números.',
+  same_password: 'A nova senha precisa ser diferente da atual.',
+  email_address_invalid: 'Confira o e-mail digitado.',
+  validation_failed: 'Confira o e-mail digitado.',
+  email_address_not_authorized: 'O site ainda não consegue enviar e-mails para este endereço. Avise quem cuida do site.',
+  signup_disabled: 'O site não está aceitando contas novas no momento.',
+};
+
+function mensagemDeErro(erro: unknown) {
+  if (!(erro instanceof ErroDaNuvem)) return 'Algo deu errado. Recarregue a página e tente de novo.';
   if (erro.tipo === 'sem-conexao') return 'Sem conexão com a conta. Confira a internet e tente de novo.';
-  if (erro.codigo === 'invalid_credentials') return 'E-mail ou senha incorretos.';
-  if (erro.codigo === 'email_not_confirmed') return 'O e-mail desta conta ainda não foi confirmado no painel do Supabase.';
-  if (erro.codigo === 'over_request_rate_limit') return 'Muitas tentativas seguidas. Espere alguns minutos e tente de novo.';
-  return 'A conta não respondeu como esperado. Tente de novo daqui a pouco.';
+  return MENSAGENS[erro.codigo ?? ''] ?? 'A conta não respondeu como esperado. Tente de novo daqui a pouco.';
+}
+
+/** Faz o pedido e devolve o erro para mostrar; vazio quando deu certo. */
+async function tentar(acao: () => Promise<unknown>) {
+  try {
+    await acao();
+    return '';
+  } catch (erro) {
+    return mensagemDeErro(erro);
+  }
 }
 
 export interface OutraConta {
@@ -115,8 +142,19 @@ export interface Conta {
   situacao: Situacao;
   pendentes: number;
   sincronizar: () => Promise<void>;
+  /** Os dados da conta já chegaram desde que a pessoa entrou ou abriu o site. */
+  buscou: boolean;
+  buscarDeNovo: () => void;
+  /** O que o link do e-mail trouxe; `null` em uma abertura comum. */
+  retorno: typeof retornoInicial;
+  esquecerRetorno: () => void;
+  // Os quatro devolvem o erro para mostrar; vazio quando deu certo.
+  criarConta: (email: string, senha: string) => Promise<string>;
+  reenviar: (email: string) => Promise<string>;
+  recuperar: (email: string) => Promise<string>;
+  trocarSenha: (senha: string) => Promise<string>;
   /** Devolve um erro para mostrar, ou a pergunta a fazer quando os dados daqui são de outra conta. */
-  entrar: (email: string, senha: string) => Promise<{ erro?: string; outra?: OutraConta }>;
+  entrar: (email: string, senha: string) => Promise<{ erro?: string; semConfirmar?: boolean; outra?: OutraConta }>;
   sair: (apagar: boolean) => Promise<void>;
 }
 
@@ -132,6 +170,8 @@ export function textoDaSincronizacao({ situacao, pendentes }: Pick<Conta, 'situa
 export function useConta(pendentes: number, aoAtualizar: (perfilMudou: boolean) => Promise<void>): Conta {
   const [sessao, setSessao] = useState(lerSessao);
   const [situacao, setSituacao] = useState<Situacao>('sincronizando');
+  const [buscou, setBuscou] = useState(false);
+  const [retorno, setRetorno] = useState(retornoInicial);
   const rodando = useRef<Promise<void> | null>(null);
   const repetir = useRef(false);
 
@@ -146,8 +186,10 @@ export function useConta(pendentes: number, aoAtualizar: (perfilMudou: boolean) 
       do {
         repetir.current = false;
         const { situacao: nova, perfilMudou } = await comTrava(baixarUnirEnviar);
-        setSituacao(nova);
+        // Os dados primeiro: a tela de perfil não pode aparecer antes do perfil que acabou de chegar.
         await aoAtualizar(perfilMudou);
+        setSituacao(nova);
+        if (nova === 'sincronizado') setBuscou(true);
       } while (repetir.current);
       setSessao(lerSessao());
     };
@@ -166,6 +208,13 @@ export function useConta(pendentes: number, aoAtualizar: (perfilMudou: boolean) 
       const nova = lerSessao();
       setSessao(nova);
       if (nova?.encerrada) setSituacao('encerrada');
+      // Outra pessoa entrou pela outra aba: o que foi buscado antes não vale para ela.
+      const antes = e.oldValue ? (JSON.parse(e.oldValue) as SessaoLocal).usuario : null;
+      if (nova && nova.usuario !== antes) {
+        setBuscou(false);
+        setSituacao('sincronizando');
+        void sincronizar();
+      }
     };
     aoVoltar();
     window.addEventListener('focus', aoVoltar);
@@ -184,8 +233,9 @@ export function useConta(pendentes: number, aoAtualizar: (perfilMudou: boolean) 
 
   const comecar = async (nova: SessaoLocal) => {
     await comTrava(async () => assumir(nova));
-    setSessao(nova);
+    setBuscou(false);
     setSituacao('sincronizando');
+    setSessao(nova);
     // Pede ao navegador para não descartar os dados quando faltar espaço.
     void navigator.storage?.persist?.().catch(() => {});
     await sincronizar();
@@ -197,6 +247,36 @@ export function useConta(pendentes: number, aoAtualizar: (perfilMudou: boolean) 
     situacao: sessao?.encerrada ? 'encerrada' : situacao,
     pendentes,
     sincronizar,
+    buscou,
+    buscarDeNovo: () => {
+      setSituacao('sincronizando');
+      void sincronizar();
+    },
+    retorno,
+    esquecerRetorno: () => setRetorno(null),
+    criarConta: (email, senha) => tentar(async () => {
+      try {
+        await nuvem!.criarConta(email, senha, ENDERECO);
+      } catch (erro) {
+        // Mesma resposta de uma conta nova, para não revelar quem já tem cadastro.
+        if (!(erro instanceof ErroDaNuvem && ['user_already_exists', 'email_exists'].includes(erro.codigo ?? ''))) throw erro;
+      }
+    }),
+    reenviar: (email) => tentar(() => nuvem!.reenviar(email, ENDERECO)),
+    recuperar: (email) => tentar(() => nuvem!.recuperar(email, ENDERECO)),
+    trocarSenha: async (senha) => {
+      if (retorno?.tipo !== 'recuperar') return 'Este link não vale mais. Peça outro.';
+      const { acesso } = retorno;
+      try {
+        await nuvem!.trocarSenha(acesso, senha);
+      } catch (erro) {
+        const venceu = erro instanceof ErroDaNuvem && erro.tipo === 'acesso' && !MENSAGENS[erro.codigo ?? ''];
+        return venceu ? 'Este link não vale mais. Peça outro.' : mensagemDeErro(erro);
+      }
+      // O acesso do link só servia para isto.
+      void nuvem!.sair({ acesso }).catch(() => {});
+      return '';
+    },
     entrar: async (email, senha) => {
       try {
         const nova = await nuvem!.entrar(email, senha);
@@ -218,7 +298,7 @@ export function useConta(pendentes: number, aoAtualizar: (perfilMudou: boolean) 
           },
         };
       } catch (erro) {
-        return { erro: mensagemDeEntrada(erro) };
+        return { erro: mensagemDeErro(erro), semConfirmar: erro instanceof ErroDaNuvem && erro.codigo === 'email_not_confirmed' };
       }
     },
     sair: (apagar) => comTrava(async () => {

@@ -210,6 +210,19 @@ main a:not([class]) { color: var(--acao); font-weight: 700; }
 .sincronia { color: var(--apoio); font-size: .875rem; text-align: right; }
 .conta p, details .formulario { overflow-wrap: anywhere; }
 
+/* Entrada: antes dos treinos, sem o menu */
+.entrada { max-width: 30rem; min-height: 100dvh; margin-inline: auto; padding: max(2rem, env(safe-area-inset-top)) 1.25rem calc(2rem + env(safe-area-inset-bottom)); }
+.entrada h1 { font-size: clamp(2.25rem, 10vw, 3rem); outline: none; }
+.entrada-marca { display: grid; gap: .5rem; margin-bottom: 2rem; font: 700 1.25rem/1 var(--titulos); }
+.entrada-marca svg { width: 100%; height: 5rem; fill: none; stroke-linecap: round; }
+.entrada-marca .fio { stroke: var(--acao); stroke-width: 6; }
+.entrada-marca .cabo { stroke: var(--texto); stroke-width: 9; }
+.entrada .bloco > * + * { margin-top: .75rem; }
+.entrada .formulario { overflow-wrap: anywhere; }
+.entrada form > .botao { width: 100%; justify-content: center; }
+.entrada-outra { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .75rem; padding-top: 1.25rem; border-top: 1px solid var(--linha); }
+.texto { min-height: 3rem; padding: 0; border: 0; background: none; color: var(--acao); font: inherit; font-weight: 700; cursor: pointer; }
+
 /* Treino: um cartão por exercício; a dupla fica presa pela faixa laranja */
 .bloco { padding: 1rem; background: var(--superficie); border-radius: 1rem; }
 .bloco h3 { margin-bottom: .5rem; font-size: 1.0625rem; font-weight: 700; }

@@ -14,6 +14,20 @@ export class ErroDaNuvem extends Error {
 }
 
 /**
+ * O que um link de e-mail trouxe de volta no endereço do site. A sessão da confirmação é ignorada de propósito:
+ * um link enviado por outra pessoa não pode colocar alguém na conta dela.
+ * @param {string} hash
+ * @returns {{ tipo: 'recuperar', acesso: string } | { tipo: 'confirmado' } | { tipo: 'vencido' } | null}
+ */
+export function lerRetorno(hash) {
+  const campos = new URLSearchParams(hash.replace(/^#/, ''));
+  if (campos.has('error') || campos.has('error_code')) return { tipo: 'vencido' };
+  const acesso = campos.get('access_token');
+  if (!acesso) return null;
+  return campos.get('type') === 'recovery' ? { tipo: 'recuperar', acesso } : { tipo: 'confirmado' };
+}
+
+/**
  * @typedef {{ usuario: string, email: string, acesso: string, renovacao: string, expiraEm: number }} Sessao
  * @typedef {{ id: string, colecao: string, dados: any }} Linha
  * @param {{ url: string, chave: string, buscar?: (url: string, opcoes: RequestInit) => Promise<Response> }} opcoes
@@ -64,11 +78,21 @@ export function criarNuvem({ url, chave, buscar = (...a) => fetch(...a) }) {
     };
   }
 
+  /** Pede um e-mail à conta; o link dele volta para `retorno`. */
+  const comEmail = (caminho, corpo, retorno) => pedir(`/auth/v1/${caminho}?${new URLSearchParams({ redirect_to: retorno })}`, { corpo });
+
   return {
+    criarConta: (/** @type {string} */ email, /** @type {string} */ senha, /** @type {string} */ retorno) =>
+      comEmail('signup', { email, password: senha }, retorno),
+    reenviar: (/** @type {string} */ email, /** @type {string} */ retorno) => comEmail('resend', { type: 'signup', email }, retorno),
+    recuperar: (/** @type {string} */ email, /** @type {string} */ retorno) => comEmail('recover', { email }, retorno),
+    /** `acesso` vem do link de recuperação. Devolve o e-mail da conta. */
+    trocarSenha: async (/** @type {string} */ acesso, /** @type {string} */ senha) =>
+      /** @type {string} */ ((await pedir('/auth/v1/user', { metodo: 'PUT', acesso, corpo: { password: senha } })).email),
     entrar: (/** @type {string} */ email, /** @type {string} */ senha) => autenticar('password', { email, password: senha }),
     renovar: (/** @type {Sessao} */ sessao) => autenticar('refresh_token', { refresh_token: sessao.renovacao }),
     /** Encerra só a sessão deste aparelho. */
-    sair: (/** @type {Sessao} */ sessao) => pedir('/auth/v1/logout?scope=local', { acesso: sessao.acesso }),
+    sair: (/** @type {Pick<Sessao, 'acesso'>} */ sessao) => pedir('/auth/v1/logout?scope=local', { acesso: sessao.acesso }),
 
     /** @returns {Promise<Linha[]>} */
     async baixar(/** @type {Sessao} */ sessao) {

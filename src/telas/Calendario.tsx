@@ -3,14 +3,11 @@ import { semanasDoMes, somarMeses } from '../../nucleo/regras.mjs';
 import type { Dados } from '../estado';
 import { diaCurto, diaPorExtenso, mesPorExtenso } from '../formato';
 import { atividadeDe, DiaBotao, DiaDetalhe, nomeDaAtividade } from './Dia';
-import { Inicio } from './Inicio';
 
 export function Calendario({ dados }: { dados: Dados }) {
-  const { hoje, progresso } = dados;
-  const inicio = progresso.perfil.dataInicio;
+  const { hoje } = dados;
   // A navegação vale só para o dia em que foi feita: quando a data vira, volta para hoje.
   const [vista, setVista] = useState({ em: hoje, mes: hoje.slice(0, 7), data: hoje });
-  if (!inicio) return <Inicio dados={dados} />;
 
   const { mes, data } = vista.em === hoje ? vista : { mes: hoje.slice(0, 7), data: hoje };
   const semanas: string[][] = semanasDoMes(mes);

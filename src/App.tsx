@@ -10,6 +10,9 @@ import { Calendario } from './telas/Calendario';
 import { Progresso } from './telas/Progresso';
 import { Ajustes } from './telas/Ajustes';
 import { textoDaSincronizacao } from './conta';
+import { portaDeEntrada } from '../nucleo/regras.mjs';
+import { Buscando, Entrada } from './telas/Entrada';
+import { Inicio } from './telas/Inicio';
 
 const ABAS: { id: string; nome: string; Tela: (p: { dados: Dados }) => ReactNode; icone: string }[] = [
   { id: 'hoje', nome: 'Hoje', Tela: Hoje, icone: 'M2 12h3M19 12h3M5 7v10M8 5v14M16 5v14M19 7v10M8 12h8' },
@@ -22,9 +25,45 @@ const IDS = ABAS.map((a) => a.id);
 
 const abaDoEndereco = () => ABAS.find((a) => `#${a.id}` === location.hash) ?? ABAS[0];
 
+/** Conta e perfil antes dos treinos. Isto organiza o acesso; quem protege os dados é o banco (supabase/esquema.sql). */
 export function App() {
-  const [aba, setAba] = useState(abaDoEndereco);
   const { dados, erro } = useDados();
+
+  const pronto = dados !== null || erro !== null;
+  useEffect(() => {
+    const abertura = document.getElementById('abertura');
+    if (!pronto || !abertura) return;
+    abertura.classList.add('saindo');
+    // A tela já responde ao toque enquanto a abertura some.
+    setTimeout(() => abertura.remove(), 350);
+  }, [pronto]);
+
+  const aviso = erro && <p className="erro" role="alert">{erro}</p>;
+  if (!dados) return aviso && <main className="entrada">{aviso}</main>;
+
+  const { conta, progresso } = dados;
+  const porta = portaDeEntrada({
+    configurada: conta.configurada,
+    entrou: conta.email !== null,
+    encerrada: conta.situacao === 'encerrada',
+    buscou: conta.buscou,
+    buscando: conta.situacao === 'sincronizando',
+    trocandoSenha: conta.retorno?.tipo === 'recuperar',
+    perfil: progresso.perfil,
+  });
+  if (porta === 'treinos') return <Site dados={dados} aviso={aviso} />;
+  return (
+    <>
+      {aviso}
+      {porta === 'perfil' ? <Inicio dados={dados} />
+        : porta === 'buscando' || porta === 'sem-dados' ? <Buscando conta={conta} falhou={porta === 'sem-dados'} />
+        : <Entrada conta={conta} trocandoSenha={porta === 'nova-senha'} />}
+    </>
+  );
+}
+
+function Site({ dados, aviso }: { dados: Dados; aviso: ReactNode }) {
+  const [aba, setAba] = useState(abaDoEndereco);
   const indice = ABAS.indexOf(aba);
   const { area, pista, vizinha } = useArraste(IDS, indice, (novo) => {
     history.pushState(null, '', `#${IDS[novo]}`);
@@ -50,15 +89,6 @@ export function App() {
     document.title = `${aba.nome} | Treino 2027`;
   }, [aba]);
 
-  const pronto = dados !== null || erro !== null;
-  useEffect(() => {
-    const abertura = document.getElementById('abertura');
-    if (!pronto || !abertura) return;
-    abertura.classList.add('saindo');
-    // A tela já responde ao toque enquanto a abertura some.
-    setTimeout(() => abertura.remove(), 350);
-  }, [pronto]);
-
   return (
     <div className="app">
       <nav className="abas" aria-label="Telas" style={{ '--aba': indice } as CSSProperties}>
@@ -71,9 +101,9 @@ export function App() {
         ))}
       </nav>
       <main ref={area}>
-        {erro && <p className="erro" role="alert">{erro}</p>}
+        {aviso}
         <div className="pista" ref={pista}>
-          {dados && ABAS.map((a, i) => (a === aba || i === vizinha) && (
+          {ABAS.map((a, i) => (a === aba || i === vizinha) && (
             <div
               key={a.id} className="pagina" inert={a !== aba}
               // Ao lado da atual e na altura em que a tela está rolada, para aparecer pelo começo.
@@ -86,8 +116,8 @@ export function App() {
           ))}
         </div>
       </main>
-      {dados && <Descanso dados={dados} />}
-      {dados && <Cronometro dados={dados} />}
+      <Descanso dados={dados} />
+      <Cronometro dados={dados} />
     </div>
   );
 }

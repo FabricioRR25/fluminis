@@ -3,7 +3,7 @@
 ## Objetivo
 Abrir no navegador, no PC ou no celular, ver o treino do dia, tirar dúvida de execução, registrar em poucos toques e perceber se o plano está funcionando. Os dois aparelhos mostram os mesmos dados.
 
-**Fica de fora:** cadastro aberto para outras pessoas, contagem de calorias, rede social e notificações.
+**Fica de fora:** contagem de calorias, rede social e notificações.
 
 ## Como é feito
 - Vite, React e TypeScript (com `allowJs`, para importar `nucleo/regras.mjs`)
@@ -23,8 +23,13 @@ Alternativas descartadas: só arquivo no aparelho (PC e celular ficariam diferen
 
 ## Acesso
 - E-mail e senha, digitados pelo usuário na tela do site; a sessão fica salva no aparelho
-- A conta é criada pelo usuário no painel do Supabase, com novos cadastros desativados
-- Sem entrar, o site funciona só no aparelho. Ao entrar pela primeira vez, os dados locais são unidos aos da conta
+- Qualquer pessoa cria a própria conta no site e confirma pelo link do e-mail. "Esqueci a senha" também usa um link
+- Os treinos só abrem com conta e perfil (altura, peso inicial e data de início). A ordem das telas é decidida por `portaDeEntrada`, em `nucleo/regras.mjs`
+- O perfil só é pedido depois que os dados da conta chegam. Se a busca falhar, o site oferece tentar de novo
+- Quem já entrou e tem perfil continua usando sem internet, mesmo com o acesso vencido
+- O link do e-mail nunca coloca o aparelho dentro de uma conta: a pessoa sempre digita a senha
+- Sem o endereço e a chave do Supabase, em desenvolvimento, o login é pulado
+- Ao entrar pela primeira vez, os dados locais são unidos aos da conta
 - Se já houver dados locais de outra conta, perguntar antes de unir
 - Ao sair, perguntar se apaga os dados deste aparelho, avisando se houver algo pendente
 
