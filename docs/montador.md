@@ -1,0 +1,49 @@
+# Montador de treino
+
+Perguntas com botões que terminam em um plano próprio. Usa regras fixas, sem IA, sem custo por uso e sem internet. As perguntas, os exercícios evitados, as fases e os textos estão em `dados/montador.json`; a lógica, em `nucleo/montador.mjs`. `testes/montador.test.mjs` percorre todas as combinações de respostas.
+
+**Limite:** é informação geral, não prescrição. As regras ainda não foram revisadas por um profissional; antes de divulgar o site, peça a revisão de alguém de educação física ou fisioterapia, começando pelas listas `evitar` e `bloqueios`.
+
+## Como decide
+1. **Pode montar?** Menor de 18, gravidez ou parto nos últimos 6 meses: não monta. Sintoma, doença ou dor com sinal de alerta: só depois de avaliação médica.
+2. **Ritmo.** 65 anos ou mais, dor ou liberação médica: início leve por 8 semanas e depois ritmo moderado, sem a fase de força. Quem está começando faz 4 semanas de adaptação. Os demais vão direto ao objetivo.
+3. **Exercícios.** Cada treino pede movimentos (joelho, quadril, empurrar, puxar, centro do corpo). Entra o exercício permitido menos usado na semana; o evitado é trocado por outro do mesmo movimento.
+4. **Aeróbico.** Corda só sem dor, sem restrição, antes dos 65 e com IMC abaixo de 30, pelo topo da faixa de peso. Nos outros casos, caminhada.
+
+As respostas não são gravadas nem enviadas. Só o plano é salvo.
+
+## Em que cada regra se apoia
+Pesquisa de dezembro de 2026. **T**: trechos do texto completo consultados. **R**: só o resumo.
+
+| Regra | Base | Certeza |
+|---|---|---|
+| Cada movimento em 2 ou mais dias por semana; 2 a 3 séries por exercício | [ACSM 2026](https://pmc.ncbi.nlm.nih.gov/articles/PMC12965823), 137 revisões (T) | Boa em adultos saudáveis. A revisão **não incluiu** pessoas com obesidade ou doença |
+| Escolher por empurrar e puxar, parte de cima e de baixo | ACSM 2026 (T) | Opinião dos autores |
+| Parar com 2 a 3 repetições de sobra | ACSM 2026 (T): ir até a falha não traz ganho | Boa; o número exato é incerto |
+| 4 a 12 séries por movimento na semana | [Pelland 2026](https://doi.org/10.1007/s40279-025-02344-w) (R): mais séries ajudam cada vez menos | Boa para a direção; os limites são escolha nossa |
+| 6 a 8 repetições para força; faixas mais altas também servem para músculo | ACSM 2026 (T); [Lopez 2021](https://doi.org/10.1249/mss.0000000000002585) (R) | Boa |
+| Casa e elástico funcionam | ACSM 2026 (T); [Lopes 2019](https://doi.org/10.1177/2050312119831116) (R) | Moderada |
+| Flexão no lugar do supino | [Calatayud 2015](https://doi.org/10.1519/jsc.0000000000000589) (R) | Baixa: 30 jovens treinados, 5 semanas |
+| Musculação com excesso de peso | [Lopez 2022](https://doi.org/10.1111/obr.13428) (R), 114 ensaios | Boa para composição corporal |
+| Começar com pouco, subir aos poucos, chegar a 150 min | [OMS 2020](https://pmc.ncbi.nlm.nih.gov/articles/PMC7719906) (T) | Boa; os degraus são escolha nossa |
+| 150 a 200 min para emagrecer | [Jayedi 2024](https://pmc.ncbi.nlm.nih.gov/articles/PMC11672165) (T), 116 ensaios: o efeito cresce até 300 min | Moderada |
+| "Sozinho costuma mudar poucos quilos" | [Bellicha 2021](https://doi.org/10.1111/obr.13256) (R): 1,5 a 3,5 kg | Boa |
+| Sem corda com IMC a partir de 30 | Corredores iniciantes: [ensaio de 2018](https://doi.org/10.26603/ijspt20180943) (T), sem diferença clara na análise principal, e coorte de 2014 (R) | Baixa e indireta. **Não achamos estudo de corda em adultos com obesidade** |
+| Sintoma ou doença conhecida: avaliação antes | [ACSM 2015](https://doi.org/10.1249/mss.0000000000000664) (R) e [aplicação em 2017](https://pmc.ncbi.nlm.nih.gov/articles/PMC7059860) (T) | Consenso. Somos mais rígidos: a regra original libera parte de quem já treina |
+| Sem doença nem sintoma, não exigir médico para esforço leve ou moderado | OMS 2020 (T) | Consenso |
+| 65 ou mais: equilíbrio em 3 dias | OMS 2020 (T); [Sherrington 2017](https://doi.org/10.1136/bjsports-2016-096547) (R), 21% menos quedas | Boa. Os estudos usaram programas maiores que um exercício por treino |
+| Dor no joelho: manter exercício | [NICE NG226](https://www.nice.org.uk/guidance/ng226/chapter/Recommendations) (T); [revisão de 120 ensaios, 2026](https://doi.org/10.1016/j.rehab.2026.102122) (R); [guia de dor na frente do joelho](https://doi.org/10.1136/bjsports-2024-108110) (R) | Moderada a boa para artrose |
+| Com dor, sem carga alta | [START 2021](https://doi.org/10.1001/jama.2021.0411) (R): carga alta não foi melhor que baixa na artrose do joelho | Boa no joelho; nos outros lugares é prudência |
+| Dor lombar crônica: manter exercício | [Cochrane 2021](https://doi.org/10.1002/14651858.CD009790.pub2) (R); [com e sem carga, 2025](https://doi.org/10.33393/aop.2025.3533) (R) | Moderada |
+| Dor no ombro: exercício gradual | [Diretriz holandesa 2026](https://pmc.ncbi.nlm.nih.gov/articles/PMC12908218) (T) | Baixa; não define qual exercício |
+| Desconforto leve pode ser aceito | [Revisão de 2025](https://doi.org/10.2519/jospt.2025.13253) (R) | Muito baixa a baixa |
+| Sinais de alerta da dor lombar | [Comparação de diretrizes, 2016](https://doi.org/10.1007/s00586-016-4684-0) (R) | Consenso; a precisão de cada sinal é pouco conhecida |
+
+## Escolhas prudentes, sem estudo direto
+- **Quais exercícios tirar em cada dor.** As pesquisas não mostram que eles fazem mal; alguns até entram na reabilitação. Saem porque aqui ninguém está vendo a pessoa treinar. Vale também para tirar o abdominal aos 65 ou mais, a flexão no chão e o avanço de quem começa.
+- As durações de 4 e 8 semanas, o prazo de 6 meses para cirurgia e parto, e 4 dias só para quem já treina e não tem dor.
+- Usar o topo da faixa de peso no IMC. Quem fica abaixo de 18,5 e pede para emagrecer recebe um plano de saúde e a sugestão de procurar orientação.
+- O IMC não separa músculo de gordura. Aqui ele só decide impacto, nunca vira diagnóstico na tela.
+
+## Para mudar uma regra
+Altere `dados/montador.json`, atualize a tabela acima e rode `npm test`. Planos já salvos não mudam: a pessoa precisa refazer.

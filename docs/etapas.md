@@ -18,12 +18,13 @@ Faça uma por vez, com `/proxima-etapa`. Marque a caixa só depois de conferir o
   *Pronto quando:* em duas janelas separadas, um registro feito em uma aparece na outra; um registro feito sem internet sobe depois; uma exclusão não volta; sem entrar na conta, uma consulta à tabela é negada.
 - [ ] **7. Publicar.** GitHub Pages e PWA sem internet.
   *Pronto quando:* o mesmo registro aparece no PC e no celular, o site abre em modo avião com as imagens, e a versão nova não apaga os dados.
-- [ ] **8. Login e cadastro** (pedido do usuário). Conta e perfil antes dos treinos, com cadastro aberto. Construído e conferido com um Supabase simulado; falta conferir no projeto real.
+- [x] **8. Login e cadastro** (pedido do usuário). Conta e perfil antes dos treinos, com cadastro aberto. Conferido com um Supabase simulado e, no projeto real, pelo usuário.
   *Pronto quando:* uma pessoa nova cria a conta, confirma pelo e-mail, preenche o perfil e só então vê os treinos; a senha pode ser recuperada; quem já entrou abre o site sem internet.
 - [ ] **9. Um plano por pessoa.** Cada plano vale a partir de uma data; quem não tem um próprio usa o atual. Construído; falta rodar `supabase/esquema.sql` de novo no projeto real.
   *Pronto quando:* com um plano próprio, os dias a partir da data dele mudam e os anteriores não; o plano sincroniza; quem não tem plano próprio não percebe diferença.
 - [x] **10. Exercícios para casa.** Oito exercícios novos, com guia e ilustração: flexão, flexão com apoio alto, remada com halter, remada com elástico, agachamento na cadeira, avanço, ponte de glúteos e terra romeno com halteres. O plano padrão não muda.
   *Pronto quando:* um plano só com exercícios de casa abre, registra e mostra os guias; cada exercício diz o que pede (nada, halteres ou elástico).
-- [ ] **11. Montador de treino.** Perguntas com botões, por regras, sem IA paga. Só depois dele o site deve ser divulgado.
+- [ ] **11. Montador de treino.** Perguntas com botões, por regras, sem IA paga. Aparece depois do perfil e em Ajustes. Fontes e limites em `docs/montador.md`. Construído e conferido no navegador; faltam a publicação e a revisão de um profissional, que deve vir antes de divulgar o site.
+  *Pronto quando:* toda combinação de respostas termina em um plano aceito ou em orientação para procurar um profissional; refazer não muda os dias anteriores; as respostas não ficam gravadas.
 
 As etapas 6 e 7 podem vir logo depois da 3, se o usuário quiser usar no celular antes.

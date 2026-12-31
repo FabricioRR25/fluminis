@@ -1,13 +1,13 @@
-import { faseCorda, minutosDeCaminhada, semanaDaCorda } from '../../nucleo/regras.mjs';
+import { metaDeCaminhada, minutosDeCaminhada, semanaDaCorda, semanaDoPrograma } from '../../nucleo/regras.mjs';
 import { planoDe } from '../plano';
-import type { FaseCorda } from '../plano';
 import type { Dados } from '../estado';
 
 /** Meta de caminhada da semana, somada aos poucos em qualquer dia. Não troca a atividade do dia. */
 export function Caminhada({ dados, data }: { dados: Dados; data: string }) {
   const plano = planoDe(dados.progresso, data);
   const { blocoMin } = plano.caminhada;
-  const { caminhadaMin } = faseCorda(plano, semanaDaCorda(plano, dados.progresso, data, dados.hoje)) as FaseCorda;
+  const semanaDoPlano = semanaDoPrograma(dados.progresso.perfil.dataInicio, data);
+  const caminhadaMin: number = metaDeCaminhada(plano, semanaDoPlano, semanaDaCorda(plano, dados.progresso, data, dados.hoje));
   const { semana, dia } = minutosDeCaminhada(dados.progresso, data) as { semana: number; dia: number };
   if (!caminhadaMin && !semana) return null;
   const pode = data <= dados.hoje;

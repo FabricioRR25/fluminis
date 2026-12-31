@@ -1,0 +1,160 @@
+{
+  "versao": 1,
+  "perguntas": {
+    "idade": { "texto": "Qual é a sua idade?", "opcoes": [
+      { "id": "menor", "texto": "Menos de 18" }, { "id": "adulto", "texto": "18 a 64" }, { "id": "idoso", "texto": "65 ou mais" } ] },
+    "sintomas": { "texto": "Nos últimos meses, você sentiu algo desta lista?",
+      "itens": ["Dor ou aperto no peito", "Falta de ar parado ou com esforço leve", "Tontura forte ou desmaio", "Coração disparado sem motivo", "Inchaço nos tornozelos", "Dor na perna que aparece ao andar e passa ao parar"],
+      "opcoes": [ { "id": "nao", "texto": "Nada disso" }, { "id": "sim", "texto": "Sim, pelo menos um" } ] },
+    "condicoes": { "texto": "Algo desta lista vale para você?",
+      "itens": ["Doença do coração ou AVC", "Diabetes", "Doença dos rins", "Pressão alta sem controle", "Cirurgia nos últimos 6 meses", "Um médico já disse para só se exercitar com orientação"],
+      "opcoes": [ { "id": "nao", "texto": "Nada disso" }, { "id": "sim", "texto": "Sim, pelo menos um" } ] },
+    "gestacao": { "texto": "Está grávida ou teve bebê nos últimos 6 meses?", "opcoes": [
+      { "id": "nao", "texto": "Não" }, { "id": "sim", "texto": "Sim" } ] },
+    "liberacao": { "texto": "Um médico já avaliou isso e liberou você para fazer exercício?", "opcoes": [
+      { "id": "sim", "texto": "Sim, fui liberado" }, { "id": "nao", "texto": "Ainda não" } ] },
+    "objetivo": { "texto": "O que você mais quer agora?", "opcoes": [
+      { "id": "emagrecer", "texto": "Emagrecer" }, { "id": "forca", "texto": "Ganhar força" }, { "id": "saude", "texto": "Cuidar da saúde" } ] },
+    "experiencia": { "texto": "Você já faz musculação?", "opcoes": [
+      { "id": "comecando", "texto": "Não, ou parei há mais de 3 meses" }, { "id": "treina", "texto": "Sim, há 3 meses ou mais" } ] },
+    "peso": { "texto": "Em que faixa está o seu peso hoje?", "opcoes": [
+      { "id": "60", "texto": "Até 60 kg", "ate": 60 }, { "id": "70", "texto": "60 a 70 kg", "ate": 70 },
+      { "id": "80", "texto": "70 a 80 kg", "ate": 80 }, { "id": "90", "texto": "80 a 90 kg", "ate": 90 },
+      { "id": "100", "texto": "90 a 100 kg", "ate": 100 }, { "id": "110", "texto": "100 a 110 kg", "ate": 110 },
+      { "id": "120", "texto": "110 a 120 kg", "ate": 120 }, { "id": "mais", "texto": "Mais de 120 kg", "ate": null } ] },
+    "dor": { "texto": "Você tem dor em algum destes lugares?", "varias": true, "nenhuma": "Sem dor", "opcoes": [
+      { "id": "joelho", "texto": "Joelho, canela ou tornozelo" }, { "id": "ombro", "texto": "Ombro" }, { "id": "lombar", "texto": "Parte de baixo das costas" } ] },
+    "alerta": { "texto": "Essa dor tem algo desta lista?",
+      "itens": ["Começou depois de queda ou pancada", "Formigamento, dormência ou perda de força", "Dor forte em repouso ou que acorda você à noite", "Inchaço, joelho travado ou dificuldade para apoiar o pé", "Febre ou perda de peso sem explicação", "Dificuldade nova para segurar ou soltar urina ou fezes"],
+      "opcoes": [ { "id": "nao", "texto": "Nada disso" }, { "id": "sim", "texto": "Sim, pelo menos um" } ] },
+    "avaliacaoDor": { "texto": "Essa dor já foi avaliada e você foi liberado para fazer exercício?", "opcoes": [
+      { "id": "sim", "texto": "Sim, fui liberado" }, { "id": "nao", "texto": "Ainda não" } ] },
+    "local": { "texto": "Onde você vai treinar?", "opcoes": [
+      { "id": "academia", "texto": "Na academia" }, { "id": "casa", "texto": "Em casa" } ] },
+    "equipamento": { "texto": "O que você tem em casa?", "varias": true, "nenhuma": "Nada", "opcoes": [
+      { "id": "halteres", "texto": "Halteres" }, { "id": "elastico", "texto": "Elástico" } ] },
+    "dias": { "texto": "Quantos dias de musculação por semana?", "opcoes": [
+      { "id": "2", "texto": "2 dias" }, { "id": "3", "texto": "3 dias" }, { "id": "4", "texto": "4 dias" } ] },
+    "corda": { "texto": "Além da musculação, o que prefere?", "opcoes": [
+      { "id": "sim", "texto": "Pular corda e caminhar" }, { "id": "nao", "texto": "Só caminhar" } ] }
+  },
+  "bloqueios": {
+    "menor": { "titulo": "Este montador é só para adultos", "texto": "Antes dos 18 anos, o treino deve ser montado e acompanhado por um profissional de educação física, com o conhecimento dos responsáveis." },
+    "gestacao": { "titulo": "Você precisa de um plano só seu", "texto": "Exercício costuma fazer bem na gravidez e depois do parto, mas os cuidados mudam de uma pessoa para outra. Converse com quem acompanha você e peça a orientação de um profissional." },
+    "liberacao": { "titulo": "Antes de treinar, passe por uma avaliação", "texto": "O que você marcou pede uma conversa com um médico antes de começar. Depois de liberado, volte aqui e o treino será montado em ritmo leve.", "urgente": "Se sentir agora dor no peito, falta de ar fora do normal ou desmaio, procure atendimento de urgência ou ligue 192 (SAMU)." },
+    "alerta": { "titulo": "Essa dor precisa ser avaliada primeiro", "texto": "O que você marcou precisa ser visto por um médico ou fisioterapeuta antes de um treino novo.", "urgente": "Perda de força, dormência entre as pernas ou dificuldade nova com urina ou fezes: procure atendimento de urgência agora. Vale o mesmo depois de uma queda forte." }
+  },
+  "imcSemImpacto": 30,
+  "imcBaixo": 18.5,
+  "treinos": {
+    "2": ["corpo", "corpo"],
+    "3": ["corpo", "corpo", "corpo"],
+    "4": ["cima", "baixo", "cima", "baixo"]
+  },
+  "modelos": {
+    "corpo": [
+      { "padrao": "joelho", "bloco": "principal" }, { "padrao": "empurrar", "bloco": "principal" },
+      { "padrao": "puxar", "bloco": "dupla" }, { "padrao": "quadril", "bloco": "dupla" }, { "padrao": "centro", "bloco": "final" } ],
+    "cima": [
+      { "padrao": "empurrar", "bloco": "principal" }, { "padrao": "puxar", "bloco": "principal" },
+      { "padrao": "empurrar2", "bloco": "dupla" }, { "padrao": "puxar2", "bloco": "dupla" }, { "padrao": "centro", "bloco": "final" } ],
+    "baixo": [
+      { "padrao": "joelho", "bloco": "principal" }, { "padrao": "quadril", "bloco": "principal" },
+      { "padrao": "joelho2", "bloco": "dupla" }, { "padrao": "quadril2", "bloco": "dupla" }, { "padrao": "panturrilha", "bloco": "final" } ]
+  },
+  "padroes": {
+    "academia": {
+      "joelho": [["leg-press"], ["agachamento"]],
+      "joelho2": [["cadeira-extensora"]],
+      "quadril": [["elevacao-pelvica"], ["terra-romeno"], ["cadeira-flexora"]],
+      "quadril2": [["cadeira-flexora"]],
+      "empurrar": [["supino-halteres"], ["desenvolvimento"], ["supino-inclinado"]],
+      "empurrar2": [["supino-inclinado"]],
+      "puxar": [["puxada-frente"], ["remada-baixa"], ["remada-maquina"]],
+      "puxar2": [["remada-maquina"]],
+      "centro": [["prancha"], ["abdominal"]],
+      "panturrilha": [["panturrilha"]],
+      "equilibrio": [["equilibrio"]]
+    },
+    "casa": {
+      "joelho": [["agachamento", "agachamento-cadeira"], ["avanco"]],
+      "joelho2": [["avanco", "agachamento-cadeira"]],
+      "quadril": [["terra-romeno-halteres", "ponte"]],
+      "quadril2": [["ponte"]],
+      "empurrar": [["flexao", "flexao-apoio"], ["desenvolvimento"]],
+      "empurrar2": [["desenvolvimento"]],
+      "puxar": [["remada-halter", "remada-elastico"]],
+      "puxar2": [["remada-elastico"]],
+      "centro": [["prancha"], ["abdominal"]],
+      "panturrilha": [["panturrilha"]],
+      "equilibrio": [["equilibrio"]]
+    }
+  },
+  "evitar": {
+    "joelho": ["agachamento", "avanco", "cadeira-extensora"],
+    "ombro": ["desenvolvimento", "supino-inclinado", "puxada-frente", "flexao", "prancha"],
+    "lombar": ["agachamento", "terra-romeno", "terra-romeno-halteres", "abdominal"],
+    "comecando": ["flexao", "avanco"],
+    "idoso": ["flexao", "avanco", "abdominal"],
+    "semImpacto": ["flexao", "avanco"]
+  },
+  "fases": {
+    "adaptacao": { "nome": "Adaptação", "blocos": {
+      "principal": { "series": 2, "repsMin": 10, "repsMax": 12, "descansoS": [90, 90] },
+      "dupla": { "series": 2, "repsMin": 10, "repsMax": 12, "descansoS": [60, 90] },
+      "final": { "series": 2, "repsMin": 12, "repsMax": 15, "descansoS": [60, 60] } } },
+    "emagrecer": { "nome": "Emagrecimento", "blocos": {
+      "principal": { "series": 3, "repsMin": 8, "repsMax": 12, "descansoS": [90, 120] },
+      "dupla": { "series": 3, "repsMin": 10, "repsMax": 12, "descansoS": [60, 90] },
+      "final": { "series": 2, "repsMin": 12, "repsMax": 15, "descansoS": [60, 60] } } },
+    "forca": { "nome": "Força", "blocos": {
+      "principal": { "series": 3, "repsMin": 6, "repsMax": 8, "descansoS": [120, 180] },
+      "dupla": { "series": 3, "repsMin": 8, "repsMax": 10, "descansoS": [90, 90] },
+      "final": { "series": 2, "repsMin": 12, "repsMax": 15, "descansoS": [60, 60] } },
+      "excecoes": { "terra-romeno": { "repsMin": 8, "repsMax": 10 }, "terra-romeno-halteres": { "repsMin": 8, "repsMax": 10 } } },
+    "saude": { "nome": "Saúde", "blocos": {
+      "principal": { "series": 2, "repsMin": 8, "repsMax": 12, "descansoS": [90, 120] },
+      "dupla": { "series": 2, "repsMin": 10, "repsMax": 12, "descansoS": [60, 90] },
+      "final": { "series": 2, "repsMin": 12, "repsMax": 15, "descansoS": [60, 60] } } },
+    "inicioLeve": { "nome": "Início leve", "blocos": {
+      "principal": { "series": 2, "repsMin": 12, "repsMax": 15, "descansoS": [90, 120] },
+      "dupla": { "series": 2, "repsMin": 12, "repsMax": 15, "descansoS": [90, 90] },
+      "final": { "series": 2, "repsMin": 12, "repsMax": 15, "descansoS": [60, 90] } } },
+    "moderado": { "nome": "Ritmo moderado", "blocos": {
+      "principal": { "series": 3, "repsMin": 10, "repsMax": 12, "descansoS": [90, 120] },
+      "dupla": { "series": 2, "repsMin": 10, "repsMax": 15, "descansoS": [90, 90] },
+      "final": { "series": 2, "repsMin": 12, "repsMax": 15, "descansoS": [60, 90] } } }
+  },
+  "semanasDeAdaptacao": 4,
+  "semanasLeves": 8,
+  "repsSemCarga": { "repsMin": 8, "repsMax": 15 },
+  "semanas": {
+    "comCorda": {
+      "2": ["A+", "descanso", "corda", "B+", "descanso", "corda", "descanso"],
+      "3": ["A+", "descanso", "B+", "corda", "C", "corda", "descanso"],
+      "4": ["A+", "B", "corda", "C+", "D", "corda", "descanso"]
+    },
+    "semCorda": {
+      "2": ["A", "caminhada", "descanso", "B", "caminhada", "descanso", "descanso"],
+      "3": ["A", "caminhada", "B", "descanso", "C", "caminhada", "descanso"],
+      "4": ["A", "B", "caminhada", "C", "D", "caminhada", "descanso"]
+    }
+  },
+  "caminhada": {
+    "comecando": [ { "semanas": 2, "minutos": 60 }, { "semanas": 2, "minutos": 90 }, { "semanas": 4, "minutos": 120 }, { "minutos": 150 } ],
+    "comecandoEmagrecer": [ { "semanas": 2, "minutos": 60 }, { "semanas": 2, "minutos": 90 }, { "semanas": 4, "minutos": 120 }, { "semanas": 8, "minutos": 150 }, { "semanas": 8, "minutos": 180 }, { "minutos": 200 } ],
+    "treina": [ { "minutos": 150 } ],
+    "treinaEmagrecer": [ { "semanas": 4, "minutos": 150 }, { "semanas": 8, "minutos": 180 }, { "minutos": 200 } ]
+  },
+  "avisos": {
+    "liberado": "Leve este plano para o médico que liberou você e siga os limites que ele deu. O ritmo começa leve e não tem corda.",
+    "pesoBaixo": "Pela faixa de peso e pela altura do seu perfil, emagrecer pode não ser indicado. O treino foi montado para cuidar da saúde. Converse com um médico ou nutricionista.",
+    "dor": "Tiramos os exercícios que mais costumam incomodar onde você sente dor e mantivemos os outros, em ritmo leve. Um desconforto leve, que passa até o dia seguinte, pode acontecer. Se a dor aumentar ou não melhorar em algumas semanas, procure um fisioterapeuta ou médico.",
+    "idoso": "Todo treino termina com equilíbrio, para ajudar a prevenir quedas. Faça sempre perto de uma parede ou cadeira firme.",
+    "semImpacto": "Pelo seu peso e altura, começamos com caminhada em vez de corda, para poupar as articulações enquanto o corpo se adapta. Você pode refazer o plano mais adiante.",
+    "semPuxar": "Sem halteres nem elástico, falta um exercício bom para as costas. Um elástico simples já resolve: quando tiver um, refaça o plano.",
+    "forcaSemPeso": "Só com o peso do corpo dá para ganhar força, mas o avanço tende a parar mais cedo. Halteres ou academia ajudam a continuar.",
+    "emagrecer": "O exercício ajuda, mas sozinho costuma mudar o peso em poucos quilos. A alimentação pesa mais: um nutricionista pode orientar você.",
+    "sempre": "Termine cada série sentindo que ainda faria mais 2 ou 3 repetições. Não precisa ir até a falha."
+  }
+}

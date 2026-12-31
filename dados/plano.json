@@ -61,14 +61,15 @@
     }
   },
   "catalogo": [
-    { "id": "flexao", "nome": "Flexão de braço", "casa": [], "cargaOpcional": true },
-    { "id": "flexao-apoio", "nome": "Flexão com apoio alto", "casa": [], "cargaOpcional": true },
+    { "id": "flexao", "nome": "Flexão de braço", "casa": [], "cargaOpcional": true, "maisDificil": "desça em 3 segundos ou apoie os pés em um degrau firme" },
+    { "id": "flexao-apoio", "nome": "Flexão com apoio alto", "casa": [], "cargaOpcional": true, "maisDificil": "use um apoio mais baixo e firme" },
     { "id": "remada-halter", "nome": "Remada com halter", "casa": ["halteres"] },
-    { "id": "remada-elastico", "nome": "Remada com elástico", "casa": ["elastico"], "cargaOpcional": true },
-    { "id": "agachamento-cadeira", "nome": "Agachamento na cadeira", "perna": true, "casa": [], "cargaOpcional": true },
-    { "id": "avanco", "nome": "Avanço", "perna": true, "aumentoMaxPct": 10, "casa": [], "cargaOpcional": true },
-    { "id": "ponte", "nome": "Ponte de glúteos", "perna": true, "aumentoMaxPct": 10, "casa": [], "cargaOpcional": true },
-    { "id": "terra-romeno-halteres", "nome": "Terra romeno com halteres", "perna": true, "casa": ["halteres"] }
+    { "id": "remada-elastico", "nome": "Remada com elástico", "casa": ["elastico"], "cargaOpcional": true, "maisDificil": "use um elástico mais forte ou segure mais curto" },
+    { "id": "agachamento-cadeira", "nome": "Agachamento na cadeira", "perna": true, "casa": [], "cargaOpcional": true, "maisDificil": "desça em 3 segundos e só encoste na cadeira, sem sentar" },
+    { "id": "avanco", "nome": "Avanço", "perna": true, "aumentoMaxPct": 10, "casa": [], "cargaOpcional": true, "maisDificil": "desça em 3 segundos ou segure um peso em cada mão" },
+    { "id": "ponte", "nome": "Ponte de glúteos", "perna": true, "aumentoMaxPct": 10, "casa": [], "cargaOpcional": true, "maisDificil": "faça com uma perna de cada vez ou apoie um peso no quadril" },
+    { "id": "terra-romeno-halteres", "nome": "Terra romeno com halteres", "perna": true, "casa": ["halteres"] },
+    { "id": "equilibrio", "nome": "Equilíbrio em um pé só", "medida": "segundos", "segundosMin": 10, "segundosMax": 30, "casa": [], "cargaOpcional": true }
   ],
   "corda": {
     "aquecimento": "5 min de marcha no lugar e mobilidade, com círculos de tornozelo e subidas na ponta dos pés",

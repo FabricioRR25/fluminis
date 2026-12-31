@@ -1,5 +1,5 @@
 import {
-  acharTreino, alternarFeito, COLECOES, definirDor, idFeito, juntar, novidades, novoTreino, podeMarcar, removerSerie, salvarMedida, salvarSerie, somarCaminhada, validar,
+  acharTreino, alternarFeito, COLECOES, definirDor, idFeito, juntar, novidades, novoTreino, podeMarcar, removerSerie, salvarMedida, salvarSerie, somarCaminhada, trocarPlano, validar,
 } from '../nucleo/regras.mjs';
 import { planoDe, planoPadrao } from './plano';
 import type { Atividade, Letra, PlanoProprio } from './plano';
@@ -97,7 +97,7 @@ export async function carregar(): Promise<Progresso> {
 type Gravacao = { colecao: string; dados: { id: string } } | null;
 
 /** Lê e grava na mesma transação, para toques rápidos e outras abas não se atropelarem. */
-async function alterar(mudar: (progresso: Progresso, agora: string) => Gravacao) {
+async function alterar(mudar: (progresso: Progresso, agora: string) => Gravacao | Gravacao[]) {
   const banco = await abrir();
   await new Promise<void>((resolve, reject) => {
     const transacao = banco.transaction('registros', 'readwrite');
@@ -105,7 +105,7 @@ async function alterar(mudar: (progresso: Progresso, agora: string) => Gravacao)
     const pedido = linhas.getAll();
     pedido.onsuccess = () => {
       const novo = mudar(montar(pedido.result), new Date().toISOString());
-      if (novo) linhas.put({ id: novo.dados.id, ...novo });
+      for (const um of [novo].flat()) if (um) linhas.put({ id: um.dados.id, ...um });
     };
     transacao.oncomplete = () => resolve();
     transacao.onabort = () => reject(transacao.error);
@@ -249,6 +249,10 @@ export const gravarCaminhada = (data: string, minutos: number) =>
     const dados = somarCaminhada(p.caminhadas, data, minutos, agora);
     return dados && { colecao: 'caminhadas', dados };
   });
+
+/** O plano passa a valer em `data`; os dias anteriores e os registros não mudam. */
+export const gravarPlano = (data: string, plano: PlanoProprio) =>
+  alterar((p, agora) => (trocarPlano(p.planos, data, plano, agora) as RegistroDePlano[]).map((dados) => ({ colecao: 'planos', dados })));
 
 export const apagar = (colecao: 'cordas' | 'pesos' | 'cinturas', id: string) =>
   alterar((p, agora) => {

@@ -52,7 +52,7 @@ function Semana({ resumo: r }: { resumo: Resumo }) {
     <section className="bloco painel">
       <h2>Esta semana</h2>
       <dl className="cumprimento">
-        {([['Academia', r.academia], ['Corda', r.corda]] as const).filter(([, { feitos, meta }]) => feitos || meta).map(([nome, { feitos, meta }]) => (
+        {([['Musculação', r.academia], ['Corda', r.corda]] as const).filter(([, { feitos, meta }]) => feitos || meta).map(([nome, { feitos, meta }]) => (
           <div key={nome}>
             <dt>{nome}</dt>
             <dd>{feitos} de {meta}</dd>

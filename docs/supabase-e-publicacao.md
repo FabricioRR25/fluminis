@@ -28,6 +28,9 @@ O endereço fica em uma subpasta (`usuario.github.io/repositorio/`). O `base` re
 
 Para abrir sem internet, `scripts/sem-internet.mjs` gera um `sw.js` que guarda o site inteiro no aparelho. A versão nova é baixada em segundo plano e aparece na abertura seguinte; os registros ficam no IndexedDB e não são tocados.
 
+### Ao publicar uma versão com lista nova no banco
+Rode `supabase/esquema.sql` de novo no **SQL Editor antes** de publicar. A versão com o montador grava a lista `planos`; sem isso, o banco recusa e a sincronização para. O arquivo pode ser rodado de novo sem apagar dados.
+
 ## 3. Conferência
 - `dist/` não contém `progresso.json` nem chave secreta.
 - Uma conta nova, com e-mail de fora da equipe, recebe o link, confirma, entra e preenche o perfil. "Esqueci a senha" troca a senha.

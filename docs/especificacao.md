@@ -24,7 +24,7 @@ Alternativas descartadas: só arquivo no aparelho (PC e celular ficariam diferen
 ## Acesso
 - E-mail e senha, digitados pelo usuário na tela do site; a sessão fica salva no aparelho
 - Qualquer pessoa cria a própria conta no site e confirma pelo link do e-mail. "Esqueci a senha" também usa um link
-- Os treinos só abrem com conta e perfil (altura, peso inicial e data de início). A ordem das telas é decidida por `portaDeEntrada`, em `nucleo/regras.mjs`
+- Os treinos só abrem com conta, perfil (altura, peso inicial e data de início) e um plano escolhido. Quem já tem treino registrado não passa pelo montador. A ordem das telas é decidida por `portaDeEntrada`, em `nucleo/regras.mjs`
 - O perfil só é pedido depois que os dados da conta chegam. Se a busca falhar, o site oferece tentar de novo
 - Quem já entrou e tem perfil continua usando sem internet, mesmo com o acesso vencido
 - O link do e-mail nunca coloca o aparelho dentro de uma conta: a pessoa sempre digita a senha
@@ -44,6 +44,12 @@ Alternativas descartadas: só arquivo no aparelho (PC e celular ficariam diferen
 - Marcar cada exercício como feito; corda e caminhada têm uma marcação só. Tocar de novo desmarca
 - Dá para trocar a atividade do dia ou registrar em outra data
 - Botão "Senti dor": pede local e nível, de 1 a 10
+
+### Montador
+- Depois do perfil e em Ajustes > "Refazer meu treino". Uma pergunta por vez, com botões; tocar em uma resposta permite trocá-la
+- Termina em um plano, com avisos, ou na orientação de procurar um profissional. Regras e fontes em `docs/montador.md`
+- As respostas ficam só na tela; o plano entra na lista `planos` e vale a partir de hoje ou da próxima segunda
+- Exercício sem carga: ao chegar ao topo das repetições em todas as séries, sem dor, a tela sugere a forma mais difícil (`maisDificil`)
 
 ### Calendário
 - Mês atual pela data do aparelho, com o previsto e o que foi feito, completo ou em parte
@@ -112,7 +118,7 @@ Alternativas descartadas: só arquivo no aparelho (PC e celular ficariam diferen
 - `id` único em todo o arquivo (`crypto.randomUUID()`); `data` no dia local; `atualizadoEm` em UTC
 - `feitos` guarda as marcações, sem carga nem tempo. O `id` é `feito-<data>-<tipo>`, para dois aparelhos não duplicarem o dia. A lista pode faltar em arquivos antigos
 - Em `dados/plano.json`, `catalogo` lista os exercícios que só entram em planos próprios. `casa` diz o que é preciso para fazer em casa: `[]` é nada, `["halteres"]` ou `["elastico"]`; sem o campo, só na academia. Com `cargaOpcional`, a série pode ser salva sem carga
-- `planos` guarda os planos próprios da pessoa e pode faltar. Cada um vale a partir de `data`, até o seguinte; sem nenhum, vale `dados/plano.json`. Formato: `{ "id": "plano-<data>", "data", "semana", "treinos": { "A": [{ "id", "bloco" }] }, "fases" (opcional), "atualizadoEm" }`, com treinos de A a E. O dia usa sempre `planoDoDia`
+- `planos` guarda os planos próprios da pessoa e pode faltar. Cada um vale a partir de `data`, até o seguinte; sem nenhum, vale `dados/plano.json`. Formato: `{ "id": "plano-<data>", "data", "semana", "treinos": { "A": [{ "id", "bloco" }] }, "fases" (opcional), "caminhada" (opcional, metas nos planos sem corda), "atualizadoEm" }`, com treinos de A a E. O dia usa sempre `planoDoDia`
 - Um registro com treino ou exercício que não está no plano do dia continua válido: foi feito com outro plano
 - `dor` e `observacao` são opcionais; `dor` também vale em `cordas` e em `feitos`. Um treino pode ter só `dor`, sem séries; nesse caso não conta como treino feito
 - Um exercício fica feito com a marcação ou com todas as séries da fase. O `id` de treino criado no site é `treino-<data>-<letra>`

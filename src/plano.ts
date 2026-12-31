@@ -15,6 +15,8 @@ export interface Exercicio {
   perna?: true;
   /** Feito com o peso do corpo ou elástico: a série pode ser salva sem carga. */
   cargaOpcional?: true;
+  /** Como avançar quando não há peso para aumentar. */
+  maisDificil?: string;
   /** O que é preciso para fazer em casa; vazio é nada, ausente é só na academia. */
   casa?: ('halteres' | 'elastico')[];
 }
@@ -47,6 +49,8 @@ export interface FaseCorda {
   caminhadaMin: number;
 }
 
+export interface FaseCaminhada { daSemana: number; ateSemana: number | null; minutos: number }
+
 export type Atividade =
   | { semana: number; tipo: 'academia'; treino: Letra; aquecerComCorda?: true }
   | { semana: number; tipo: 'corda' | 'caminhada' | 'descanso' };
@@ -55,8 +59,10 @@ export type Escolha = { tipo: 'academia'; treino: Letra } | { tipo: 'corda' | 'c
 
 export interface Plano {
   academia: { aquecimento: string; aquecimentoComCorda: string; fases: FaseAcademia[]; treinos: Record<string, Exercicio[]> };
+  semana: PlanoProprio['semana'];
   corda: { aquecimento: string; final: string; diasParaAvancar: number; fases: FaseCorda[] };
-  caminhada: { blocoMin: number };
+  /** Sem `fases`, a meta acompanha a fase da corda. */
+  caminhada: { blocoMin: number; fases?: FaseCaminhada[] };
 }
 
 // O JSON é inferido com textos e listas genéricos; aqui ele ganha os tipos exatos.
@@ -70,4 +76,12 @@ export interface PlanoProprio {
   semana: Record<string, Escolha & { aquecerComCorda?: true }>;
   treinos: Partial<Record<Letra, { id: string; bloco: Bloco }[]>>;
   fases?: FaseAcademia[];
+  /** Só nos planos sem corda. */
+  caminhada?: FaseCaminhada[];
 }
+
+/** O plano padrão como plano próprio, para quem escolhe ficar com ele. */
+export const padraoComoProprio = (): PlanoProprio => ({
+  semana: planoPadrao.semana,
+  treinos: Object.fromEntries(Object.entries(planoPadrao.academia.treinos).map(([letra, lista]) => [letra, lista.map(({ id, bloco }) => ({ id, bloco }))])),
+});

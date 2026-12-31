@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import type { ReactNode } from 'react';
-import { acharTreino, alvoDoExercicio, dorRecente, LIMITES, proximoPasso, sugestaoDeCarga, ultimaVez, valoresDaSerie } from '../../nucleo/regras.mjs';
+import { acharTreino, alvoDoExercicio, dorRecente, LIMITES, proximoPasso, sugestaoDeCarga, sugestaoSemCarga, ultimaVez, valoresDaSerie } from '../../nucleo/regras.mjs';
 import type { Serie, Treino as RegistroDeTreino } from '../banco';
 import type { Dados, Rascunho } from '../estado';
 import { diaCurtoComMes, faixa, lerNumero, numero } from '../formato';
@@ -65,13 +65,14 @@ export function Treino({ aquecimento, dados, data, letra, semana, fase, pode, fe
       </section>
       {blocos.map((bloco) => (
         <section key={bloco} className={`bloco ${bloco}`}>
-          {bloco === 'dupla' && <h3>Em dupla: faça uma série de cada e só então descanse</h3>}
+          {bloco === 'dupla' && lista.filter((e) => e.bloco === bloco).length > 1 && <h3>Em dupla: faça uma série de cada e só então descanse</h3>}
           <ul className="exercicios">
             {lista.filter((e) => e.bloco === bloco).map((e) => {
               const minhas = doExercicio(e.id);
               const alvo = fase.blocos[bloco].series;
               const ultima = ultimaDe(e.id);
               const sugestao = comDor ? null : (sugestaoDeCarga(plano, anteriores, e.id, semana) as Sugestao | null);
+              const maisDificil: string | null = comDor ? null : sugestaoSemCarga(plano, anteriores, e.id, semana);
               const { rascunho } = dados;
               const aberto = pode && rascunho?.data === data && rascunho.exercicio === e.id ? rascunho : null;
               const conteudo = <><b>{e.nome}</b> <span className="series">{meta(e, fase)}</span></>;
@@ -91,6 +92,7 @@ export function Treino({ aquecimento, dados, data, letra, semana, fase, pode, fe
                         : `Se o próximo peso passar disso, chegue antes a ${sugestao.repsComSobra} repetições em todas as séries.`}
                     </p>
                   )}
+                  {maisDificil && <p className="sugestao">Você chegou ao topo das repetições. Para avançar: {maisDificil}.</p>}
                   {(pode || minhas.length > 0) && (
                     <ul className="registradas" aria-label={`Séries de ${e.nome}`}>
                       {minhas.map(({ serie, indice }, i) => (

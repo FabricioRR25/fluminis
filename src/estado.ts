@@ -1,10 +1,10 @@
 import { useCallback, useEffect, useState } from 'react';
 import { precisaDeCopia } from '../nucleo/regras.mjs';
-import { alternar, aoMudarEmOutraAba, apagar, apagarSerie, carregar, contarPendentes, gravarCaminhada, gravarCorda, gravarDor, gravarMedida, gravarSerie, importar, salvarPerfil } from './banco';
+import { alternar, aoMudarEmOutraAba, apagar, apagarSerie, carregar, contarPendentes, gravarCaminhada, gravarCorda, gravarDor, gravarMedida, gravarPlano, gravarSerie, importar, salvarPerfil } from './banco';
 import type { Dor, Intervalos, Perfil, Progresso, Serie } from './banco';
 import { useConta } from './conta';
 import type { Conta } from './conta';
-import type { Atividade, Escolha, Letra } from './plano';
+import type { Atividade, Escolha, Letra, PlanoProprio } from './plano';
 import { hojeLocal } from './formato';
 
 /** Data do aparelho. Confere o relógio em vez de agendar a meia-noite, que se perde se o aparelho dormir. */
@@ -87,6 +87,7 @@ export interface Dados {
   /** Atividades trocadas na tela, por data. */
   trocas: Record<string, Escolha>;
   trocar: (data: string, escolha: Escolha) => void;
+  salvarPlano: (data: string, plano: PlanoProprio) => Promise<boolean>;
   salvarPerfil: (perfil: Omit<Perfil, 'atualizadoEm'>) => Promise<boolean>;
   exportar: () => Promise<boolean>;
   importar: (arquivo: Progresso) => Promise<string[]>;
@@ -164,6 +165,7 @@ export function useDados() {
     remover: (colecao, id) => gravar(() => apagar(colecao, id)),
     trocas,
     trocar: (data, escolha) => definirTrocas({ ...trocas, [data]: escolha }),
+    salvarPlano: (data, plano) => gravar(() => gravarPlano(data, plano)),
     salvarPerfil: (perfil) => gravar(() => salvarPerfil(perfil)),
     exportar: async () => {
       try {

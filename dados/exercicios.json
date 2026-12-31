@@ -530,6 +530,28 @@
         "url": "https://www.youtube.com/watch?v=EnHWr415cFY"
       },
       "buscaDeVideo": "https://www.youtube.com/results?search_query=como%20pular%20corda%20corretamente%20iniciantes"
+    },
+    "equilibrio": {
+      "musculos": "Tornozelos, pernas e quadril",
+      "passos": [
+        "Fique em pé ao lado de uma cadeira firme ou da parede, com a mão no apoio.",
+        "Tire um pé do chão e fique ereto, olhando para a frente. Quando estiver seguro, solte a mão, mas deixe-a perto do apoio.",
+        "Conte os segundos, desça o pé e troque de lado. Os dois lados juntos valem uma série."
+      ],
+      "erros": [
+        "Treinar longe de um apoio",
+        "Continuar depois de sentir tontura"
+      ],
+      "imagens": [
+        "exercicios/equilibrio-1.svg",
+        "exercicios/equilibrio-2.svg"
+      ],
+      "creditoImagem": "Desenho do projeto",
+      "video": {
+        "titulo": "Melhorando o equilíbrio: ficar num pé só com uma cadeira",
+        "url": "https://www.youtube.com/watch?v=Fhes8CJMKJo"
+      },
+      "buscaDeVideo": "https://www.youtube.com/results?search_query=equil%C3%ADbrio%20em%20um%20p%C3%A9%20s%C3%B3%20com%20cadeira"
     }
   }
 }

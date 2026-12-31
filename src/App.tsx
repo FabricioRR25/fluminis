@@ -10,9 +10,9 @@ import { Calendario } from './telas/Calendario';
 import { Progresso } from './telas/Progresso';
 import { Ajustes } from './telas/Ajustes';
 import { textoDaSincronizacao } from './conta';
-import { portaDeEntrada } from '../nucleo/regras.mjs';
+import { jaEscolheuPlano, portaDeEntrada } from '../nucleo/regras.mjs';
 import { Buscando, Entrada } from './telas/Entrada';
-import { Inicio } from './telas/Inicio';
+import { Inicio, PrimeiroPlano } from './telas/Inicio';
 
 const ABAS: { id: string; nome: string; Tela: (p: { dados: Dados }) => ReactNode; icone: string }[] = [
   { id: 'hoje', nome: 'Hoje', Tela: Hoje, icone: 'M2 12h3M19 12h3M5 7v10M8 5v14M16 5v14M19 7v10M8 12h8' },
@@ -25,7 +25,7 @@ const IDS = ABAS.map((a) => a.id);
 
 const abaDoEndereco = () => ABAS.find((a) => `#${a.id}` === location.hash) ?? ABAS[0];
 
-/** Conta e perfil antes dos treinos. Isto organiza o acesso; quem protege os dados é o banco (supabase/esquema.sql). */
+/** Conta, perfil e plano antes dos treinos. Isto organiza o acesso; quem protege os dados é o banco (supabase/esquema.sql). */
 export function App() {
   const { dados, erro } = useDados();
 
@@ -50,12 +50,14 @@ export function App() {
     buscando: conta.situacao === 'sincronizando',
     trocandoSenha: conta.retorno?.tipo === 'recuperar',
     perfil: progresso.perfil,
+    escolheuPlano: jaEscolheuPlano(progresso),
   });
   if (porta === 'treinos') return <Site dados={dados} aviso={aviso} />;
   return (
     <>
       {aviso}
       {porta === 'perfil' ? <Inicio dados={dados} />
+        : porta === 'montador' ? <PrimeiroPlano dados={dados} />
         : porta === 'buscando' || porta === 'sem-dados' ? <Buscando conta={conta} falhou={porta === 'sem-dados'} />
         : <Entrada conta={conta} trocandoSenha={porta === 'nova-senha'} />}
     </>

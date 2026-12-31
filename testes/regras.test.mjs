@@ -632,7 +632,7 @@ test('perfil só está completo com altura, peso inicial e data de início', () 
 
 test('a porta de entrada só abre os treinos com conta e perfil', () => {
   const porta = (mudar) => R.portaDeEntrada({
-    configurada: true, entrou: true, encerrada: false, buscou: true, buscando: false, trocandoSenha: false, perfil: exemplo.perfil, ...mudar,
+    configurada: true, entrou: true, encerrada: false, buscou: true, buscando: false, trocandoSenha: false, perfil: exemplo.perfil, escolheuPlano: true, ...mudar,
   });
   const perfil = { alturaCm: null, pesoInicialKg: null, dataInicio: null };
   assert.equal(porta({}), 'treinos');
@@ -641,6 +641,10 @@ test('a porta de entrada só abre os treinos com conta e perfil', () => {
   // Na academia: sem internet ou com o acesso vencido, quem já tem perfil continua.
   assert.equal(porta({ buscou: false }), 'treinos');
   assert.equal(porta({ buscou: false, encerrada: true }), 'treinos');
+  // O montador vem depois do perfil, e só com a certeza de que a conta não tem um plano.
+  assert.equal(porta({ escolheuPlano: false }), 'montador');
+  assert.equal(porta({ escolheuPlano: false, buscou: false, buscando: true }), 'buscando');
+  assert.equal(porta({ perfil, escolheuPlano: false }), 'perfil');
   // Perfil em branco só depois de confirmar que a conta não tem um.
   assert.equal(porta({ perfil, buscou: false, buscando: true }), 'buscando');
   assert.equal(porta({ perfil, buscou: false }), 'sem-dados');
@@ -725,6 +729,8 @@ test('plano próprio entra e sai com as outras listas; o malfeito é recusado', 
     { treinos: { ...base.treinos, A: [{ id: 'nao-existe', bloco: 'final' }] } }, { treinos: { ...base.treinos, A: [{ id: 'prancha', bloco: 'outro' }] } },
     { treinos: { ...base.treinos, D: [{ id: 'prancha', bloco: 'dupla' }] } },
     { fases: [] }, { fases: [fase] }, { fases: [{ ...fase, daSemana: 2, ateSemana: null }] }, { fases: [{ ...fase, ateSemana: null, blocos: {} }] },
+    { fases: [{ ...fase, ateSemana: null, excecoes: { 'nao-existe': { repsMin: 8 } } }] }, { fases: [{ ...fase, ateSemana: null, excecoes: { agachamento: { repsMin: 20 } } }] },
+    { caminhada: [] }, { caminhada: [{ daSemana: 1, ateSemana: null, minutos: 0 }] }, { caminhada: [{ daSemana: 1, ateSemana: 4, minutos: 60 }] },
   ]) assert.equal(R.validar(plano, { ...p, planos: [{ ...base, ...ruim }] }).length, 1, JSON.stringify(ruim));
 });
 

@@ -10,12 +10,14 @@ Site pessoal para acompanhar um ano de emagrecimento com academia, corda e camin
 | `docs/etapas.md` | Ordem de construção e critério de pronto de cada etapa |
 | `docs/plano-de-treino.md` | O plano explicado para leitura |
 | `dados/plano.json` | O plano em dados; é a fonte da verdade para o código |
+| `dados/montador.json` | Perguntas, exercícios evitados e fases do montador; as fontes ficam em `docs/montador.md` |
 | `dados/exercicios.json` | Guia de cada exercício: passos, erros, imagens e vídeo |
 | `public/exercicios/` | Ilustrações e `CREDITOS.md` |
 | `supabase/esquema.sql` | Tabela e regras de acesso do banco |
 | `dados/progresso.json` | Dados pessoais do usuário; fora do Git |
 | `dados/exemplo.json` | Dados fictícios para testes e telas de demonstração |
 | `nucleo/regras.mjs` | Regras do plano, em funções puras e testadas |
+| `nucleo/montador.mjs` | Das respostas ao plano próprio, por regras fixas |
 | `nucleo/nuvem.mjs` | Chamadas ao Supabase; a ordem da sincronização e a sessão ficam em `src/conta.ts` |
 | `src/` | O site: `App.tsx` tem as abas, `telas/` tem uma tela por arquivo |
 
@@ -38,6 +40,7 @@ Site pessoal para acompanhar um ano de emagrecimento com academia, corda e camin
 
 ## Limites de saúde
 
+- Regra do montador só muda com fonte em `docs/montador.md`; o que for só prudência fica dito lá. As respostas da pessoa nunca são gravadas.
 - O aplicativo registra e lembra; não dá diagnóstico nem prescreve dieta ou calorias.
 - Dor no peito, tontura ou falta de ar fora do normal: a orientação é sempre parar e procurar atendimento de urgência.
 - Não sugira aumentar carga ou corda quando houver dor registrada.
