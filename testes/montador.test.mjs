@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import * as R from '../nucleo/regras.mjs';
-import { conversa, montar } from '../nucleo/montador.mjs';
+import { conversa, montar, proximaEtapa } from '../nucleo/montador.mjs';
 
 const ler = (nome) => JSON.parse(readFileSync(new URL(`../dados/${nome}`, import.meta.url), 'utf8'));
 const padrao = ler('plano.json');
@@ -22,7 +22,7 @@ function* caminhos(alturaCm, respostas = {}) {
   for (const valor of proxima.varias ? subconjuntos(ids) : ids) yield* caminhos(alturaCm, { ...respostas, [proxima.id]: valor });
 }
 const TODOS = [150, 175, 200].flatMap((alturaCm) => [...caminhos(alturaCm)].map((c) => ({ ...c, alturaCm })));
-const PLANOS = TODOS.filter((c) => !c.bloqueio).map((c) => ({ ...c, ...montar(m, catalogo, c.respostas, { alturaCm: c.alturaCm, semana: 1 }) }));
+const PLANOS = TODOS.filter((c) => !c.bloqueio).map((c) => ({ ...c, ...montar(m, catalogo, c.respostas, { alturaCm: c.alturaCm, semana: 1, data: '2027-01-04' }) }));
 /** Uma falha só, com as respostas que a causaram. */
 const todos = (lista, certo, nome) => {
   const ruim = lista.find((c) => !certo(c));
@@ -212,4 +212,96 @@ test('sem peso, o topo da faixa em todas as séries sugere uma forma mais difíc
   assert.equal(dica(feito([15])), null);
   assert.equal(dica(feito([15, 15], { dor: { local: 'Ombro', nivel: 3 } })), null);
   assert.equal(dica([]), null);
+});
+
+test('a entrada gradual só aparece sem cuidado especial, com IMC de 30 a menos de 40, e começa só com caminhada', () => {
+  const lista = PLANOS.filter((c) => c.plano.corda);
+  assert.ok(lista.length);
+  todos(lista, (c) => {
+    const { ate } = m.perguntas.peso.opcoes.find((o) => o.id === c.respostas.peso);
+    const imc = ate / (c.alturaCm / 100) ** 2;
+    return !leve(c) && ate !== null && imc >= 30 && imc < 40 && !temCorda(c) && c.plano.corda.etapa === 'preparo' && c.avisos.includes(m.avisos.entradaCorda);
+  }, 'entrada');
+});
+
+const GRADUAL = { ...BASE, peso: '100', entradaCorda: 'sim' };
+const comecar = (dias = '3') => {
+  const { plano } = montar(m, catalogo, { ...GRADUAL, dias, experiencia: dias === '4' ? 'treina' : 'comecando' }, { alturaCm: 175, semana: 1, data: '2027-01-04' });
+  return comPlano({ planos: R.trocarPlano([], '2027-01-04', plano, em) });
+};
+const andar = (semanas, minutos = 120, de = '2027-01-04') => Array.from({ length: semanas }, (_, i) => {
+  const data = R.somarDias(de, i * 7);
+  return { id: `caminhada-${data}`, data, minutos, atualizadoEm: em };
+});
+const pular = (semanas, de, dias = [2, 5]) => Array.from({ length: semanas }, (_, i) => dias.map((d) => {
+  const data = R.somarDias(de, i * 7 + d);
+  return { id: `feito-${data}-corda`, data, tipo: 'corda', atualizadoEm: em };
+})).flat();
+const passar = (p, hoje) => {
+  const { data, plano } = proximaEtapa(m, padrao, p, hoje);
+  return { ...p, planos: R.juntar(p, { ...comPlano({}), planos: R.trocarPlano(p.planos, data, plano, '2027-03-01T10:00:00Z') }).planos };
+};
+
+test('do preparo para a corda: 8 semanas, caminhada mantida e sem dor', () => {
+  const p = { ...comecar(), caminhadas: andar(8) };
+  const pronto = (x, hoje = '2027-03-01') => R.entradaNaCorda(padrao, x, hoje).pronto;
+  assert.equal(pronto(p, '2027-02-28'), false);
+  assert.equal(pronto(p), true);
+  assert.equal(pronto({ ...p, caminhadas: andar(8, 60) }), false);
+  assert.equal(pronto({ ...p, caminhadas: andar(4) }), false);
+  const dor = (data) => ({ ...p, feitos: [{ id: 'd', data, tipo: 'caminhada', dor: { local: 'Joelho', nivel: 3 }, atualizadoEm: em }] });
+  assert.equal(pronto(dor('2027-02-10')), false);
+  assert.equal(pronto(dor('2027-01-20')), true);
+  assert.equal(proximaEtapa(m, padrao, dor('2027-02-10'), '2027-03-01'), null);
+  assert.equal(R.entradaNaCorda(padrao, comPlano({}), '2027-03-01'), null);
+});
+
+test('a entrada pula 2 dias, sobe devagar, volta com dor e termina no plano com corda completo', () => {
+  for (const dias of ['2', '3', '4']) {
+    const base = { ...comecar(dias), caminhadas: andar(30) };
+    const p = passar(base, '2027-03-01');
+    assert.deepEqual(R.validar(padrao, p), []);
+    assert.equal(R.entradaNaCorda(padrao, p, '2027-03-01').marcada, '2027-03-08');
+    assert.equal(proximaEtapa(m, padrao, p, '2027-03-01'), null);
+    const plano = R.planoDoDia(padrao, p, '2027-03-08');
+    assert.deepEqual(plano.academia.treinos, R.planoDoDia(padrao, p, '2027-03-01').academia.treinos);
+    assert.equal(Object.values(plano.semana).filter((d) => d.tipo === 'corda').length, 2);
+    assert.equal(R.faseCorda(plano, R.semanaDaCorda(plano, p, '2027-03-10')).pularS, 10);
+    assert.ok(R.resumoDaSemana(padrao, p, '2027-03-10').caminhadaMeta >= 150);
+    // Pulos de antes da etapa não adiantam a corda.
+    assert.equal(R.semanaDaCorda(plano, { ...p, feitos: pular(8, '2027-01-04') }, '2027-03-10'), 1);
+    // Sem pular, não avança: só a data não basta.
+    assert.equal(R.entradaNaCorda(padrao, p, '2027-06-01').pronto, false);
+
+    const fez = { ...p, feitos: pular(10, '2027-03-08') };
+    assert.equal(R.entradaNaCorda(padrao, fez, '2027-05-10').pronto, false);
+    assert.equal(R.entradaNaCorda(padrao, fez, '2027-05-17').pronto, true);
+    const comDor = { ...fez, feitos: fez.feitos.map((f) => (f.data === '2027-05-15' ? { ...f, dor: { local: 'Canela', nivel: 4 } } : f)) };
+    assert.equal(R.entradaNaCorda(padrao, comDor, '2027-05-17').pronto, false);
+    assert.ok(R.entradaNaCorda(padrao, comDor, '2027-05-17').semanas < 9);
+
+    const fim = passar(fez, '2027-05-17');
+    assert.deepEqual(R.validar(padrao, fim), []);
+    const completo = R.planoDoDia(padrao, fim, '2027-05-24');
+    assert.equal(R.semanaDaCorda(completo, fim, '2027-05-24'), 1);
+    assert.equal(R.faseCorda(completo, 1).pularS, padrao.corda.fases[0].pularS);
+    assert.equal(R.resumoDaSemana(padrao, fim, '2027-05-24').corda.meta, 4);
+    assert.equal(R.metaDeCaminhada(completo, 60, 49), 0);
+    assert.equal(R.entradaNaCorda(padrao, fim, '2027-05-24'), null);
+  }
+});
+
+test('o tempo no ar da entrada só cresce e fica abaixo do começo do plano com corda', () => {
+  const noAr = padrao.corda.entrada.fases.map((f) => f.pularS * f.repeticoes[1] * f.diasPorSemana);
+  assert.ok(noAr.every((s, i) => !i || s > noAr[i - 1]));
+  const f = padrao.corda.fases[0];
+  assert.ok(noAr.at(-1) < f.pularS * (f.repeticoes[1] + f.antesDoTreino) * 2);
+});
+
+test('uma troca só para hoje, no domingo, não fica presa na etapa seguinte', () => {
+  const p = { ...comecar(), caminhadas: andar(9) };
+  const [{ id }] = R.planoDoDia(padrao, p, '2027-03-07').academia.treinos.A;
+  const para = R.opcoesDeTroca(padrao, p, '2027-03-07', 'A', id)[0].id;
+  const trocado = { ...p, planos: [...p.planos, ...R.trocarExercicio(padrao, p, '2027-03-07', 'A', id, para, true, em)] };
+  assert.equal(proximaEtapa(m, padrao, trocado, '2027-03-07').plano.treinos.A[0].id, id);
 });

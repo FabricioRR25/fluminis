@@ -115,7 +115,7 @@ function Proposta({ dados, respostas, titulo, aoTerminar }: { dados: Dados; resp
   const data = datas.includes(escolhida) ? escolhida : datas[0];
   const [ocupado, setOcupado] = useState(false);
   const { plano, avisos } = montar(montador, catalogo(planoPadrao), respostas, {
-    alturaCm, semana: semanaDoPrograma(dataInicio, data),
+    alturaCm, semana: semanaDoPrograma(dataInicio, data), data,
   }) as unknown as { plano: PlanoProprio; avisos: string[] };
   const fases = plano.fases!;
   const semanaInicial = Math.max(1, semanaDoPrograma(dataInicio, data));

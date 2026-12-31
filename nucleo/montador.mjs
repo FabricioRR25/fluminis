@@ -1,6 +1,8 @@
 // Montador de treino: das respostas de botão ao plano próprio, por regras fixas. Sem tela, sem rede e sem IA.
 // Perguntas, exercícios evitados, fases e textos vêm de dados/montador.json; as fontes estão em docs/montador.md.
 
+import { entradaNaCorda, proprioDoDia, segundaDaSemana, somarDias } from './regras.mjs';
+
 const DIAS = ['segunda', 'terca', 'quarta', 'quinta', 'sexta', 'sabado', 'domingo'];
 
 /** O que as respostas querem dizer para o treino. Resposta que falta conta como o caso mais cuidadoso. */
@@ -18,6 +20,7 @@ function situacao(m, r, alturaCm) {
     dores, idoso, liberado, comecando, semImpacto, leve,
     pesoBaixo: imc !== undefined && imc < m.imcBaixo,
     podeCorda: !leve && !semImpacto,
+    podeEntrar: !leve && semImpacto && imc < m.imcSemCorda,
     equipamento: r.local === 'casa' ? r.equipamento ?? [] : null,
   };
 }
@@ -29,7 +32,7 @@ function roteiro(m, r, alturaCm) {
   const ids = [
     'idade', 'sintomas', 'condicoes', !s.idoso && 'gestacao', s.liberado && 'liberacao', 'objetivo', 'experiencia', 'peso',
     'dor', s.dores.length && 'alerta', s.dores.length && r.alerta === 'sim' && 'avaliacaoDor',
-    'local', r.local === 'casa' && 'equipamento', !s.idoso && 'dias', s.podeCorda && 'corda',
+    'local', r.local === 'casa' && 'equipamento', !s.idoso && 'dias', s.podeCorda && 'corda', s.podeEntrar && 'entradaCorda',
   ].filter(Boolean);
   return ids.map((id) => {
     const p = m.perguntas[id];
@@ -106,11 +109,30 @@ function montarTreinos(m, permitidos, r, s, dias) {
   }));
 }
 
+const semanaDe = (dias) => Object.fromEntries(dias.map((d, i) => [DIAS[i], /^[A-E]\+?$/.test(d)
+  ? { tipo: 'academia', treino: d[0], ...(d[1] && { aquecerComCorda: true }) } : { tipo: d }]));
+
+/** O plano com a etapa seguinte do caminho até a corda, na próxima segunda, com os mesmos treinos. Nulo se ainda não é hora. */
+export function proximaEtapa(m, padrao, progresso, hoje) {
+  const agora = entradaNaCorda(padrao, progresso, hoje);
+  if (!agora?.pronto) return null;
+  const data = segundaDaSemana(somarDias(hoje, 7));
+  const { caminhada, ...plano } = proprioDoDia(progresso, data);
+  const dias = Object.keys(plano.treinos).length;
+  return {
+    data,
+    // No plano com corda completo, a caminhada volta a acompanhar a fase da corda, até sair.
+    plano: agora.etapa === 'preparo'
+      ? { ...plano, caminhada, semana: semanaDe(m.semanas.entrada[dias]), corda: { etapa: 'entrada', desde: data } }
+      : { ...plano, semana: semanaDe(m.semanas.comCorda[dias]), corda: { etapa: 'completa', desde: data } },
+  };
+}
+
 /**
  * O plano próprio para as respostas de uma conversa terminada, no formato da lista `planos`, e os avisos para a pessoa.
- * `semana` é a semana do programa em que o plano começa.
+ * `data` é o dia em que o plano começa e `semana`, a semana do programa nesse dia.
  */
-export function montar(m, catalogo, respostas, { alturaCm, semana }) {
+export function montar(m, catalogo, respostas, { alturaCm, semana, data }) {
   const r = respostas;
   const s = situacao(m, r, alturaCm);
   const conhecidos = new Map(catalogo.map((e) => [e.id, e]));
@@ -118,6 +140,7 @@ export function montar(m, catalogo, respostas, { alturaCm, semana }) {
   const dias = s.idoso ? '3' : r.dias;
   const objetivo = s.pesoBaixo && r.objetivo === 'emagrecer' ? 'saude' : r.objetivo;
   const corda = s.podeCorda && r.corda === 'sim';
+  const entrada = s.podeEntrar && r.entradaCorda === 'sim';
 
   const permitidos = permitidosPara(m, catalogo, s);
   const treinos = montarTreinos(m, permitidos, r, s, dias);
@@ -136,8 +159,6 @@ export function montar(m, catalogo, respostas, { alturaCm, semana }) {
 
   const ritmo = s.comecando || s.leve ? 'comecando' : 'treina';
   const caminhada = m.caminhada[objetivo === 'emagrecer' && !s.leve ? `${ritmo}Emagrecer` : ritmo];
-  const dia = (d) => (/^[A-E]\+?$/.test(d)
-    ? { tipo: 'academia', treino: d[0], ...(d[1] && { aquecerComCorda: true }) } : { tipo: d });
 
   const puxa = Object.values(m.padroes[r.local].puxar).flat();
   const avisos = [
@@ -145,7 +166,8 @@ export function montar(m, catalogo, respostas, { alturaCm, semana }) {
     s.dores.length && 'dor',
     s.pesoBaixo && r.objetivo === 'emagrecer' && 'pesoBaixo',
     s.idoso && 'idoso',
-    s.semImpacto && !s.leve && 'semImpacto',
+    entrada && 'entradaCorda',
+    s.semImpacto && !s.leve && !entrada && 'semImpacto',
     !usados.some((id) => puxa.includes(id)) && 'semPuxar',
     objetivo === 'forca' && s.equipamento && !s.equipamento.includes('halteres') && 'forcaSemPeso',
     objetivo === 'emagrecer' && 'emagrecer',
@@ -154,8 +176,9 @@ export function montar(m, catalogo, respostas, { alturaCm, semana }) {
 
   return {
     plano: {
-      semana: Object.fromEntries(m.semanas[corda ? 'comCorda' : 'semCorda'][dias].map((d, i) => [DIAS[i], dia(d)])),
+      semana: semanaDe(m.semanas[corda ? 'comCorda' : 'semCorda'][dias]),
       treinos, permitidos, fases, ...(!corda && { caminhada: emSemanas(caminhada, inicio) }),
+      ...(entrada && { corda: { etapa: 'preparo', desde: data } }),
     },
     avisos,
   };

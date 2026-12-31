@@ -3,6 +3,7 @@ import type { Dados } from '../estado';
 import { diaPorExtenso } from '../formato';
 import { SecaoConta } from './Conta';
 import { Exportar, Importar } from './Copia';
+import { EntradaCorda } from './EntradaCorda';
 import { Montador } from './Montador';
 import { FormularioPerfil } from './Perfil';
 
@@ -28,6 +29,7 @@ export function Ajustes({ dados }: { dados: Dados }) {
 
       <h2>Meu treino</h2>
       {trocou && <p role="status"><strong>Treino novo salvo.</strong> Ele vale a partir de {diaPorExtenso(trocou)}.</p>}
+      <EntradaCorda dados={dados} />
       <p>Mudou de lugar, de objetivo, de peso ou sentiu dor? Responda de novo e o treino é refeito. O que você já registrou continua.</p>
       <button type="button" className="secundario" onClick={() => { setTrocou(''); setMontando(true); }}>Refazer meu treino</button>
 

@@ -35,6 +35,8 @@
       { "id": "halteres", "texto": "Halteres" }, { "id": "elastico", "texto": "Elástico" } ] },
     "dias": { "texto": "Quantos dias de musculação por semana?", "opcoes": [
       { "id": "2", "texto": "2 dias" }, { "id": "3", "texto": "3 dias" }, { "id": "4", "texto": "4 dias" } ] },
+    "entradaCorda": { "texto": "Além da musculação, o que prefere?", "opcoes": [
+      { "id": "sim", "texto": "Caminhar e entrar na corda aos poucos" }, { "id": "nao", "texto": "Só caminhar" } ] },
     "corda": { "texto": "Além da musculação, o que prefere?", "opcoes": [
       { "id": "sim", "texto": "Pular corda e caminhar" }, { "id": "nao", "texto": "Só caminhar" } ] }
   },
@@ -45,6 +47,7 @@
     "alerta": { "titulo": "Essa dor precisa ser avaliada primeiro", "texto": "O que você marcou precisa ser visto por um médico ou fisioterapeuta antes de um treino novo.", "urgente": "Perda de força, dormência entre as pernas ou dificuldade nova com urina ou fezes: procure atendimento de urgência agora. Vale o mesmo depois de uma queda forte." }
   },
   "imcSemImpacto": 30,
+  "imcSemCorda": 40,
   "imcBaixo": 18.5,
   "treinos": {
     "2": ["corpo", "corpo"],
@@ -134,6 +137,11 @@
       "3": ["A+", "descanso", "B+", "corda", "C", "corda", "descanso"],
       "4": ["A+", "B", "corda", "C+", "D", "corda", "descanso"]
     },
+    "entrada": {
+      "2": ["A", "caminhada", "corda", "B", "descanso", "corda", "descanso"],
+      "3": ["A", "caminhada", "B", "corda", "C", "corda", "descanso"],
+      "4": ["A", "B", "corda", "C", "D", "corda", "descanso"]
+    },
     "semCorda": {
       "2": ["A", "caminhada", "descanso", "B", "caminhada", "descanso", "descanso"],
       "3": ["A", "caminhada", "B", "descanso", "C", "caminhada", "descanso"],
@@ -151,6 +159,7 @@
     "pesoBaixo": "Pela faixa de peso e pela altura do seu perfil, emagrecer pode não ser indicado. O treino foi montado para cuidar da saúde. Converse com um médico ou nutricionista.",
     "dor": "Tiramos os exercícios que mais costumam incomodar onde você sente dor e mantivemos os outros, em ritmo leve. Um desconforto leve, que passa até o dia seguinte, pode acontecer. Se a dor aumentar ou não melhorar em algumas semanas, procure um fisioterapeuta ou médico.",
     "idoso": "Todo treino termina com equilíbrio, para ajudar a prevenir quedas. Faça sempre perto de uma parede ou cadeira firme.",
+    "entradaCorda": "A corda entra aos poucos: primeiro 8 semanas ou mais só de caminhada, depois pulos curtos em 2 dias por semana. O site avisa quando dá para passar de etapa, e a dor segura o avanço. Os tempos são uma escolha cuidadosa nossa: não achamos estudo que teste corda para o seu peso e altura. Se puder, converse com um profissional antes de começar a pular.",
     "semImpacto": "Pelo seu peso e altura, começamos com caminhada em vez de corda, para poupar as articulações enquanto o corpo se adapta. Você pode refazer o plano mais adiante.",
     "semPuxar": "Sem halteres nem elástico, falta um exercício bom para as costas. Um elástico simples já resolve: quando tiver um, refaça o plano.",
     "forcaSemPeso": "Só com o peso do corpo dá para ganhar força, mas o avanço tende a parar mais cedo. Halteres ou academia ajudam a continuar.",

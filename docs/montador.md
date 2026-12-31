@@ -8,7 +8,20 @@ Perguntas com botões que terminam em um plano próprio. Usa regras fixas, sem I
 1. **Pode montar?** Menor de 18, gravidez ou parto nos últimos 6 meses: não monta. Sintoma, doença ou dor com sinal de alerta: só depois de avaliação médica.
 2. **Ritmo.** 65 anos ou mais, dor ou liberação médica: início leve por 8 semanas e depois ritmo moderado, sem a fase de força. Quem está começando faz 4 semanas de adaptação. Os demais vão direto ao objetivo.
 3. **Exercícios.** Cada treino pede movimentos (joelho, quadril, empurrar, puxar, centro do corpo). Entra o exercício permitido menos usado na semana; o evitado é trocado por outro do mesmo movimento.
-4. **Aeróbico.** Corda só sem dor, sem restrição, antes dos 65 e com IMC abaixo de 30, pelo topo da faixa de peso. Nos outros casos, caminhada.
+4. **Aeróbico.** Corda só sem dor, sem restrição, antes dos 65 e com IMC abaixo de 30, pelo topo da faixa de peso. Com IMC de 30 a menos de 40, a pessoa pode escolher a entrada gradual, abaixo. Nos outros casos, caminhada.
+
+## Entrada gradual na corda
+| Etapa | O que faz | Para passar |
+|---|---|---|
+| 1. Preparo | Só caminhada | 8 semanas, 100 min ou mais em 3 das últimas 4, e 4 semanas sem dor |
+| 2. Entrada | 2 dias de corda, de 4 vezes de 10 s a 6 vezes de 20 s; a caminhada continua | 10 semanas cumpridas, com os 2 dias, e 4 semanas sem dor |
+| 3. Completa | A tabela de corda do plano original, 4 dias, com a caminhada diminuindo até sair | - |
+
+- Nada muda só pela data: o site oferece a etapa seguinte e a pessoa confirma que está sem dor. A mudança vale na próxima segunda.
+- Dor ou 2 semanas sem pular fazem a corda voltar uma fase, como no plano original.
+- Os números ficam em `corda.entrada`, no `dados/plano.json`.
+- **É escolha prudente, sem estudo direto.** Um [ensaio com corredores iniciantes](https://doi.org/10.1136/bjsports-2012-091397) (R) não viu menos lesões com um preparo de 4 semanas; por isso o preparo não é promessa de proteção, e o que segura o avanço é a dor. O limite de IMC 40 também é nosso.
+- Refazer o treino pelo montador recomeça da etapa 1.
 
 As respostas não são gravadas nem enviadas. Só o plano é salvo, com a lista de exercícios permitidos para trocas, sem dizer por que algum ficou fora.
 

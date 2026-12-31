@@ -55,7 +55,7 @@ const noPeriodo = (lista, de, ate) => ativos(lista).filter((r) => r.data >= de &
 /** Tudo o que um plano pode usar: os exercícios do plano padrão e os que só entram em planos próprios. */
 export const catalogo = (padrao) => [...exercicios(padrao), ...(padrao.catalogo ?? [])];
 
-const proprioDoDia = (progresso, data) => ativos(progresso.planos ?? []).filter((p) => p.data <= data).sort(porData).at(-1);
+export const proprioDoDia = (progresso, data) => ativos(progresso.planos ?? []).filter((p) => p.data <= data).sort(porData).at(-1);
 
 /** O plano padrão no formato de plano próprio. */
 export const comoProprio = (padrao) => ({
@@ -73,7 +73,9 @@ export function planoDoDia(padrao, progresso, data) {
   const porId = new Map(catalogo(padrao).map((e) => [e.id, e]));
   const treinos = Object.fromEntries(Object.entries(proprio.treinos)
     .map(([letra, lista]) => [letra, lista.map(({ id, bloco }) => ({ ...porId.get(id), bloco }))]));
-  return { ...padrao, semana: proprio.semana, academia: { ...padrao.academia, fases: proprio.fases ?? padrao.academia.fases, treinos },
+  const { etapa, desde } = proprio.corda ?? {};
+  const corda = etapa ? { ...padrao.corda, ...(etapa === 'entrada' && padrao.corda.entrada), desde } : padrao.corda;
+  return { ...padrao, semana: proprio.semana, corda, academia: { ...padrao.academia, fases: proprio.fases ?? padrao.academia.fases, treinos },
     caminhada: { ...padrao.caminhada, ...(proprio.caminhada && { fases: proprio.caminhada }) } };
 }
 
@@ -136,15 +138,16 @@ const comDor = (progresso) => ['treinos', 'cordas', 'feitos'].flatMap((nome) => 
 /**
  * Em que semana da progressão da corda a pessoa está. Refaz o caminho pelos registros, sem guardar nada:
  * avança com os dias mínimos e sem dor, repete quando faltam dias e volta uma fase depois de dor,
- * de 2 semanas parada e de novo com 4. De `hoje` em diante, supõe o plano seguido.
+ * de 2 semanas parada e de novo com 4. De `hoje` em diante, supõe o plano seguido. Com `desde`, conta só a partir dessa data.
  */
 export function semanaDaCorda(plano, progresso, data, hoje = data) {
   const { dataInicio } = progresso.perfil;
   const total = semanaDoPrograma(dataInicio, data);
-  if (total < 2) return total;
-  const { fases, diasParaAvancar } = plano.corda;
+  const { fases, diasParaAvancar, desde = dataInicio } = plano.corda;
+  const primeira = Math.max(1, semanaDoPrograma(dataInicio, desde));
+  if (total <= primeira) return Math.min(total, 1);
   const dias = new Map();
-  const pulos = [...ativos(progresso.cordas), ...ativos(progresso.feitos ?? []).filter((f) => f.tipo === 'corda')];
+  const pulos = [...ativos(progresso.cordas), ...ativos(progresso.feitos ?? []).filter((f) => f.tipo === 'corda')].filter((r) => r.data >= desde);
   for (const r of pulos) {
     const s = semanaDoPrograma(dataInicio, r.data);
     dias.set(s, (dias.get(s) ?? new Set()).add(r.data));
@@ -155,7 +158,7 @@ export function semanaDaCorda(plano, progresso, data, hoje = data) {
 
   let atual = 1;
   let paradas = 0;
-  for (let s = 1; s < total; s++) {
+  for (let s = primeira; s < total; s++) {
     const pulou = dias.get(s)?.size ?? 0;
     paradas = pulou || s >= emCurso ? 0 : paradas + 1;
     if (dores.has(s)) {
@@ -168,6 +171,25 @@ export function semanaDaCorda(plano, progresso, data, hoje = data) {
     }
   }
   return atual;
+}
+
+/**
+ * Onde a pessoa está no caminho gradual até a corda: `preparo` (só caminhada) ou `entrada` (2 dias de pulos curtos).
+ * A etapa seguinte depende do que foi feito e de 4 semanas sem dor, nunca só da data. Nulo para quem não está nesse caminho.
+ */
+export function entradaNaCorda(padrao, progresso, hoje) {
+  const { etapa, desde } = proprioDoDia(progresso, hoje)?.corda ?? {};
+  if (etapa !== 'preparo' && etapa !== 'entrada') return null;
+  const { semanasDePreparo, caminhadaMinima, semanasParaCompletar } = padrao.corda.entrada;
+  const marcada = ativos(progresso.planos).filter((p) => p.data > hoje && p.corda?.etapa !== etapa).sort(porData)[0]?.data ?? null;
+  const semDor = !comDor(progresso).some((r) => r.data > somarDias(hoje, -28) && r.data <= hoje);
+  const total = etapa === 'preparo' ? semanasDePreparo : semanasParaCompletar;
+  const semanas = Math.min(total, etapa === 'preparo'
+    ? Math.floor(diasEntre(desde, hoje) / 7) : semanaDaCorda(planoDoDia(padrao, progresso, hoje), progresso, hoje) - 1);
+  // Nas últimas 4 semanas, 3 precisam ter chegado ao mínimo: quem parou de andar não começa a pular.
+  const andou = etapa !== 'preparo' || [0, 7, 14, 21].filter((n) => noPeriodo(progresso.caminhadas, somarDias(hoje, -n - 6), somarDias(hoje, -n))
+    .reduce((soma, c) => soma + c.minutos, 0) >= caminhadaMinima).length >= 3;
+  return { etapa, semanas, total, semDor, andou, caminhadaMinima, marcada, pronto: !marcada && semanas >= total && semDor && andou };
 }
 
 export const idFeito = (data, tipo) => `feito-${data}-${tipo}`;
@@ -600,7 +622,7 @@ export function novidades(junto, base) {
 const BLOCOS = ['principal', 'dupla', 'final'];
 
 /** O problema de um plano próprio, ou `true`. */
-function conferirPlano({ semana, treinos, fases, caminhada, permitidos }, conhecidos) {
+function conferirPlano({ semana, treinos, fases, caminhada, permitidos, corda }, conhecidos) {
   const letras = Object.keys(treinos ?? {});
   if (!letras.length || !letras.every((l) => LETRAS.includes(l))) return 'treinos precisam ser de A a E';
   const blocoDe = new Map();
@@ -616,6 +638,7 @@ function conferirPlano({ semana, treinos, fases, caminhada, permitidos }, conhec
   }
   const diaCerto = (d) => (d?.tipo === 'academia' ? letras.includes(d.treino) : ['corda', 'caminhada', 'descanso'].includes(d?.tipo));
   if (!DIAS.every((dia) => diaCerto(semana?.[dia]))) return 'semana precisa dos sete dias, com treinos do plano';
+  if (corda !== undefined && !(['preparo', 'entrada', 'completa'].includes(corda?.etapa) && dataValida(corda.desde))) return 'corda inválida';
   if (permitidos !== undefined && !(Array.isArray(permitidos) && permitidos.every((id) => conhecidos.has(id)))) return 'permitidos precisam ser do catálogo';
   const positivo = (n) => Number.isInteger(n) && n > 0;
   // Sem buraco entre as fases e sem fim: toda semana precisa de uma.

@@ -730,6 +730,7 @@ test('plano próprio entra e sai com as outras listas; o malfeito é recusado', 
     { treinos: { ...base.treinos, D: [{ id: 'prancha', bloco: 'dupla' }] } },
     { fases: [] }, { fases: [fase] }, { fases: [{ ...fase, daSemana: 2, ateSemana: null }] }, { fases: [{ ...fase, ateSemana: null, blocos: {} }] },
     { fases: [{ ...fase, ateSemana: null, excecoes: { 'nao-existe': { repsMin: 8 } } }] }, { fases: [{ ...fase, ateSemana: null, excecoes: { agachamento: { repsMin: 20 } } }] },
+    { corda: null }, { corda: { etapa: 'outra', desde: '2027-01-04' } }, { corda: { etapa: 'preparo' } },
     { permitidos: 'leg-press' }, { permitidos: ['nao-existe'] },
     { caminhada: [] }, { caminhada: [{ daSemana: 1, ateSemana: null, minutos: 0 }] }, { caminhada: [{ daSemana: 1, ateSemana: 4, minutos: 60 }] },
   ]) assert.equal(R.validar(plano, { ...p, planos: [{ ...base, ...ruim }] }).length, 1, JSON.stringify(ruim));

@@ -60,7 +60,7 @@ export type Escolha = { tipo: 'academia'; treino: Letra } | { tipo: 'corda' | 'c
 export interface Plano {
   academia: { aquecimento: string; aquecimentoComCorda: string; fases: FaseAcademia[]; treinos: Record<string, Exercicio[]> };
   semana: PlanoProprio['semana'];
-  corda: { aquecimento: string; final: string; diasParaAvancar: number; fases: FaseCorda[] };
+  corda: { aquecimento: string; final: string; diasParaAvancar: number; fases: FaseCorda[]; desde?: string };
   /** Sem `fases`, a meta acompanha a fase da corda. */
   caminhada: { blocoMin: number; fases?: FaseCaminhada[] };
 }
@@ -78,6 +78,8 @@ export interface PlanoProprio {
   fases?: FaseAcademia[];
   /** Do montador: o que pode entrar em uma troca. Ausente, o catálogo todo. Não diz o motivo de um exercício ficar fora. */
   permitidos?: string[];
+  /** Só para quem entra na corda aos poucos. */
+  corda?: { etapa: 'preparo' | 'entrada' | 'completa'; desde: string };
   /** Só nos planos sem corda. */
   caminhada?: FaseCaminhada[];
 }
