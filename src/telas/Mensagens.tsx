@@ -46,7 +46,7 @@ function Popup({ conta, assunto, inicial, fechar }: { conta: Conta; assunto: Men
       {passo === 'enviada' ? (
         <div className="serie">
           <h2 id="mensagem-titulo" ref={titulo} tabIndex={-1}>Mensagem enviada</h2>
-          <p>A resposta vai para <strong>{conta.email}</strong>.</p>
+          <p>Quem cuida do site vai ler e responder por e-mail.</p>
           <div className="serie-acoes"><button type="button" className="botao" onClick={() => janela.current?.close()}>Fechar</button></div>
         </div>
       ) : (
