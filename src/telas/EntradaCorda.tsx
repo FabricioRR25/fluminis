@@ -1,4 +1,3 @@
-import { useState } from 'react';
 import montador from '../../dados/montador.json';
 import { proximaEtapa } from '../../nucleo/montador.mjs';
 import { entradaNaCorda } from '../../nucleo/regras.mjs';
@@ -6,6 +5,7 @@ import type { Dados } from '../estado';
 import { diaPorExtenso } from '../formato';
 import { planoPadrao } from '../plano';
 import type { PlanoProprio } from '../plano';
+import { usePopupDeSalvar } from './Andamento';
 
 interface Situacao {
   etapa: 'preparo' | 'entrada'; semanas: number; total: number; semDor: boolean; andou: boolean;
@@ -14,17 +14,17 @@ interface Situacao {
 
 /** O caminho gradual da caminhada até a corda. Em Hoje aparece só na hora de passar de etapa; em Ajustes, sempre. */
 export function EntradaCorda({ dados, soPronto }: { dados: Dados; soPronto?: boolean }) {
-  const [ocupado, setOcupado] = useState(false);
+  const abrir = usePopupDeSalvar();
   const s = entradaNaCorda(planoPadrao, dados.progresso, dados.hoje) as Situacao | null;
   if (!s || (soPronto && !s.pronto)) return null;
   const preparo = s.etapa === 'preparo';
   const proxima = proximaEtapa(montador, planoPadrao, dados.progresso, dados.hoje) as unknown as { data: string; plano: PlanoProprio } | null;
 
-  async function passar() {
-    setOcupado(true);
-    await dados.salvarPlano(proxima!.data, proxima!.plano);
-    setOcupado(false);
-  }
+  const passar = ({ data, plano }: NonNullable<typeof proxima>) => abrir({
+    esperando: 'Preparando a próxima etapa…', salvando: 'Salvando a próxima etapa…', pronto: 'Próxima etapa salva',
+    detalhe: `${preparo ? 'A corda leve' : 'O plano com corda completo'} começa ${diaPorExtenso(data)}.`,
+    gravar: () => dados.salvarPlano(data, plano),
+  });
 
   return (
     <section className="bloco">
@@ -38,8 +38,8 @@ export function EntradaCorda({ dados, soPronto }: { dados: Dados; soPronto?: boo
           </p>
           <p><strong>Se sente dor no joelho, tornozelo, canela, quadril ou costas, espere.</strong> Se surgiu dor no peito, tontura ou falta de ar fora do normal, não pule e procure atendimento.</p>
           <p>
-            <button type="button" className="botao" disabled={ocupado} onClick={() => void passar()}>
-              {ocupado ? 'Salvando…' : `Estou sem dor, começar ${diaPorExtenso(proxima.data)}`}
+            <button type="button" className="botao" onClick={() => passar(proxima)}>
+              Estou sem dor, começar {diaPorExtenso(proxima.data)}
             </button>
           </p>
         </>

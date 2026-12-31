@@ -6,6 +6,7 @@ import type { Dados } from '../estado';
 import { diaPorExtenso } from '../formato';
 import { padraoComoProprio, planoPadrao } from '../plano';
 import type { Exercicio, PlanoProprio } from '../plano';
+import { usePopupDeSalvar } from './Andamento';
 
 interface Opcao { id: string; texto: string }
 interface Pergunta { id: string; texto: string; dica?: string; itens?: string[]; opcoes: Opcao[]; varias?: boolean; nenhuma?: string }
@@ -141,6 +142,23 @@ function inicios({ hoje, progresso }: Dados) {
   return fezHoje ? [segunda] : [segunda, hoje];
 }
 
+/** Salva o treino pelo popup, que só grava depois do tempo para cancelar. */
+function useSalvarTreino(dados: Dados, aoTerminar?: (data: string) => void) {
+  const abrir = usePopupDeSalvar();
+  return (data: string, plano: PlanoProprio) => {
+    const dias = Object.values(plano.semana).filter((d) => d.tipo === 'academia').length;
+    abrir({
+      esperando: 'Preparando seu treino…', salvando: 'Salvando seu treino…', pronto: 'Treino salvo',
+      detalhe: `Musculação em ${dias} dias por semana, a partir de ${data === dados.hoje ? 'hoje' : diaPorExtenso(data)}.`,
+      gravar: async () => {
+        const deuCerto = await dados.salvarPlano(data, plano);
+        if (deuCerto) aoTerminar?.(data);
+        return deuCerto;
+      },
+    });
+  };
+}
+
 function Proposta({ dados, respostas, titulo, sentido, aoTerminar, emAjustes }: {
   dados: Dados; respostas: Respostas; titulo: Titulo; sentido: string; aoTerminar: (data: string) => void; emAjustes: boolean;
 }) {
@@ -148,18 +166,13 @@ function Proposta({ dados, respostas, titulo, sentido, aoTerminar, emAjustes }: 
   const datas = inicios(dados);
   const [escolhida, setEscolhida] = useState(datas[0]);
   const data = datas.includes(escolhida) ? escolhida : datas[0];
-  const [ocupado, setOcupado] = useState(false);
   const { plano, avisos } = montar(montador, catalogo(planoPadrao), respostas, {
     alturaCm, semana: semanaDoPrograma(dataInicio, data), data,
   }) as unknown as { plano: PlanoProprio; avisos: string[] };
   const fases = plano.fases!;
   const semanaInicial = Math.max(1, semanaDoPrograma(dataInicio, data));
 
-  async function usar() {
-    setOcupado(true);
-    if (await dados.salvarPlano(data, plano)) aoTerminar(data);
-    setOcupado(false);
-  }
+  const usar = useSalvarTreino(dados, aoTerminar);
 
   return (
     <section className={`slide proposta ${sentido}`}>
@@ -209,13 +222,14 @@ function Proposta({ dados, respostas, titulo, sentido, aoTerminar, emAjustes }: 
         </div>
       )}
       {datas.length === 1 && emAjustes && <p>Vale a partir de {diaPorExtenso(data)}.</p>}
-      <p className="slide-rodape"><button type="button" className="botao" disabled={ocupado} onClick={() => void usar()}>{ocupado ? 'Salvando…' : 'Usar este treino'}</button></p>
+      <p className="slide-rodape"><button type="button" className="botao" onClick={() => usar(data, plano)}>Usar este treino</button></p>
     </section>
   );
 }
 
 function Original({ dados, aoTerminar }: { dados: Dados; aoTerminar?: (data: string) => void }) {
   const [data] = inicios(dados);
+  const usar = useSalvarTreino(dados, aoTerminar);
   return (
     <details>
       <summary>Usar o meu plano original</summary>
@@ -225,7 +239,7 @@ function Original({ dados, aoTerminar }: { dados: Dados; aoTerminar?: (data: str
       </p>
       <button
         type="button" className="secundario"
-        onClick={async () => { if (await dados.salvarPlano(data, padraoComoProprio())) aoTerminar?.(data); }}
+        onClick={() => usar(data, padraoComoProprio())}
       >
         Usar o plano original
       </button>

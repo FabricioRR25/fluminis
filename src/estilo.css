@@ -569,16 +569,18 @@ dialog.popup[open] { margin: auto; }
 .troca-acoes > * { justify-content: center; padding-inline: .5rem; }
 .troca-acoes .texto { grid-column: 1 / -1; }
 .popup button:disabled { opacity: .45; cursor: default; }
-.trocando { justify-items: center; gap: 1rem; padding-bottom: 1.5rem; text-align: center; }
+.andamento-popup { display: grid; padding: 1.25rem 1.25rem 0; justify-items: center; gap: 1rem; padding-bottom: 1.5rem; text-align: center; }
 /* O círculo enche até a troca valer e fica verde quando ela foi salva. */
-.progresso-troca { position: relative; width: 11rem; aspect-ratio: 1; margin-top: .5rem; }
-.progresso-troca img { position: absolute; inset: .875rem; width: calc(100% - 1.75rem); height: calc(100% - 1.75rem); padding: 1.5rem; border-radius: 50%; background: #fff; object-fit: contain; }
-.progresso-troca svg { width: 100%; fill: none; transform: rotate(-90deg); }
-.progresso-troca circle { stroke-width: 7; }
-.progresso-troca .trilho { stroke: var(--linha); opacity: 1; }
-.progresso-troca .feito { stroke: var(--acao); stroke-dasharray: 1 1; stroke-dashoffset: 1; animation: encher var(--espera) linear forwards; }
-.progresso-troca.pronto .feito { stroke: var(--verde); stroke-dashoffset: 0; animation: none; }
-.progresso-troca.salvando .feito { stroke-dasharray: .25 .75; stroke-dashoffset: 0; transform-origin: center; animation: girar 1s linear infinite; }
-.progresso-troca .completo { position: absolute; right: .25rem; bottom: .25rem; width: 3rem; height: 3rem; border-radius: 50%; font-size: 1.5rem; line-height: 3rem; }
-@keyframes girar { to { transform: rotate(360deg); } }
+.andamento-circulo { position: relative; width: 11rem; aspect-ratio: 1; margin-top: .5rem; }
+.andamento-circulo img { position: absolute; inset: .875rem; width: calc(100% - 1.75rem); height: calc(100% - 1.75rem); padding: 1.5rem; border-radius: 50%; background: #fff; object-fit: contain; }
+.andamento-circulo > svg:not(.pulador) { width: 100%; fill: none; transform: rotate(-90deg); }
+.andamento-circulo > svg:not(.pulador) circle { stroke-width: 7; }
+.andamento-circulo .trilho { stroke: var(--linha); opacity: 1; }
+.andamento-circulo .feito { stroke: var(--acao); stroke-dasharray: 1 1; stroke-dashoffset: 1; animation: encher var(--espera) linear forwards; }
+.andamento-circulo.pronto .feito { stroke: var(--verde); stroke-dashoffset: 0; animation: none; }
+.andamento-circulo.salvando .feito { stroke-dasharray: .25 .75; stroke-dashoffset: 0; transform-origin: center; animation: rodar 1s linear infinite; }
+.andamento-circulo .completo { position: absolute; right: .25rem; bottom: .25rem; width: 3rem; height: 3rem; border-radius: 50%; font-size: 1.5rem; line-height: 3rem; }
+.andamento-circulo .pulador { position: absolute; inset: 14%; width: 72%; height: 72%; }
+.andamento-circulo .pulador .fio { stroke: var(--acao); }
+@keyframes rodar { to { transform: rotate(360deg); } }
 @keyframes encher { to { stroke-dashoffset: 0; } }
