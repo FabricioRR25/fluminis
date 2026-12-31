@@ -48,6 +48,8 @@ Alternativas descartadas: só arquivo no aparelho (PC e celular ficariam diferen
 ### Montador
 - Depois do perfil e em Ajustes > "Refazer meu treino". Uma pergunta por slide, com botões e barra de andamento. "Voltar", na tela ou no gesto do celular, mostra a resposta dada, que pode ser mantida ou trocada
 - Termina em um plano, com avisos, ou na orientação de procurar um profissional. Regras e fontes em `docs/montador.md`
+- A última pergunta oferece a corda a todos; as opções e os cuidados estão em `docs/montador.md`
+- "Usar o meu plano original" só aparece na conta marcada com `plano_original` em `app_metadata` (`supabase/plano-original.sql`). É uma opção de tela, não um segredo: o plano está no código público
 - As respostas ficam só na tela; o plano entra na lista `planos` e vale a partir de hoje ou da próxima segunda
 - Exercício sem carga: ao chegar ao topo das repetições em todas as séries, sem dor, a tela sugere a forma mais difícil (`maisDificil`)
 

@@ -112,15 +112,38 @@ test('nenhuma troca traz de volta o que foi evitado nem quebra o plano', () => {
   assert.ok(trocas > 1000, `${trocas} trocas`);
 });
 
-test('corda só sem dor, sem restrição, antes dos 65 e abaixo do limite de peso para a altura', () => {
-  todos(PLANOS.filter(temCorda), (c) => {
+test('a corda é oferecida a todos; com dor, liberação médica ou 65 anos, só pelo caminho gradual', () => {
+  todos(PLANOS, (c) => {
+    const { opcoes } = conversa(m, c.respostas, c.alturaCm).passos.at(-1).pergunta;
+    return opcoes.map((o) => o.id).join() === (leve(c) ? 'gradual,nao' : 'transicao,ambas,so,gradual,nao');
+  }, 'opções');
+  todos(PLANOS, (c) => temCorda(c) === ['transicao', 'ambas', 'so'].includes(c.respostas.corda), 'corda na semana');
+  todos(PLANOS.filter(temCorda), (c) => !leve(c), 'corda com cuidado');
+  // Uma resposta que sobrou de antes de marcar a dor não põe corda no plano.
+  const { plano } = montar(m, catalogo, { ...BASE, dor: ['joelho'], alerta: 'nao', corda: 'so' }, { alturaCm: 175, semana: 1, data: '2027-01-04' });
+  assert.ok(!temCorda({ plano }));
+  assert.ok(plano.caminhada[0].minutos > 0);
+});
+
+test('cada escolha de corda tem a sua caminhada', () => {
+  todos(PLANOS.filter(temCorda), (c) => Object.values(c.plano.semana).filter((d) => d.tipo === 'corda' || d.aquecerComCorda).length === 4, '4 dias');
+  const fim = (c) => c.plano.caminhada?.at(-1).minutos;
+  todos(PLANOS, (c) => ({ transicao: fim(c) === undefined, so: fim(c) === 0 })[c.respostas.corda] ?? (fim(c) >= 150 && fim(c) <= 300), 'caminhada');
+  todos(PLANOS, (c) => c.avisos.includes(m.avisos.soCorda) === (c.respostas.corda === 'so'), 'aviso de só corda');
+  const pesado = (c) => {
     const { ate } = m.perguntas.peso.opcoes.find((o) => o.id === c.respostas.peso);
-    return !leve(c) && c.respostas.corda === 'sim' && ate !== null && ate / (c.alturaCm / 100) ** 2 < 30;
-  }, 'corda');
-  assert.ok(PLANOS.some(temCorda));
-  // A tabela da corda e a caminhada que a acompanha contam com 4 dias.
-  todos(PLANOS.filter(temCorda), (c) => !c.plano.caminhada && Object.values(c.plano.semana).filter((d) => d.tipo === 'corda' || d.aquecerComCorda).length === 4, '4 dias');
-  todos(PLANOS.filter((c) => !temCorda(c)), (c) => c.plano.caminhada.at(-1).minutos >= 150 && c.plano.caminhada.at(-1).minutos <= 300, 'caminhada');
+    return ate === null || ate / (c.alturaCm / 100) ** 2 >= 30;
+  };
+  todos(PLANOS, (c) => c.avisos.includes(m.avisos.cordaPeso) === (temCorda(c) && pesado(c)), 'aviso de peso');
+  // Da primeira à última semana: a transição zera a caminhada, "sempre as duas" a mantém e "só corda" nunca pede.
+  const metas = (corda) => {
+    const { plano } = montar(m, catalogo, { ...BASE, corda }, { alturaCm: 175, semana: 1, data: '2027-01-04' });
+    const p = R.planoDoDia(padrao, comPlano({ planos: R.trocarPlano([], '2027-01-04', plano, em) }), '2027-01-04');
+    return [R.metaDeCaminhada(p, 1, 1), R.metaDeCaminhada(p, 52, 52)];
+  };
+  assert.deepEqual(metas('transicao'), [70, 0]);
+  assert.deepEqual(metas('ambas'), [60, 200]);
+  assert.deepEqual(metas('so'), [0, 0]);
 });
 
 test('65 ou mais: equilíbrio em 3 dias por semana', () => {
@@ -214,17 +237,12 @@ test('sem peso, o topo da faixa em todas as séries sugere uma forma mais difíc
   assert.equal(dica([]), null);
 });
 
-test('a entrada gradual só aparece sem cuidado especial, com IMC de 30 a menos de 40, e começa só com caminhada', () => {
-  const lista = PLANOS.filter((c) => c.plano.corda);
-  assert.ok(lista.length);
-  todos(lista, (c) => {
-    const { ate } = m.perguntas.peso.opcoes.find((o) => o.id === c.respostas.peso);
-    const imc = ate / (c.alturaCm / 100) ** 2;
-    return !leve(c) && ate !== null && imc >= 30 && imc < 40 && !temCorda(c) && c.plano.corda.etapa === 'preparo' && c.avisos.includes(m.avisos.entradaCorda);
-  }, 'entrada');
+test('o caminho gradual começa só com caminhada, para qualquer pessoa', () => {
+  todos(PLANOS, (c) => Boolean(c.plano.corda) === (c.respostas.corda === 'gradual'), 'gradual');
+  todos(PLANOS.filter((c) => c.plano.corda), (c) => !temCorda(c) && c.plano.corda.etapa === 'preparo' && c.avisos.includes(m.avisos.entradaCorda), 'preparo');
 });
 
-const GRADUAL = { ...BASE, peso: '100', entradaCorda: 'sim' };
+const GRADUAL = { ...BASE, peso: '100', corda: 'gradual' };
 const comecar = (dias = '3') => {
   const { plano } = montar(m, catalogo, { ...GRADUAL, dias, experiencia: dias === '4' ? 'treina' : 'comecando' }, { alturaCm: 175, semana: 1, data: '2027-01-04' });
   return comPlano({ planos: R.trocarPlano([], '2027-01-04', plano, em) });

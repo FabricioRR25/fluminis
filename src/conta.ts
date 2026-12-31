@@ -139,6 +139,8 @@ export interface Conta {
   configurada: boolean;
   /** E-mail de quem entrou; `null` fora da conta. */
   email: string | null;
+  /** Conta marcada no banco para poder escolher o plano original. */
+  planoOriginal: boolean;
   situacao: Situacao;
   pendentes: number;
   sincronizar: () => Promise<void>;
@@ -244,6 +246,7 @@ export function useConta(pendentes: number, aoAtualizar: (perfilMudou: boolean) 
   return {
     configurada: nuvem !== null,
     email: sessao?.email ?? null,
+    planoOriginal: sessao?.planoOriginal === true,
     situacao: sessao?.encerrada ? 'encerrada' : situacao,
     pendentes,
     sincronizar,

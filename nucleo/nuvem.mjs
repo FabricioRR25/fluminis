@@ -28,7 +28,7 @@ export function lerRetorno(hash) {
 }
 
 /**
- * @typedef {{ usuario: string, email: string, acesso: string, renovacao: string, expiraEm: number }} Sessao
+ * @typedef {{ usuario: string, email: string, acesso: string, renovacao: string, expiraEm: number, planoOriginal?: true }} Sessao
  * @typedef {{ id: string, colecao: string, dados: any }} Linha
  * @param {{ url: string, chave: string, buscar?: (url: string, opcoes: RequestInit) => Promise<Response> }} opcoes
  */
@@ -75,6 +75,8 @@ export function criarNuvem({ url, chave, buscar = (...a) => fetch(...a) }) {
       acesso: r.access_token,
       renovacao: r.refresh_token,
       expiraEm: Date.now() + r.expires_in * 1000,
+      // Só o dono do banco altera app_metadata (supabase/plano-original.sql).
+      ...(r.user.app_metadata?.plano_original === true && { planoOriginal: true }),
     };
   }
 

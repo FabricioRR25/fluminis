@@ -644,7 +644,7 @@ function conferirPlano({ semana, treinos, fases, caminhada, permitidos, corda },
   // Sem buraco entre as fases e sem fim: toda semana precisa de uma.
   const seguidas = (lista) => Array.isArray(lista) && lista.length > 0 && lista.at(-1)?.ateSemana === null
     && lista.every((f, i) => f?.daSemana === (i ? lista[i - 1].ateSemana + 1 : 1) && (i === lista.length - 1 || f.ateSemana >= f.daSemana));
-  if (caminhada !== undefined && !(seguidas(caminhada) && caminhada.every((f) => positivo(f.minutos)))) return 'caminhada inválida';
+  if (caminhada !== undefined && !(seguidas(caminhada) && caminhada.every((f) => f.minutos === 0 || positivo(f.minutos)))) return 'caminhada inválida';
   if (fases === undefined) return true;
   const alvoCerto = (a) => positivo(a?.series) && positivo(a.repsMin) && positivo(a.repsMax) && a.repsMin <= a.repsMax
     && Array.isArray(a.descansoS) && a.descansoS.length === 2 && a.descansoS.every(positivo);

@@ -48,6 +48,10 @@ test('entrar devolve a sessão; senha errada tem erro próprio', async () => {
   const { expiraEm, ...resto } = await certo.nuvem.entrar('a@exemplo.com', 'senha');
   assert.deepEqual(resto, { usuario: 'u1', email: 'a@exemplo.com', acesso: 't', renovacao: 'r' });
   assert.ok(expiraEm >= antes + 3_600_000);
+  // O plano original depende da marca que só o dono do banco põe; a que a própria pessoa altera não vale.
+  const comUsuario = (user) => comRede(() => resposta(200, { access_token: 't', refresh_token: 'r', expires_in: 3600, user: { id: 'u1', email: 'a@exemplo.com', ...user } }));
+  assert.equal((await comUsuario({ app_metadata: { plano_original: true } }).nuvem.renovar(sessao)).planoOriginal, true);
+  assert.equal((await comUsuario({ user_metadata: { plano_original: true }, app_metadata: {} }).nuvem.entrar('a@exemplo.com', 'senha')).planoOriginal, undefined);
   const errado = comRede(() => resposta(400, { error_code: 'invalid_credentials' }));
   await assert.rejects(errado.nuvem.entrar('a@exemplo.com', 'x'), { tipo: 'acesso', codigo: 'invalid_credentials' });
 });

@@ -8,7 +8,7 @@ import { padraoComoProprio, planoPadrao } from '../plano';
 import type { Exercicio, PlanoProprio } from '../plano';
 
 interface Opcao { id: string; texto: string }
-interface Pergunta { id: string; texto: string; itens?: string[]; opcoes: Opcao[]; varias?: boolean; nenhuma?: string }
+interface Pergunta { id: string; texto: string; dica?: string; itens?: string[]; opcoes: Opcao[]; varias?: boolean; nenhuma?: string }
 type Resposta = string | string[];
 type Respostas = Record<string, Resposta>;
 interface Conversa {
@@ -73,7 +73,7 @@ export function Montador({ dados, aoTerminar, aoCancelar }: { dados: Dados; aoTe
           <p>São perguntas rápidas, uma por vez, e dá para voltar quando quiser. O treino sai de regras baseadas em pesquisas, sem inteligência artificial, e não substitui a avaliação de um profissional.</p>
           <p>Suas respostas não são guardadas nem enviadas. Só o treino pronto é salvo.</p>
           <button type="button" className="botao" onClick={avancar}>{passos.length ? 'Continuar as perguntas' : 'Começar as perguntas'}</button>
-          <Original dados={dados} aoTerminar={aoTerminar} />
+          {dados.conta.planoOriginal && <Original dados={dados} aoTerminar={aoTerminar} />}
           {aoCancelar && <button type="button" className="texto" onClick={aoCancelar}>Cancelar e voltar aos ajustes</button>}
         </div>
       </div>
@@ -119,6 +119,7 @@ function Slide({ pergunta: p, dada, sentido, titulo, responder }: {
     <section className={`slide ${sentido}`} aria-labelledby={`pergunta-${p.id}`}>
       <h2 id={`pergunta-${p.id}`} ref={titulo} tabIndex={-1}>{p.texto}</h2>
       {p.itens && <ul className="lista">{p.itens.map((i) => <li key={i}>{i}</li>)}</ul>}
+      {p.dica && <p>{p.dica}</p>}
       {p.varias && <p>Pode marcar mais de um.</p>}
       <div className="opcoes">
         {p.opcoes.map((o) => (
@@ -173,7 +174,9 @@ function Proposta({ dados, respostas, titulo, sentido, aoTerminar, emAjustes }: 
             return <div key={dia} style={{ display: 'contents' }}><dt>{nome}</dt><dd>{oQue}</dd></div>;
           })}
         </dl>
-        {plano.caminhada && <p>Caminhada: comece com {plano.caminhada[0].minutos} min por semana, somados em qualquer dia{plano.caminhada.length > 1 && `, até chegar a ${plano.caminhada.at(-1)!.minutos}`}.</p>}
+        {plano.caminhada ? plano.caminhada[0].minutos > 0 && (
+          <p>Caminhada: comece com {plano.caminhada[0].minutos} min por semana, somados em qualquer dia{plano.caminhada.length > 1 && `, até chegar a ${plano.caminhada.at(-1)!.minutos}`}.</p>
+        ) : <p>Caminhada: comece com {planoPadrao.corda.fases[0].caminhadaMin} min por semana, somados em qualquer dia. Conforme a corda cresce, ela diminui, até ficar só a corda.</p>}
       </div>
       {Object.entries(plano.treinos).map(([letra, lista]) => (
         <div key={letra} className="bloco">
@@ -215,9 +218,9 @@ function Original({ dados, aoTerminar }: { dados: Dados; aoTerminar?: (data: str
   const [data] = inicios(dados);
   return (
     <details>
-      <summary>Já sigo o plano original do site</summary>
+      <summary>Usar o meu plano original</summary>
       <p>
-        É o plano de academia em 3 dias, com corda em 4. Ele não considera dor, idade nem peso: use só se já era o seu e você tem liberação para treinar.
+        É o plano de academia em 3 dias, com corda em 4. Ele não considera dor, idade nem peso: use só se tem liberação para treinar.
         {aoTerminar && ` Vale a partir de ${diaPorExtenso(data)}.`}
       </p>
       <button
