@@ -54,19 +54,20 @@ ul, ol { padding: 0; list-style: none; }
 :focus-visible { outline: 3px solid var(--acao); outline-offset: 2px; }
 
 main {
-  max-width: 60rem;
   padding: calc(1rem + env(safe-area-inset-top)) 12px calc(var(--barra-abas) + 2rem + env(safe-area-inset-bottom));
 }
 main > * + *, .pagina > * + * { margin-top: 1.25rem; }
 /* A página vizinha fica fora da tela até ser puxada. */
 main { overflow-x: clip; touch-action: pan-y pinch-zoom; }
 .pista { position: relative; }
-.pagina { width: 100%; }
+/* Uma coluna só, no meio da tela; cada tela diz a largura, e tudo dentro dela segue essa medida. */
+.pagina { --coluna: 40rem; width: 100%; padding-inline: max(0px, (100% - var(--coluna)) / 2); }
+.tela-progresso, .tela-calendario { --coluna: 60rem; }
 .arrastando { cursor: grabbing; user-select: none; }
 
-h1, h2, h3, h4, .marca, .series, .vezes, .tempo, .destaque strong, .cumprimento dd, .circulo, .selo { font-family: var(--titulos); }
+h1, h2, h3, h4, .marca, .series, .vezes, .tempo, .destaque strong, .cumprimento dd, .circulo, .selo, .entrada-marca { font-family: var(--titulos); }
 h1 { font-size: clamp(2.5rem, 12vw, 4rem); font-weight: 800; line-height: 1; letter-spacing: -.02em; }
-h2 { font-size: 1.25rem; line-height: 1.3; }
+h2 { font-size: 1.25rem; line-height: 1.3; text-wrap: balance; }
 h3 { font-size: 1.25rem; font-weight: 600; line-height: 1.3; }
 .topo p { margin-top: .5rem; color: var(--apoio); }
 
@@ -93,17 +94,15 @@ h3 { font-size: 1.25rem; font-weight: 600; line-height: 1.3; }
 .app:has(.arrastando) .abas::before { transition: none; }
 .abas svg { width: 1.625rem; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 
-/* Abertura: a corda gira em volta do nome */
+/* Abertura: alguém pula corda até os dados chegarem */
 #abertura {
-  position: fixed; inset: 0; z-index: 10; display: grid; place-content: center; justify-items: center;
-  background: var(--fundo); color: #fff;
+  position: fixed; inset: 0; z-index: 10; display: grid; place-content: center; justify-items: center; gap: 1.25rem;
+  background: var(--fundo); color: var(--texto);
 }
-#abertura > * { grid-area: 1 / 1; align-self: center; }
 #abertura p { font: 800 2.25rem/1 var(--titulos); letter-spacing: -.02em; }
-#abertura svg { width: min(300px, 86vw); height: auto; fill: none; stroke-linecap: round; }
-#abertura .fio { stroke: var(--fio-repouso); stroke-width: 5; vector-effect: non-scaling-stroke; transform-origin: 150px 95px; animation: girar .9s infinite; }
-#abertura .cabo { stroke: #fff; stroke-width: 9; }
-#abertura small { max-width: 18rem; margin-top: 16rem; font-size: 1rem; text-align: center; opacity: 0; animation: surgir .3s 8s forwards; }
+#abertura .pulador { width: 9rem; }
+#abertura .fio, .entrada-marca .fio, .marca .fio { stroke: var(--acao); }
+#abertura small { max-width: 18rem; font-size: 1rem; text-align: center; opacity: 0; animation: surgir .3s 8s forwards; }
 #abertura.saindo { opacity: 0; pointer-events: none; transition: opacity .3s; }
 @keyframes girar {
   0%, 100% { transform: scaleY(1); animation-timing-function: cubic-bezier(.37, 0, .63, 1); }
@@ -120,6 +119,7 @@ h3 { font-size: 1.25rem; font-weight: 600; line-height: 1.3; }
   min-height: 5rem; padding: .25rem 0; border: 0; border-radius: .75rem;
   background: none; color: inherit; font: inherit; cursor: pointer;
 }
+.dia:not(:has(.circulo)) { min-height: 2rem; }
 .dia > span { min-width: 1.75rem; padding: 0 .25rem; font-size: .875rem; line-height: 1.375rem; color: var(--apoio); }
 .circulo {
   position: relative; display: grid; width: min(3rem, 92%); aspect-ratio: 1; padding: 3px; border-radius: 50%;
@@ -175,9 +175,10 @@ h3 { font-size: 1.25rem; font-weight: 600; line-height: 1.3; }
 .erro { padding: 1rem; border: 2px solid var(--erro); border-radius: .75rem; background: var(--superficie); }
 
 /* Perfil e cópia de segurança */
-.formulario { display: grid; gap: 1.25rem; justify-items: start; max-width: 40rem; }
+.formulario { display: grid; gap: 1.25rem; justify-items: start; }
 .formulario label { font-weight: 700; }
 .campo { display: grid; gap: .375rem; justify-items: start; }
+.formulario > .campo, .formulario > .campo input { width: 100%; min-width: 0; }
 .campo p:empty, p[role='status']:empty { display: none; }
 .erro-campo { color: var(--erro); font-weight: 600; }
 .formulario fieldset { display: grid; gap: 1rem; justify-items: start; width: 100%; min-width: 0; margin: 0; padding: 0; border: 0; }
@@ -201,7 +202,7 @@ main a:not([class]) { color: var(--acao); font-weight: 700; }
 .aviso { max-width: 40rem; padding-left: .75rem; border-left: 4px solid var(--corda); font-size: 1rem; }
 .botao {
   border: 0; font: inherit; cursor: pointer;
-  display: inline-flex; align-items: center; min-height: 3.5rem; padding: 0 1.25rem;
+  display: inline-flex; align-items: center; justify-content: center; min-height: 3.5rem; padding: .5rem 1.25rem;
   border-radius: .75rem; background: var(--acao); color: var(--sobre-acao); font-weight: 700; text-decoration: none;
 }
 
@@ -213,10 +214,11 @@ main a:not([class]) { color: var(--acao); font-weight: 700; }
 /* Entrada: antes dos treinos, sem o menu */
 .entrada { max-width: 30rem; min-height: 100dvh; margin-inline: auto; padding: max(2rem, env(safe-area-inset-top)) 1.25rem calc(2rem + env(safe-area-inset-bottom)); }
 .entrada h1 { font-size: clamp(2.25rem, 10vw, 3rem); outline: none; }
-.entrada-marca { display: grid; gap: .5rem; margin-bottom: 2rem; font: 700 1.25rem/1 var(--titulos); }
-.entrada-marca svg { width: 100%; height: 5rem; fill: none; stroke-linecap: round; }
-.entrada-marca .fio { stroke: var(--acao); stroke-width: 6; }
-.entrada-marca .cabo { stroke: var(--texto); stroke-width: 9; }
+.entrada-marca, .marca { align-items: center; gap: .625rem; line-height: 1; font-weight: 800; }
+.entrada-marca { display: flex; margin-bottom: 1.5rem; font-size: 1.5rem; }
+.entrada-marca .pulador { width: 2.75rem; }
+.marca .pulador { width: 2.25rem; }
+.entrada-marca .fio, .marca .fio { stroke-width: 3; }
 .entrada .bloco > * + * { margin-top: .75rem; }
 .entrada .formulario { overflow-wrap: anywhere; }
 .entrada form > .botao { width: 100%; justify-content: center; }
@@ -225,6 +227,7 @@ main a:not([class]) { color: var(--acao); font-weight: 700; }
 
 /* Treino: um cartão por exercício; a dupla fica presa pela faixa laranja */
 .bloco { padding: 1rem; background: var(--superficie); border-radius: 1rem; }
+.bloco > p + p, .bloco > ul + p { margin-top: .75rem; }
 .bloco h3 { margin-bottom: .5rem; font-size: 1.0625rem; font-weight: 700; }
 .detalhe > .bloco { max-width: 40rem; }
 .detalhe > .bloco:has(> .exercicios) { max-width: none; }
@@ -300,7 +303,7 @@ dialog::backdrop { background: rgb(0 0 0 / .6); }
 html:has(dialog[open]) { overflow: hidden; }
 .janela { padding: 0 1rem calc(1rem + env(safe-area-inset-bottom)); }
 .fechar { position: sticky; top: 0; z-index: 1; display: flex; justify-content: flex-end; padding: .75rem 0; background: var(--fundo); }
-.series { font-size: 1.5rem; font-weight: 800; line-height: 1.2; font-variant-numeric: tabular-nums; }
+.series { white-space: nowrap; font-size: 1.5rem; font-weight: 800; line-height: 1.2; font-variant-numeric: tabular-nums; }
 .descanso { margin-top: .75rem; color: var(--apoio); font-size: 1rem; }
 
 /* Corda: o único cartão com cor cheia do site */
@@ -484,11 +487,13 @@ summary { min-height: 3rem; line-height: 3rem; color: var(--acao); font-weight: 
     border-top: 0; border-right: 1px solid var(--linha);
   }
   .abas::before { content: none; }
-  .marca { display: block; padding: 0 .75rem 1.25rem; font-weight: 800; }
+  .marca { display: flex; padding: 0 .75rem 1.25rem; font-size: 1.25rem; }
   .abas a { flex-direction: row; justify-content: flex-start; gap: .75rem; min-height: 3.25rem; padding: 0 .75rem; border-radius: .5rem; font-size: 1.0625rem; }
   .abas a[aria-current] { background: var(--acao); color: var(--sobre-acao); box-shadow: none; }
   .calendario { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 2.5rem; }
   main, .app:has(.relogio) main { width: 100%; padding: 2.5rem 3rem 7rem; }
+  main.entrada { padding: 3rem 1.25rem; }
+  .app .slide-rodape { bottom: 0; }
   .relogio { inset: auto 2rem 1.5rem auto; min-width: 26rem; border-radius: .75rem; }
   /* Colunas, e não grade: os painéis têm alturas bem diferentes. */
   .paineis { display: block; columns: 2; column-gap: 1.5rem; }
@@ -499,22 +504,43 @@ summary { min-height: 3rem; line-height: 3rem; color: var(--acao); font-weight: 
 
 /* Quem pede menos movimento vê tudo parado; o anel continua, por ser informação. */
 @media (prefers-reduced-motion: reduce) {
-  #abertura .fio, .pulando .fio, .pulando .corpo { animation: none; }
+  .montador .slide { animation: none; }
+  .pulando .fio, .pulando .corpo { animation: none; }
   #abertura.saindo, .abas::before, .andamento ::-webkit-progress-value { transition: none; }
 }
 
-/* Montador: conversa com botões */
-.conversa { display: grid; gap: .75rem; max-width: 40rem; }
-.conversa > * + *, .conversa li > * + * { margin-top: 0; }
-.passo-respondido { display: grid; gap: .375rem; }
-.fala { justify-self: start; max-width: 90%; padding: .75rem 1rem; border-radius: 1rem 1rem 1rem .25rem; background: var(--superficie); }
-.resposta {
-  justify-self: end; display: flex; align-items: center; gap: .75rem; max-width: 90%; min-height: 3rem; padding: .25rem 1rem;
-  border: 0; border-radius: 1rem 1rem .25rem 1rem; background: var(--verde-claro); color: inherit; font: inherit; font-weight: 600; text-align: left; cursor: pointer;
+/* No celular, os botões ocupam a linha e o cartão do exercício cede espaço ao texto. */
+@media (max-width: 30rem) {
+  .tela-ajustes .botao, .tela-ajustes .secundario, .entrada .botao, .entrada .secundario { width: 100%; justify-content: center; text-align: center; }
+  .exercicios .miniatura { width: 4.75rem; }
+  .exercicios .miniatura img { height: 4.75rem; }
+  .exercicios .linha { gap: .625rem; }
+  .bloco.dupla { padding-left: .5rem; }
+  .entrada:has(.montador-topo) { padding-top: max(.75rem, env(safe-area-inset-top)); }
+  .entrada:has(.montador-topo) .entrada-marca { display: none; }
+  .montador { gap: 1.25rem; }
 }
-.resposta small { color: var(--acao); font-size: .875rem; font-weight: 700; }
-.pergunta { display: grid; gap: .75rem; min-width: 0; margin: 0; padding: 0; border: 0; scroll-margin-top: 1rem; outline: none; }
-.pergunta h2 { padding: .75rem 1rem; border-radius: 1rem 1rem 1rem .25rem; background: var(--superficie); outline: none; }
+
+/* Montador: uma pergunta por slide */
+.slide { display: grid; gap: 1.25rem; align-content: start; }
+.slide > * + *, .slide li + li { margin-top: 0; }
+.slide h2 { font-size: 1.75rem; font-weight: 800; line-height: 1.15; letter-spacing: -.01em; text-wrap: balance; outline: none; }
+.slide.avanca { animation: entrar .28s cubic-bezier(.2, .8, .2, 1); }
+.slide.volta { --de: -2.5rem; animation: entrar .28s cubic-bezier(.2, .8, .2, 1); }
+@keyframes entrar { from { transform: translateX(var(--de, 2.5rem)); opacity: 0; } }
+.montador { display: grid; gap: 1.5rem; margin-top: 1.25rem; overflow-x: clip; }
+.montador-topo { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: .5rem 1rem; color: var(--apoio); }
+.montador-topo .texto { justify-self: start; }
+.montador-topo progress { grid-column: 1 / -1; width: 100%; height: .5rem; border: 0; border-radius: .25rem; overflow: hidden; background: var(--linha); appearance: none; }
+.montador-topo ::-webkit-progress-bar { background: var(--linha); }
+.montador-topo ::-webkit-progress-value { background: var(--acao); transition: width .28s; }
+.montador-topo ::-moz-progress-bar { background: var(--acao); }
+/* Durante as perguntas, o título da tela fica só para o leitor de tela, e a pergunta ocupa o lugar dele. */
+:is(main, .pagina):has(.montador-topo) > :is(h1, .topo, details) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+main:has(.montador-topo) > details { display: none; }
+.slide-rodape { position: sticky; bottom: 0; padding: .75rem 0 max(.75rem, env(safe-area-inset-bottom)); background: var(--fundo); }
+.app .slide-rodape { bottom: calc(var(--barra-abas) + env(safe-area-inset-bottom)); }
+.slide .botao { width: 100%; }
 .lista { display: grid; gap: .25rem; padding-left: 1.25rem; list-style: disc; }
 .opcoes { display: grid; gap: .5rem; }
 .opcoes button {
@@ -522,9 +548,6 @@ summary { min-height: 3rem; line-height: 3rem; color: var(--acao); font-weight: 
   background: none; color: inherit; font: inherit; font-weight: 700; text-align: left; cursor: pointer;
 }
 .opcoes button[aria-pressed='true'] { background: var(--acao); color: var(--sobre-acao); }
-.proposta { display: grid; gap: 1rem; max-width: 40rem; }
-.proposta h2 { outline: none; }
-.proposta > * + * { margin-top: 0; }
 .proposta .bloco > * + * { margin-top: .5rem; }
 .quadro { display: grid; grid-template-columns: max-content 1fr; gap: .25rem 1rem; margin: 0; }
 .quadro dt { color: var(--apoio); }

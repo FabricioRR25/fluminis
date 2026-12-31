@@ -3,6 +3,7 @@ import type { ReactNode } from 'react';
 import { SENHA_MIN } from '../../nucleo/regras.mjs';
 import type { Conta } from '../conta';
 import { FormularioConta } from './Conta';
+import { Marca } from './Pulador';
 
 /** Moldura das telas de antes dos treinos, sem o menu. */
 export function Moldura({ titulo, children }: { titulo: string; children: ReactNode }) {
@@ -10,19 +11,14 @@ export function Moldura({ titulo, children }: { titulo: string; children: ReactN
   const primeira = useRef(titulo);
   useEffect(() => {
     document.title = `${titulo} | Treino 2027`;
+    window.scrollTo(0, 0);
     // Ao trocar de tela, o botão tocado some; o foco vai para o título, para o leitor de tela acompanhar.
     if (titulo !== primeira.current) topo.current?.focus();
     primeira.current = titulo;
   }, [titulo]);
   return (
     <main className="entrada">
-      <p className="entrada-marca">
-        Treino 2027
-        <svg viewBox="18 0 264 100" preserveAspectRatio="xMinYMid" aria-hidden="true">
-          <path className="fio" d="M22 14C40 118 260 118 278 14" />
-          <path className="cabo" d="M22 3v22M278 3v22" />
-        </svg>
-      </p>
+      <Marca classe="entrada-marca" />
       <h1 ref={topo} tabIndex={-1}>{titulo}</h1>
       {children}
     </main>

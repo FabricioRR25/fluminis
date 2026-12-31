@@ -15,8 +15,7 @@ export function Ajustes({ dados }: { dados: Dados }) {
     return (
       <>
         <header className="topo"><h1>Refazer meu treino</h1></header>
-        <Montador dados={dados} aoTerminar={(data) => { setTrocou(data); setMontando(false); window.scrollTo(0, 0); }} />
-        <button type="button" className="texto" onClick={() => setMontando(false)}>Cancelar e voltar aos ajustes</button>
+        <Montador dados={dados} aoTerminar={(data) => { setTrocou(data); setMontando(false); window.scrollTo(0, 0); }} aoCancelar={() => setMontando(false)} />
       </>
     );
   }

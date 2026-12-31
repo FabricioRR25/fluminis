@@ -46,7 +46,7 @@ Alternativas descartadas: só arquivo no aparelho (PC e celular ficariam diferen
 - Botão "Senti dor": pede local e nível, de 1 a 10
 
 ### Montador
-- Depois do perfil e em Ajustes > "Refazer meu treino". Uma pergunta por vez, com botões; tocar em uma resposta permite trocá-la
+- Depois do perfil e em Ajustes > "Refazer meu treino". Uma pergunta por slide, com botões e barra de andamento. "Voltar", na tela ou no gesto do celular, mostra a resposta dada, que pode ser mantida ou trocada
 - Termina em um plano, com avisos, ou na orientação de procurar um profissional. Regras e fontes em `docs/montador.md`
 - As respostas ficam só na tela; o plano entra na lista `planos` e vale a partir de hoje ou da próxima segunda
 - Exercício sem carga: ao chegar ao topo das repetições em todas as séries, sem dor, a tela sugere a forma mais difícil (`maisDificil`)
@@ -149,7 +149,9 @@ Alternativas descartadas: só arquivo no aparelho (PC e celular ficariam diferen
 Legível a um braço de distância: números grandes, contraste alto, alvos de toque de pelo menos 48 px. Usável com uma mão em telas a partir de 360 px. No PC, aproveita a largura: treino e guia lado a lado, gráficos maiores.
 
 - **Cores:** fundo grafite, laranja para agir e para a corda, verde para o que foi feito. Sempre escuro, mesmo com o aparelho no tema claro. Títulos e números em Barlow Condensed e textos em Barlow, servidas pelo próprio site (`public/fontes/`, licença OFL)
-- **Abertura:** a corda gira em volta do nome e some assim que os dados chegam, sem espera artificial
+- **Marca:** a figura pulando, com a corda por cima da cabeça. Nunca só o arco sob o nome, que lembra a marca de outra empresa
+- **Colunas:** toda tela tem uma coluna centralizada (`--coluna`: 40rem; Calendário e Progresso, 60rem)
+- **Abertura:** a figura pula corda acima do nome e some assim que os dados chegam, sem espera artificial
 - **Dias em círculos:** o anel fecha conforme o que foi feito. Um dia perdido fica neutro, e não há contagem de dias seguidos
 - **Cronômetro de corda:** o anel é a corda e encurta com o tempo; a figura pula ou repousa. A cor da tela inteira muda a cada troca
 - **Histórico em Progresso:** os dias com atividade, do mais novo para o mais antigo, por `historico` em `nucleo/regras.mjs`

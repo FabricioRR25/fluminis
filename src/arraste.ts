@@ -6,7 +6,7 @@ const SUAVE = 'cubic-bezier(.2, .8, .2, 1)';
 /** Faixa da borda que fica para o gesto de voltar do celular. */
 const BORDA_PX = 24;
 /** Onde o dedo já tem outra função. */
-const FORA = 'dialog, input, select, textarea, .grafico';
+const FORA = 'dialog, input, select, textarea, .grafico, .montador';
 
 const semMovimento = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
 

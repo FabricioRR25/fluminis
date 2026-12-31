@@ -20,82 +20,114 @@ interface Conversa {
 const NOMES = new Map((catalogo(planoPadrao) as Exercicio[]).map((e) => [e.id, e.nome]));
 const DIAS = { segunda: 'segunda', terca: 'terça', quarta: 'quarta', quinta: 'quinta', sexta: 'sexta', sabado: 'sábado', domingo: 'domingo' };
 
-function escrever({ opcoes, nenhuma }: Pergunta, resposta: Resposta) {
-  const ids = [resposta].flat();
-  return ids.length ? opcoes.filter((o) => ids.includes(o.id)).map((o) => o.texto).join(', ') : nenhuma;
+/** A posição entra no histórico do navegador, para o botão ou o gesto de voltar do celular voltar uma pergunta. */
+function useSlides() {
+  const [{ posicao, sentido }, ir] = useState({ posicao: 0, sentido: '' });
+  useEffect(() => {
+    history.replaceState(null, '');
+    const mudar = (e: PopStateEvent) => {
+      const nova = (e.state as { slide?: number } | null)?.slide ?? 0;
+      ir((antes) => ({ posicao: nova, sentido: nova < antes.posicao ? 'volta' : 'avanca' }));
+    };
+    window.addEventListener('popstate', mudar);
+    return () => window.removeEventListener('popstate', mudar);
+  }, []);
+  return {
+    posicao, sentido,
+    avancar: () => {
+      history.pushState({ slide: posicao + 1 }, '');
+      ir({ posicao: posicao + 1, sentido: 'avanca' });
+    },
+    voltar: () => history.back(),
+    /** Tira os slides do histórico, para "voltar" não passar de novo por eles. */
+    encerrar: () => { if (posicao) history.go(-posicao); },
+  };
 }
 
-/** Perguntas com botões que terminam em um plano. As respostas vivem só nesta tela: por serem de saúde, não são gravadas. */
-export function Montador({ dados, aoTerminar }: { dados: Dados; aoTerminar?: (data: string) => void }) {
+/**
+ * Uma pergunta por slide, até o plano. Voltar mostra a resposta dada, que pode ser trocada.
+ * As respostas vivem só nesta tela: por serem de saúde, não são gravadas.
+ */
+export function Montador({ dados, aoTerminar, aoCancelar }: { dados: Dados; aoTerminar?: (data: string) => void; aoCancelar?: () => void }) {
   const [respostas, setRespostas] = useState<Respostas>({});
-  const alturaCm = dados.progresso.perfil.alturaCm!;
-  const { passos, proxima, bloqueio } = conversa(montador, respostas, alturaCm) as Conversa;
-  const atual = useRef<HTMLHeadingElement>(null);
-  const onde = bloqueio ? 'bloqueio' : proxima?.id ?? 'proposta';
+  const { posicao, sentido, avancar, voltar, encerrar } = useSlides();
+  const { passos, proxima, bloqueio } = conversa(montador, respostas, dados.progresso.perfil.alturaCm!) as Conversa;
+  // O slide 0 é a apresentação; depois das perguntas vem o plano ou a orientação.
+  const indice = Math.min(posicao - 1, passos.length);
+  const pergunta = passos[indice]?.pergunta ?? (indice >= 0 ? proxima : null);
+  const titulo = useRef<HTMLHeadingElement>(null);
+  const onde = pergunta?.id ?? indice;
   const primeira = useRef(true);
   useEffect(() => {
     if (primeira.current) { primeira.current = false; return; }
     // O botão tocado some; o foco vai para o que aparece no lugar.
-    atual.current?.focus({ preventScroll: true });
-    atual.current?.scrollIntoView({ block: 'start' });
+    window.scrollTo(0, 0);
+    titulo.current?.focus({ preventScroll: true });
   }, [onde]);
+  const terminou = (data: string) => { encerrar(); aoTerminar?.(data); };
 
-  const responder = (id: string, resposta: Resposta) => setRespostas({ ...respostas, [id]: resposta });
-  const trocar = (id: string) => setRespostas(Object.fromEntries(Object.entries(respostas).filter(([k]) => k !== id)));
-
-  return (
-    <>
-      {!passos.length && (
-        <>
-          <p>Responda tocando nos botões. O treino sai de regras baseadas em pesquisas, sem inteligência artificial, e não substitui a avaliação de um profissional.</p>
+  if (indice < 0) {
+    return (
+      <div className="montador">
+        <div className={`slide ${sentido}`}>
+          <p>São perguntas rápidas, uma por vez, e dá para voltar quando quiser. O treino sai de regras baseadas em pesquisas, sem inteligência artificial, e não substitui a avaliação de um profissional.</p>
           <p>Suas respostas não são guardadas nem enviadas. Só o treino pronto é salvo.</p>
-        </>
-      )}
-      <div className="conversa">
-        {passos.map(({ pergunta, resposta }) => (
-          <div key={pergunta.id} className="passo-respondido">
-            <p className="fala">{pergunta.texto}</p>
-            <button type="button" className="resposta" onClick={() => trocar(pergunta.id)}>
-              {escrever(pergunta, resposta)} <small>Trocar</small>
-            </button>
-          </div>
-        ))}
-        {proxima && <Perguntar key={proxima.id} pergunta={proxima} titulo={atual} responder={(r) => responder(proxima.id, r)} />}
-        {bloqueio && (
-          <section className="proposta">
-            <h2 ref={atual} tabIndex={-1}>{bloqueio.titulo}</h2>
-            <p>{bloqueio.texto}</p>
-            {bloqueio.urgente && <p className="aviso"><strong>{bloqueio.urgente}</strong></p>}
-            <p>Tocou errado? Use "Trocar" na resposta.</p>
-          </section>
-        )}
-        {onde === 'proposta' && <Proposta dados={dados} respostas={respostas} titulo={atual} aoTerminar={aoTerminar} />}
+          <button type="button" className="botao" onClick={avancar}>{passos.length ? 'Continuar as perguntas' : 'Começar as perguntas'}</button>
+          <Original dados={dados} aoTerminar={aoTerminar} />
+          {aoCancelar && <button type="button" className="texto" onClick={aoCancelar}>Cancelar e voltar aos ajustes</button>}
+        </div>
       </div>
-      {!passos.length && <Original dados={dados} aoTerminar={aoTerminar} />}
-    </>
+    );
+  }
+  return (
+    <div className="montador">
+      <div className="montador-topo">
+        <button type="button" className="texto" onClick={voltar}>‹ Voltar</button>
+        {pergunta && <span>Pergunta {indice + 1}</span>}
+        {/* A quantidade muda com as respostas; a barra conta com as perguntas mais comuns. */}
+        <progress max={1} value={pergunta ? Math.min(.95, indice / 12) : 1} aria-label="Andamento das perguntas" />
+      </div>
+      {pergunta ? (
+        <Slide
+          key={pergunta.id} pergunta={pergunta} dada={passos[indice]?.resposta} sentido={sentido} titulo={titulo}
+          responder={(r) => { setRespostas({ ...respostas, [pergunta.id]: r }); avancar(); }}
+        />
+      ) : bloqueio ? (
+        <section className={`slide ${sentido}`}>
+          <h2 ref={titulo} tabIndex={-1}>{bloqueio.titulo}</h2>
+          <p>{bloqueio.texto}</p>
+          {bloqueio.urgente && <p className="aviso"><strong>{bloqueio.urgente}</strong></p>}
+          <p>Tocou errado? Use "Voltar" e troque a resposta.</p>
+        </section>
+      ) : <Proposta dados={dados} respostas={respostas} titulo={titulo} sentido={sentido} aoTerminar={terminou} emAjustes={!!aoTerminar} />}
+    </div>
   );
 }
 
 type Titulo = React.RefObject<HTMLHeadingElement | null>;
 
-function Perguntar({ pergunta: p, titulo, responder }: { pergunta: Pergunta; titulo: Titulo; responder: (r: Resposta) => void }) {
-  const [marcadas, setMarcadas] = useState<string[]>([]);
+function Slide({ pergunta: p, dada, sentido, titulo, responder }: {
+  pergunta: Pergunta; dada?: Resposta; sentido: string; titulo: Titulo; responder: (r: Resposta) => void;
+}) {
+  const [marcadas, setMarcadas] = useState<string[]>(p.varias && dada ? [dada].flat() : []);
+  const escolhida = (id: string) => (p.varias ? marcadas.includes(id) : dada === id);
   const tocar = (id: string) => {
     if (!p.varias) responder(id);
     else setMarcadas(marcadas.includes(id) ? marcadas.filter((x) => x !== id) : [...marcadas, id]);
   };
   return (
-    <section className="pergunta" aria-labelledby={`pergunta-${p.id}`}>
+    <section className={`slide ${sentido}`} aria-labelledby={`pergunta-${p.id}`}>
       <h2 id={`pergunta-${p.id}`} ref={titulo} tabIndex={-1}>{p.texto}</h2>
       {p.itens && <ul className="lista">{p.itens.map((i) => <li key={i}>{i}</li>)}</ul>}
       {p.varias && <p>Pode marcar mais de um.</p>}
       <div className="opcoes">
         {p.opcoes.map((o) => (
-          <button key={o.id} type="button" aria-pressed={p.varias ? marcadas.includes(o.id) : undefined} onClick={() => tocar(o.id)}>{o.texto}</button>
+          <button key={o.id} type="button" aria-pressed={p.varias || dada ? escolhida(o.id) : undefined} onClick={() => tocar(o.id)}>{o.texto}</button>
         ))}
-        {p.varias && !marcadas.length && <button type="button" onClick={() => responder([])}>{p.nenhuma}</button>}
+        {p.varias && <button type="button" aria-pressed={!marcadas.length && dada?.length === 0} onClick={() => responder([])}>{p.nenhuma}</button>}
       </div>
-      {marcadas.length > 0 && <p><button type="button" className="botao" onClick={() => responder(marcadas)}>Continuar</button></p>}
+      {marcadas.length > 0 && <p className="slide-rodape"><button type="button" className="botao" onClick={() => responder(marcadas)}>Continuar</button></p>}
+      {!p.varias && dada && <p className="slide-rodape"><button type="button" className="botao" onClick={() => responder(dada)}>Manter resposta</button></p>}
     </section>
   );
 }
@@ -108,7 +140,9 @@ function inicios({ hoje, progresso }: Dados) {
   return fezHoje ? [segunda] : [segunda, hoje];
 }
 
-function Proposta({ dados, respostas, titulo, aoTerminar }: { dados: Dados; respostas: Respostas; titulo: Titulo; aoTerminar?: (data: string) => void }) {
+function Proposta({ dados, respostas, titulo, sentido, aoTerminar, emAjustes }: {
+  dados: Dados; respostas: Respostas; titulo: Titulo; sentido: string; aoTerminar: (data: string) => void; emAjustes: boolean;
+}) {
   const { alturaCm, dataInicio } = dados.progresso.perfil;
   const datas = inicios(dados);
   const [escolhida, setEscolhida] = useState(datas[0]);
@@ -122,12 +156,12 @@ function Proposta({ dados, respostas, titulo, aoTerminar }: { dados: Dados; resp
 
   async function usar() {
     setOcupado(true);
-    if (await dados.salvarPlano(data, plano)) aoTerminar?.(data);
+    if (await dados.salvarPlano(data, plano)) aoTerminar(data);
     setOcupado(false);
   }
 
   return (
-    <section className="proposta">
+    <section className={`slide proposta ${sentido}`}>
       <h2 ref={titulo} tabIndex={-1}>Seu treino está pronto</h2>
       <div className="bloco">
         <h3>Sua semana</h3>
@@ -171,8 +205,8 @@ function Proposta({ dados, respostas, titulo, aoTerminar }: { dados: Dados; resp
           ))}
         </div>
       )}
-      {datas.length === 1 && aoTerminar && <p>Vale a partir de {diaPorExtenso(data)}.</p>}
-      <button type="button" className="botao" disabled={ocupado} onClick={() => void usar()}>{ocupado ? 'Salvando…' : 'Usar este treino'}</button>
+      {datas.length === 1 && emAjustes && <p>Vale a partir de {diaPorExtenso(data)}.</p>}
+      <p className="slide-rodape"><button type="button" className="botao" disabled={ocupado} onClick={() => void usar()}>{ocupado ? 'Salvando…' : 'Usar este treino'}</button></p>
     </section>
   );
 }

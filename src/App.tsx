@@ -11,6 +11,7 @@ import { Progresso } from './telas/Progresso';
 import { Ajustes } from './telas/Ajustes';
 import { textoDaSincronizacao } from './conta';
 import { jaEscolheuPlano, portaDeEntrada } from '../nucleo/regras.mjs';
+import { Marca } from './telas/Pulador';
 import { Buscando, Entrada } from './telas/Entrada';
 import { Inicio, PrimeiroPlano } from './telas/Inicio';
 
@@ -74,6 +75,8 @@ function Site({ dados, aviso }: { dados: Dados; aviso: ReactNode }) {
   });
 
   useEffect(() => {
+    // Quem chega do perfil ou do montador vem de uma página rolada.
+    window.scrollTo(0, 0);
     const trocar = () => {
       setAba(abaDoEndereco());
       window.scrollTo(0, 0);
@@ -94,7 +97,7 @@ function Site({ dados, aviso }: { dados: Dados; aviso: ReactNode }) {
   return (
     <div className="app">
       <nav className="abas" aria-label="Telas" style={{ '--aba': indice } as CSSProperties}>
-        <p className="marca">Treino 2027</p>
+        <Marca classe="marca" />
         {ABAS.map((a) => (
           <a key={a.id} href={`#${a.id}`} aria-current={a === aba ? 'page' : undefined}>
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d={a.icone} /></svg>
@@ -107,7 +110,7 @@ function Site({ dados, aviso }: { dados: Dados; aviso: ReactNode }) {
         <div className="pista" ref={pista}>
           {ABAS.map((a, i) => (a === aba || i === vizinha) && (
             <div
-              key={a.id} className="pagina" inert={a !== aba}
+              key={a.id} className={`pagina tela-${a.id}`} inert={a !== aba}
               // Ao lado da atual e na altura em que a tela está rolada, para aparecer pelo começo.
               style={a === aba ? undefined : { position: 'absolute', top: window.scrollY, left: `calc(${Math.sign(i - indice)} * (100% + 24px))` }}
             >
