@@ -537,6 +537,18 @@ test('evolução usa a maior carga do dia; sem carga, segundos ou repetições',
   assert.deepEqual(R.evolucaoDoExercicio(lista, 'agachamento', '2027-02-01').pontos, []);
 });
 
+test('meta recusada: o peso e o prazo sugeridos cabem no limite, e um pouco além não', () => {
+  for (const [inicial, kg, mes] of [[100, 80, 2], [82.5, 70, 1], [140, 90, 5], [100, 86.9, 3]]) {
+    const cabe = (peso, prazo) => R.metaSegura(inicial, { mes: prazo, minKg: peso, maxKg: peso });
+    assert.equal(cabe(kg, mes), false);
+    const [menor, prazo] = [R.menorPesoAte(inicial, mes), R.mesesParaChegar(inicial, kg)];
+    assert.ok(cabe(menor, mes) && !cabe(menor - 0.11, mes), `${inicial} em ${mes}`);
+    assert.ok(cabe(kg, prazo) && !cabe(kg, prazo - 1), `${inicial} para ${kg}`);
+  }
+  assert.equal(R.ritmoDaMeta(100, 87, 3), 1);
+  assert.ok(R.ritmoDaMeta(60, 65, 6) < 0);
+});
+
 test('próxima meta é a primeira que ainda não venceu; depois, a última', () => {
   const metas = [{ mes: 6, minKg: 90, maxKg: 92 }, { mes: 3, minKg: 94, maxKg: 96 }];
   const perfil = { dataInicio: INICIO, metas };

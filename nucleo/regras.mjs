@@ -499,11 +499,14 @@ export function evolucaoDoExercicio(treinos, exercicioId, hoje) {
   return { unidade, pontos: pontos.filter((p) => p.valor > 0) };
 }
 
+/** O dia em que a meta vence, contando do início do plano. */
+export const dataDaMeta = (dataInicio, mes) => somarDias(dataInicio, Math.round((mes * 365) / 12));
+
 /** A primeira meta que ainda não venceu ou, vencidas todas, a última. */
 export function proximaMeta({ dataInicio, metas }, hoje) {
   if (!dataInicio || !metas?.length) return null;
   const comData = [...metas].sort((a, b) => a.mes - b.mes)
-    .map((m) => ({ ...m, data: somarDias(dataInicio, Math.round((m.mes * 365) / 12)) }));
+    .map((m) => ({ ...m, data: dataDaMeta(dataInicio, m.mes) }));
   return comData.find((m) => m.data >= hoje) ?? comData.at(-1);
 }
 
@@ -590,10 +593,19 @@ export function resumoDaSemana(padrao, progresso, hoje) {
 /** Limites aceitos nos campos do perfil. */
 export const LIMITES = { alturaCm: [100, 250], pesoKg: [30, 350], cinturaCm: [40, 250], mesDaMeta: [1, 60], cargaKg: [0, 1000], reps: [1, 200], segundos: [1, 3600] };
 
+const semanasAte = (meses) => (meses * 52) / 12;
+
 /** Uma meta não pode pedir perda acima de 1 kg por semana. */
 export function metaSegura(pesoInicialKg, meta) {
-  return pesoInicialKg - meta.minKg <= (meta.mes * 52) / 12;
+  return pesoInicialKg - meta.minKg <= semanasAte(meta.mes);
 }
+
+/** O que dá para pedir dentro do limite: o menor peso até o mês ou o primeiro mês em que o peso cabe. */
+export const menorPesoAte = (pesoInicialKg, mes) => Math.ceil((pesoInicialKg - semanasAte(mes)) * 10) / 10;
+export const mesesParaChegar = (pesoInicialKg, kg) => Math.max(1, Math.ceil(((pesoInicialKg - kg) * 12) / 52));
+
+/** Quantos kg por semana a meta pede; negativo é ganhar. */
+export const ritmoDaMeta = (pesoInicialKg, kg, mes) => (pesoInicialKg - kg) / semanasAte(mes);
 
 /** Lembrar da cópia de segurança quando a última, ou o primeiro registro, passou do prazo. */
 export function precisaDeCopia(progresso, ultimaCopia, hoje, prazoDias = 7) {

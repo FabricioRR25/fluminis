@@ -109,6 +109,7 @@ Alternativas descartadas: só arquivo no aparelho (PC e celular ficariam diferen
 - Só mede: ao parar, abre o popup da série já preenchido, e é ele que confere e grava. Começar apaga o descanso, para o aviso não tocar no meio
 
 ### Progresso
+- No computador, os cartões vão aos pares com a mesma altura: a semana na linha toda, Peso e Cintura, Cargas e Histórico. O que sobra sem par ocupa a linha
 - Peso: pontos, linha de tendência das últimas 4 semanas e faixa da próxima meta do perfil. O número em destaque é a tendência, não a última pesagem
 - Cintura por mês: vale a última medida de cada mês
 - Anotar, corrigir e excluir peso e cintura, uma medida por dia. O `id` criado no site é `peso-<data>` ou `cintura-<data>`
@@ -121,6 +122,7 @@ Alternativas descartadas: só arquivo no aparelho (PC e celular ficariam diferen
 ### Conta
 - Abre em um menu; cada opção tem a sua tela e o seu endereço (`#conta/treino`, `mensagens`, `perfil`, `acesso`, `copia`, `instalar`), e o voltar do celular volta ao menu. Mensagens só aparece para a conta dona
 - Perfil: altura, peso inicial, data de início e metas
+- Meta de peso: um peso e em quantos meses, com a frase que diz a data e o ritmo. Pedir mais de 1 kg de perda por semana é recusado, dizendo o que cabe no prazo e o prazo que cabe no peso. No arquivo, `minKg` e `maxKg` ficam iguais; as faixas antigas continuam valendo até o número mudar
 - Instalar o aplicativo: só aparece no navegador, não no aplicativo instalado. Tem o botão, quando o navegador permite, o passo a passo do aparelho e como tirar o "Treino 2027" antigo
 - O manifesto não tem `id`: o navegador o resolve pela raiz do domínio, e o aplicativo antigo e o novo ficavam com a mesma identidade. Sem ele, vale o endereço com a pasta
 - Entrar, sair e estado da sincronização

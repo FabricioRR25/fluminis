@@ -217,9 +217,9 @@ button:active, .botao:active, .secundario:active, .opcao:active { opacity: .7; }
 .erro-campo { color: var(--erro); font-weight: 600; }
 .formulario fieldset { display: grid; gap: 1rem; justify-items: start; width: 100%; min-width: 0; margin: 0; padding: 0; border: 0; }
 .formulario legend { padding: 0; font-weight: 700; }
-.meta { display: grid; grid-template-columns: 4.5rem 1fr 1fr; gap: .5rem; width: 100%; padding-top: 1rem; border-top: 1px solid var(--linha); }
+.meta { display: grid; grid-template-columns: 1fr 1fr; align-items: end; gap: .5rem; width: 100%; padding-top: 1rem; border-top: 1px solid var(--linha); }
 .meta input { width: 100%; }
-.meta .secundario, .meta p { grid-column: 1 / -1; justify-self: start; }
+.meta .texto, .meta p { grid-column: 1 / -1; justify-self: start; }
 /* O campo de arquivo fica invisível, mas continua acessível pelo teclado. */
 .arquivo { position: absolute; width: 1px; height: 1px; opacity: 0; }
 .arquivo:focus-visible + label { outline: 3px solid var(--acao); outline-offset: 2px; }
@@ -608,8 +608,15 @@ summary { min-height: 3rem; line-height: 3rem; color: var(--acao); font-weight: 
   .app .slide-rodape { bottom: 0; }
   .relogio { inset: auto 2rem 1.5rem auto; min-width: 26rem; border-radius: .75rem; }
   /* Colunas, e não grade: os painéis têm alturas bem diferentes. */
-  .paineis { display: block; columns: 2; column-gap: 1.5rem; }
-  .painel { break-inside: avoid; margin-bottom: 1.5rem; }
+  /* Aos pares, com a mesma altura. A semana ocupa a linha toda, e o último também, quando sobra sem par. */
+  .paineis { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem; align-items: stretch; }
+  .paineis > .desta-semana, .paineis:not(:has(> .desta-semana)) > :last-child:nth-child(odd) { grid-column: 1 / -1; }
+  .paineis > .painel { display: flex; flex-direction: column; }
+  .painel > .valores { flex: none; }
+  /* Peso e cintura: os campos ficam na mesma linha, qualquer que seja o tamanho do texto. */
+  .painel > :has(+ .medida) { margin-bottom: 1rem; }
+  .painel > .medida { margin-top: auto; }
+  .desta-semana .cumprimento { grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 2rem; }
   .exercicios { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; align-items: start; }
 }
 

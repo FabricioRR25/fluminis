@@ -22,7 +22,7 @@ export function descrever(item: Item): [string, string] {
   return ['Caminhada', item.minutos ? `${item.minutos} min` : 'Marcada como feita'];
 }
 
-const POR_VEZ = 7;
+const POR_VEZ = 5;
 
 /** Os dias com atividade, do mais novo para o mais antigo. Dia sem registro não aparece. */
 export function Historico({ dados }: { dados: Dados }) {

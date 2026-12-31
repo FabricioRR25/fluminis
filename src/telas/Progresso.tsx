@@ -33,10 +33,10 @@ export function Progresso({ dados }: { dados: Dados }) {
       {comecou && resumo.alertas.map((a) => <p key={a} className="aviso">{a.replace(/\d{4}-\d{2}-\d{2}/, (d) => diaPorExtenso(d))}</p>)}
       <div className="paineis">
         {comecou && <Semana resumo={resumo} />}
-        {comecou && <Historico dados={dados} />}
         <Peso dados={dados} />
         <Cintura dados={dados} />
         <Cargas dados={dados} cargas={comecou ? resumo.cargas : []} />
+        {comecou && <Historico dados={dados} />}
       </div>
     </>
   );
@@ -49,7 +49,7 @@ function Semana({ resumo: r }: { resumo: Resumo }) {
   ].filter(Boolean).join(' e ');
   const vazia = !r.academia.feitos && !r.corda.feitos && !r.caminhadaMin && !r.caminhadasSemTempo;
   return (
-    <section className="bloco painel">
+    <section className="bloco painel desta-semana">
       <h2>Esta semana</h2>
       <dl className="cumprimento">
         {([['Musculação', r.academia], ['Corda', r.corda]] as const).filter(([, { feitos, meta }]) => feitos || meta).map(([nome, { feitos, meta }]) => (
@@ -87,8 +87,8 @@ function Peso({ dados }: { dados: Dados }) {
         />
       )}
       {meta
-        ? <p>Meta do mês {meta.mes}, em {diaCurtoComMes(meta.data)} de {meta.data.slice(0, 4)}: de {numero(meta.minKg)} a {numero(meta.maxKg)} kg.</p>
-        : pontos.length > 0 && <p>Para ver a faixa da meta no gráfico, <a href="#conta/perfil">adicione uma no perfil</a>.</p>}
+        ? <p>Meta do mês {meta.mes}, em {diaCurtoComMes(meta.data)} de {meta.data.slice(0, 4)}: {meta.minKg === meta.maxKg ? numero(meta.minKg) : `de ${numero(meta.minKg)} a ${numero(meta.maxKg)}`} kg.</p>
+        : pontos.length > 0 && <p>Para ver a meta no gráfico, <a href="#conta/perfil">adicione uma no perfil</a>.</p>}
       <Medida dados={dados} colecao="pesos" />
     </section>
   );
@@ -125,7 +125,7 @@ function Cargas({ dados, cargas }: { dados: Dados; cargas: Carga[] }) {
     return (
       <section className="bloco painel">
         <h2>Cargas</h2>
-        <p>Em <a href="#hoje">Hoje</a>, abra um treino de academia e toque em “Registrar série”. Só marcar o exercício não guarda a carga.</p>
+        <p>Em <a href="#hoje">Hoje</a>, abra um treino de academia e toque no círculo de cada série. Só marcar o exercício inteiro não guarda a carga.</p>
       </section>
     );
   }
