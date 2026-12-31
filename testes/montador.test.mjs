@@ -335,6 +335,34 @@ test('a entrada pula 2 dias, sobe devagar, volta com dor e termina no plano com 
   }
 });
 
+test('a previsão da corda bate com o dia em que ela é liberada', () => {
+  const ver = (x, hoje) => R.entradaNaCorda(padrao, x, hoje);
+  const dor = (data) => [{ id: 'd', data, tipo: 'caminhada', dor: { local: 'Joelho', nivel: 3 }, atualizadoEm: em }];
+  // Seguindo o plano desde o começo: libera depois de 8 semanas e começa na segunda seguinte.
+  assert.equal(ver({ ...comecar(), caminhadas: andar(1) }, '2027-01-06').previsao, '2027-03-08');
+  // Dor recente empurra para 4 semanas depois dela.
+  const doeu = { ...comecar(), caminhadas: andar(30), feitos: dor('2027-02-20') };
+  assert.equal(ver(doeu, '2027-02-22').previsao, '2027-03-22');
+  assert.deepEqual(['2027-03-19', '2027-03-20'].map((d) => ver(doeu, d).pronto), [false, true]);
+  // Quem parou de andar precisa de 3 semanas boas a partir de agora.
+  assert.equal(ver({ ...comecar(), caminhadas: [] }, '2027-03-01').previsao, '2027-03-29');
+  // No dia em que libera, a previsão é a data que o botão oferece.
+  const p = { ...comecar(), caminhadas: andar(8) };
+  assert.equal(ver(p, '2027-03-01').previsao, proximaEtapa(m, padrao, p, '2027-03-01').data);
+  // Já marcada: vale a data marcada.
+  const leve = passar({ ...comecar(), caminhadas: andar(30) }, '2027-03-01');
+  assert.equal(ver(leve, '2027-03-01').previsao, '2027-03-08');
+  // Na corda leve, prevê o plano completo e recua quando faltam semanas de pulo.
+  assert.equal(ver(leve, '2027-03-09').previsao, '2027-05-24');
+  assert.equal(ver({ ...leve, feitos: pular(10, '2027-03-08') }, '2027-05-17').previsao, '2027-05-24');
+  assert.ok(ver(leve, '2027-04-05').previsao > '2027-05-24');
+  // Seguindo o plano, a previsão feita no começo não muda no caminho e é cumprida.
+  for (let d = '2027-01-04'; d < '2027-03-01'; d = R.somarDias(d, 1)) {
+    const ate = { ...comecar(), caminhadas: andar(9).filter((c) => c.data <= d) };
+    assert.equal(ver(ate, d).previsao, '2027-03-08', d);
+  }
+});
+
 test('o tempo no ar da entrada só cresce e fica abaixo do começo do plano com corda', () => {
   const noAr = padrao.corda.entrada.fases.map((f) => f.pularS * f.repeticoes[1] * f.diasPorSemana);
   assert.ok(noAr.every((s, i) => !i || s > noAr[i - 1]));

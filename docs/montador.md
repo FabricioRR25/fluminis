@@ -39,6 +39,7 @@ São os exercícios comuns de academia, em `dados/plano.json`. O montador começ
 | 3. Completa | A tabela de corda do plano original, 4 dias, com a caminhada diminuindo até sair | - |
 
 - Nada muda só pela data: o site oferece a etapa seguinte e a pessoa confirma que está sem dor. A mudança vale na próxima segunda.
+- Hoje e Conta > Meu treino mostram a data prevista para a etapa seguinte. Ela sai das mesmas condições da tabela, com o que já foi registrado e supondo o plano seguido dali em diante; dor ou caminhada parada empurram a data. É previsão, não promessa, e a tela diz isso.
 - Dor ou 2 semanas sem pular fazem a corda voltar uma fase, como no plano original.
 - Os números ficam em `corda.entrada`, no `dados/plano.json`.
 - **É escolha prudente, sem estudo direto.** Um [ensaio com corredores iniciantes](https://doi.org/10.1136/bjsports-2012-091397) (R) não viu menos lesões com um preparo de 4 semanas; por isso o preparo não é promessa de proteção, e o que segura o avanço é a dor. O limite de IMC 40 também é nosso.

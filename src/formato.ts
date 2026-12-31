@@ -16,6 +16,7 @@ const formatar = (data: string, opcoes: Intl.DateTimeFormatOptions) =>
 const maiuscula = (texto: string) => texto[0].toUpperCase() + texto.slice(1);
 
 export const diaPorExtenso = (data: string) => formatar(data, { weekday: 'long', day: 'numeric', month: 'long' });
+export const diaEMes = (data: string) => formatar(data, { day: 'numeric', month: 'long' });
 export const diaCurto = (data: string) => maiuscula(formatar(data, { weekday: 'short' }).slice(0, 3));
 export const diaCurtoComMes = (data: string) => formatar(data, { day: 'numeric', month: 'short' }).replace('.', '');
 export const mesPorExtenso = (mes: string) => maiuscula(formatar(`${mes}-01`, { month: 'long', year: 'numeric' }));

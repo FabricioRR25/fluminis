@@ -182,8 +182,9 @@ export function semanaDaCorda(plano, progresso, data, hoje = data) {
 /**
  * Onde a pessoa está no caminho gradual até a corda: `preparo` (só caminhada) ou `entrada` (2 dias de pulos curtos).
  * A etapa seguinte depende do que foi feito e de 4 semanas sem dor, nunca só da data. Nulo para quem não está nesse caminho.
+ * `previsao` é a segunda em que a etapa seguinte pode começar.
  */
-export function entradaNaCorda(padrao, progresso, hoje) {
+export function entradaNaCorda(padrao, progresso, hoje, prever = true) {
   const { etapa, desde } = proprioDoDia(progresso, hoje)?.corda ?? {};
   if (etapa !== 'preparo' && etapa !== 'entrada') return null;
   const { semanasDePreparo, caminhadaMinima, semanasParaCompletar } = padrao.corda.entrada;
@@ -195,7 +196,27 @@ export function entradaNaCorda(padrao, progresso, hoje) {
   // Nas últimas 4 semanas, 3 precisam ter chegado ao mínimo: quem parou de andar não começa a pular.
   const andou = etapa !== 'preparo' || [0, 7, 14, 21].filter((n) => noPeriodo(progresso.caminhadas, somarDias(hoje, -n - 6), somarDias(hoje, -n))
     .reduce((soma, c) => soma + c.minutos, 0) >= caminhadaMinima).length >= 3;
-  return { etapa, semanas, total, semDor, andou, caminhadaMinima, marcada, pronto: !marcada && semanas >= total && semDor && andou };
+  const estado = { etapa, semanas, total, semDor, andou, caminhadaMinima, marcada, pronto: !marcada && semanas >= total && semDor && andou };
+  return prever ? { ...estado, previsao: marcada ?? segundaDaSemana(somarDias(liberaEm(padrao, progresso, hoje, estado, desde), 7)) } : estado;
+}
+
+/** O primeiro dia em que a etapa seguinte pode ser liberada, se de `hoje` em diante o plano for seguido e não houver dor. */
+function liberaEm(padrao, progresso, hoje, { etapa, total, caminhadaMinima }, desde) {
+  const ultimaDor = comDor(progresso).map((r) => r.data).filter((d) => d <= hoje).sort().at(-1);
+  const semDor = ultimaDor ? somarDias(ultimaDor, 28) : hoje;
+  const maior = (...datas) => datas.sort().at(-1);
+  if (etapa === 'preparo') {
+    const porDia = Math.ceil(caminhadaMinima / 7);
+    const andando = { ...progresso, caminhadas: [...(progresso.caminhadas ?? []),
+      ...Array.from({ length: 28 + diasEntre(hoje, maior(hoje, semDor, somarDias(desde, total * 7))) }, (_, i) => ({ data: somarDias(hoje, i + 1), minutos: porDia }))] };
+    let dia = maior(hoje, semDor, somarDias(desde, total * 7));
+    while (!entradaNaCorda(padrao, andando, dia, false).andou) dia = somarDias(dia, 1);
+    return dia;
+  }
+  const plano = planoDoDia(padrao, progresso, hoje);
+  let dia = hoje;
+  while (semanaDaCorda(plano, progresso, dia, hoje) - 1 < total) dia = somarDias(segundaDaSemana(dia), 7);
+  return maior(dia, semDor);
 }
 
 export const idFeito = (data, tipo) => `feito-${data}-${tipo}`;

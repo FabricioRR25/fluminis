@@ -40,7 +40,7 @@ export function Hoje({ dados }: { dados: Dados }) {
           <DiaBotao key={d} dados={dados} data={d} topo="dia" escolhido={d === data} aoEscolher={(x) => setEscolha({ em: hoje, data: x })} />
         ))}
       </div>
-      {data === hoje && <EntradaCorda dados={dados} soPronto />}
+      {data === hoje && <EntradaCorda dados={dados} resumo />}
       <DiaDetalhe dados={dados} data={data} />
       {dados.lembrarCopia && (
         <p className="aviso">Faz mais de uma semana que seus dados não têm uma cópia nova. <a href="#conta/copia">Exportar agora</a></p>
