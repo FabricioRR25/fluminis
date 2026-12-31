@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
-import type { ReactNode } from 'react';
+import type { CSSProperties, ReactNode } from 'react';
+import { useArraste } from './arraste';
 import { Descanso } from './telas/Descanso';
 import { Cronometro } from './telas/Cronometro';
 import { Hoje } from './telas/Hoje';
@@ -17,28 +18,50 @@ const ABAS: { id: string; nome: string; Tela: (p: { dados: Dados }) => ReactNode
   { id: 'ajustes', nome: 'Ajustes', Tela: Ajustes, icone: 'M4 7h9M17 7h3M4 17h3M11 17h9M15 5v4M9 15v4' },
 ];
 
+const IDS = ABAS.map((a) => a.id);
+
 const abaDoEndereco = () => ABAS.find((a) => `#${a.id}` === location.hash) ?? ABAS[0];
 
 export function App() {
   const [aba, setAba] = useState(abaDoEndereco);
   const { dados, erro } = useDados();
+  const indice = ABAS.indexOf(aba);
+  const { area, pista, vizinha } = useArraste(IDS, indice, (novo) => {
+    history.pushState(null, '', `#${IDS[novo]}`);
+    setAba(ABAS[novo]);
+    window.scrollTo(0, 0);
+  });
 
   useEffect(() => {
     const trocar = () => {
       setAba(abaDoEndereco());
       window.scrollTo(0, 0);
     };
+    // popstate cobre o botão voltar depois de um arraste, que não muda o endereço por link.
     window.addEventListener('hashchange', trocar);
-    return () => window.removeEventListener('hashchange', trocar);
+    window.addEventListener('popstate', trocar);
+    return () => {
+      window.removeEventListener('hashchange', trocar);
+      window.removeEventListener('popstate', trocar);
+    };
   }, []);
 
   useEffect(() => {
     document.title = `${aba.nome} | Treino 2027`;
   }, [aba]);
 
+  const pronto = dados !== null || erro !== null;
+  useEffect(() => {
+    const abertura = document.getElementById('abertura');
+    if (!pronto || !abertura) return;
+    abertura.classList.add('saindo');
+    // A tela já responde ao toque enquanto a abertura some.
+    setTimeout(() => abertura.remove(), 350);
+  }, [pronto]);
+
   return (
     <div className="app">
-      <nav className="abas" aria-label="Telas">
+      <nav className="abas" aria-label="Telas" style={{ '--aba': indice } as CSSProperties}>
         <p className="marca">Treino 2027</p>
         {ABAS.map((a) => (
           <a key={a.id} href={`#${a.id}`} aria-current={a === aba ? 'page' : undefined}>
@@ -47,11 +70,21 @@ export function App() {
           </a>
         ))}
       </nav>
-      <main>
+      <main ref={area}>
         {erro && <p className="erro" role="alert">{erro}</p>}
-        {/* Em Ajustes, a seção da conta já mostra o estado. */}
-        {dados?.conta.email && aba.id !== 'ajustes' && <p className="sincronia">{textoDaSincronizacao(dados.conta)}</p>}
-        {dados && <aba.Tela dados={dados} />}
+        <div className="pista" ref={pista}>
+          {dados && ABAS.map((a, i) => (a === aba || i === vizinha) && (
+            <div
+              key={a.id} className="pagina" inert={a !== aba}
+              // Ao lado da atual e na altura em que a tela está rolada, para aparecer pelo começo.
+              style={a === aba ? undefined : { position: 'absolute', top: window.scrollY, left: `calc(${Math.sign(i - indice)} * (100% + 24px))` }}
+            >
+              {/* Em Ajustes, a seção da conta já mostra o estado. */}
+              {dados.conta.email && a.id !== 'ajustes' && <p className="sincronia">{textoDaSincronizacao(dados.conta)}</p>}
+              <a.Tela dados={dados} />
+            </div>
+          ))}
+        </div>
       </main>
       {dados && <Descanso dados={dados} />}
       {dados && <Cronometro dados={dados} />}

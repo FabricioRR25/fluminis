@@ -1,11 +1,15 @@
 import { useState } from 'react';
+import type { ReactNode } from 'react';
 import { PREPARO_S } from '../../nucleo/regras.mjs';
 import type { FaseCorda } from '../plano';
 import type { Dados } from '../estado';
 import { prepararSom } from '../sinal';
+import { CartaoCorda } from './SequenciaCorda';
 
-/** Abre o cronômetro e mostra as sessões do dia. */
-export function RegistroCorda({ dados, data, fase, pode, comDor }: { dados: Dados; data: string; fase: FaseCorda; pode: boolean; comDor: boolean }) {
+/** O cartão da corda, com o cronômetro e as sessões do dia. */
+export function RegistroCorda({ titulo, dados, data, fase, pode, comDor, children }: {
+  titulo: string; dados: Dados; data: string; fase: FaseCorda; pode: boolean; comDor: boolean; children?: ReactNode;
+}) {
   const [minimo, maximo] = fase.repeticoes;
   const [escolhidas, setEscolhidas] = useState(minimo);
   // Com dor registrada, não se oferece mais do que o mínimo da fase.
@@ -23,7 +27,7 @@ export function RegistroCorda({ dados, data, fase, pode, comDor }: { dados: Dado
   };
 
   return (
-    <section className="bloco corda">
+    <CartaoCorda titulo={titulo} fase={fase} comDor={comDor}>
       {sessoes.map((s) => (
         <div className="linha" key={s.id}>
           <i className="completo" aria-hidden="true">✓</i>
@@ -45,6 +49,7 @@ export function RegistroCorda({ dados, data, fase, pode, comDor }: { dados: Dado
         {!pode ? 'Testar o cronômetro' : sessoes.length ? 'Fazer outra sessão' : 'Começar a pular'}
       </button>
       {!pode && <p>O teste funciona igual, mas não é salvo.</p>}
-    </section>
+      {children}
+    </CartaoCorda>
   );
 }

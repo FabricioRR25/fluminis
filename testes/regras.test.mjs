@@ -592,3 +592,33 @@ test('sincronizar: perfil vazio não vai; preenchido vai uma vez', () => {
   assert.deepEqual(R.novidades(cheio, semNada()), [{ colecao: 'perfil', dados: cheio.perfil }]);
   assert.deepEqual(R.novidades(cheio, cheio), []);
 });
+
+test('histórico junta o que foi feito em cada dia, do mais novo para o mais antigo', () => {
+  const p = {
+    ...vazio(),
+    treinos: [
+      { ...treino('2027-01-04', 'leg-press', 80, [12, 12]), dor: { local: 'joelho', nivel: 2 } },
+      { id: 'so-dor', data: '2027-01-06', treino: 'B', series: [], dor: { local: 'ombro', nivel: 1 }, atualizadoEm: em },
+      treino('2027-01-08', 'leg-press', 80, [12], { excluido: true }),
+    ],
+    feitos: [
+      { id: 'f1', data: '2027-01-04', tipo: 'academia', treino: 'A', exercicios: ['leg-press', 'prancha'], atualizadoEm: em },
+      { id: 'f2', data: '2027-01-07', tipo: 'corda', atualizadoEm: em },
+    ],
+    cordas: [
+      { id: 'c1', data: '2027-01-04', repeticoes: 3, pularS: 20, descansarS: 40, atualizadoEm: em },
+      { id: 'c2', data: '2027-01-04', repeticoes: 2, pularS: 30, descansarS: 30, atualizadoEm: em },
+      { id: 'c3', data: '2027-01-20', repeticoes: 2, pularS: 30, descansarS: 30, atualizadoEm: em },
+    ],
+    caminhadas: [{ id: 'w1', data: '2027-01-05', minutos: 20, atualizadoEm: em }],
+  };
+  assert.deepEqual(R.historico(p, '2027-01-10'), [
+    { data: '2027-01-07', itens: [{ tipo: 'corda', intervalos: 0, segundos: 0 }] },
+    { data: '2027-01-05', itens: [{ tipo: 'caminhada', minutos: 20 }] },
+    { data: '2027-01-04', itens: [
+      { tipo: 'academia', treino: 'A', exercicios: 2, series: 2 },
+      { tipo: 'corda', intervalos: 5, segundos: 120 },
+    ] },
+  ]);
+  assert.deepEqual(R.historico(vazio(), '2027-01-10'), []);
+});

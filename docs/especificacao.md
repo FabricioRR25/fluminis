@@ -127,4 +127,12 @@ Alternativas descartadas: só arquivo no aparelho (PC e celular ficariam diferen
 | Perda acima de 1 kg por semana depois da semana 4 | Sugerir conversa com médico ou nutricionista |
 
 ## Visual
-Legível a um braço de distância: números grandes, contraste alto, tema claro e escuro, alvos de toque de pelo menos 48 px. Usável com uma mão em telas a partir de 360 px. No PC, aproveita a largura: treino e guia lado a lado, gráficos maiores.
+Legível a um braço de distância: números grandes, contraste alto, alvos de toque de pelo menos 48 px. Usável com uma mão em telas a partir de 360 px. No PC, aproveita a largura: treino e guia lado a lado, gráficos maiores.
+
+- **Cores:** fundo grafite, laranja para agir e para a corda, verde para o que foi feito. Sempre escuro, mesmo com o aparelho no tema claro. Títulos e números em Barlow Condensed e textos em Barlow, servidas pelo próprio site (`public/fontes/`, licença OFL)
+- **Abertura:** a corda gira em volta do nome e some assim que os dados chegam, sem espera artificial
+- **Dias em círculos:** o anel fecha conforme o que foi feito. Um dia perdido fica neutro, e não há contagem de dias seguidos
+- **Cronômetro de corda:** o anel é a corda e encurta com o tempo; a figura pula ou repousa. A cor da tela inteira muda a cada troca
+- **Histórico em Progresso:** os dias com atividade, do mais novo para o mais antigo, por `historico` em `nucleo/regras.mjs`
+- **Trocar de tela:** pelo menu ou arrastando para os lados (`src/arraste.ts`); a tela vizinha acompanha o dedo. Não vale na borda, no gráfico nem em campos
+- **Menos movimento:** com essa opção ligada no aparelho, as animações param

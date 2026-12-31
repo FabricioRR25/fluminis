@@ -1,4 +1,4 @@
-import type { ReactNode } from 'react';
+import type { CSSProperties, ReactNode } from 'react';
 import { atividadeDoDia, dorRecente, faseAcademia, faseCorda, podeMarcar, semanaDaCorda, situacaoDoDia } from '../../nucleo/regras.mjs';
 import { plano } from '../plano';
 import type { Atividade, Escolha, FaseAcademia, FaseCorda, Letra } from '../plano';
@@ -9,12 +9,12 @@ import { diaCurto, diaPorExtenso } from '../formato';
 import { Caminhada } from './Caminhada';
 import { ComoFazer } from './ComoFazer';
 import { Dor } from './Dor';
+import { Icone } from './Icone';
 import { RegistroCorda } from './RegistroCorda';
-import { Intervalos, SequenciaCorda } from './SequenciaCorda';
+import { SequenciaCorda } from './SequenciaCorda';
 import { Treino } from './Treino';
 
 const NOMES = { corda: 'Corda', caminhada: 'Caminhada', descanso: 'Descanso' };
-const SIGLAS = { corda: 'Corda', caminhada: 'Andar', descanso: 'Folga' };
 
 interface Situacao {
   atividade: Atividade | null;
@@ -48,11 +48,11 @@ export function DiaBotao({ dados, data, topo, escolhido, fraco, aoEscolher }: {
     >
       <span>{topo === 'dia' ? diaCurto(data) : Number(data.slice(8))}</span>
       {atividade && (
-        <strong className={atividade.tipo === 'academia' ? 'letra' : undefined}>
-          {atividade.tipo === 'academia' ? atividade.treino : SIGLAS[atividade.tipo]}
-        </strong>
+        <i className="circulo" style={{ '--parte': situacao === 'feito' ? 1 : feitos.length / Math.max(total, 1) } as CSSProperties}>
+          <b>{atividade.tipo === 'academia' ? atividade.treino : <Icone nome={atividade.tipo} />}</b>
+          {situacao === 'feito' && <small>✓</small>}
+        </i>
       )}
-      <small>{situacao === 'feito' ? '✓' : situacao === 'parte' ? `${feitos.length}/${total}` : ''}</small>
     </button>
   );
 }
@@ -105,16 +105,20 @@ export function DiaDetalhe({ dados, data }: { dados: Dados; data: string }) {
           {' '}Dor em um ponto fixo da canela, dor em repouso ou mancar: pare qualquer impacto e procure um profissional logo.
         </p>
       )}
-      <p className="andamento" role="status">
-        {pode && situacao === 'feito' && 'Tudo feito neste dia.'}
-        {pode && situacao === 'parte' && (feitos.length ? `${feitos.length} de ${total} exercícios feitos.` : 'Treino começado.')}
-        {pode && situacao === 'nada' && (atividade.tipo === 'academia' ? 'Registre as séries ou só marque o que você fez.' : atividade.tipo === 'corda' ? 'Use o cronômetro ou só marque quando fizer.' : 'Toque para marcar quando fizer.')}
-      </p>
+      {pode && atividade.tipo === 'academia' && (
+        <div className="andamento">
+          <p role="status">{situacao === 'feito' ? 'Tudo feito neste dia' : `${feitos.length} de ${total} exercícios feitos`}</p>
+          <progress max={total} value={feitos.length} aria-hidden="true" />
+        </div>
+      )}
+      {pode && atividade.tipo !== 'academia' && <p className="andamento" role="status">{situacao === 'feito' && 'Tudo feito neste dia'}</p>}
       {atividade.tipo === 'corda' && (
         <>
           {ritmoDaCorda}
+          <RegistroCorda key={data} titulo="Sessão de corda" dados={dados} data={data} fase={corda} pode={pode} comDor={recente !== null}>
+            {pode && !comSessao && marca('corda', <b>Fiz a sequência da corda</b>)}
+          </RegistroCorda>
           <SequenciaCorda fase={corda} />
-          <RegistroCorda key={data} dados={dados} data={data} fase={corda} pode={pode} comDor={recente !== null} />
         </>
       )}
       {cordaAntes && !recente && <CordaAntes dados={dados} data={data} semana={atividade.semana} fase={corda} pode={pode} ritmo={ritmoDaCorda} />}
@@ -127,9 +131,9 @@ export function DiaDetalhe({ dados, data }: { dados: Dados; data: string }) {
             pode={pode} feitos={feitos} porSeries={porSeries} marca={marca}
           />
         )
-        : pode && !comSessao && (
+        : pode && atividade.tipo === 'caminhada' && (
           <section className="bloco">
-            {marca(atividade.tipo, <b>{atividade.tipo === 'corda' ? 'Fiz a sequência da corda' : 'Fiz a caminhada'}</b>)}
+            {marca('caminhada', <b>Fiz a caminhada</b>)}
           </section>
         )}
       {pode && <Dor key={`${data}-${chaveDe(atividade)}`} dados={dados} data={data} atividade={atividade} atual={registroDaDor(dados.progresso, data, atividade).registro?.dor ?? null} />}
@@ -150,10 +154,7 @@ function CordaAntes({ dados, data, semana, fase, pode, ritmo }: {
   return (
     <>
       {ritmo}
-      <section className="bloco corda">
-        <h3>Corda antes do treino, {fase.antesDoTreino} vezes</h3>
-        <Intervalos fase={curta} />
-        <p>Marche no lugar por 2 min antes de pular. Se preferir, deixe a corda para depois do treino, mas faça só uma vez.</p>
+      <RegistroCorda key={data} titulo="Corda antes do treino" dados={dados} data={data} fase={curta} pode={pode} comDor={false}>
         {pode && !comSessao && (
           <label className="marca-feito">
             <input
@@ -163,8 +164,8 @@ function CordaAntes({ dados, data, semana, fase, pode, ritmo }: {
             <b>Fiz a corda</b>
           </label>
         )}
-      </section>
-      <RegistroCorda key={data} dados={dados} data={data} fase={curta} pode={pode} comDor={false} />
+        <p>Marche no lugar por 2 min antes de pular. Se preferir, deixe a corda para depois do treino, mas faça só uma vez.</p>
+      </RegistroCorda>
     </>
   );
 }

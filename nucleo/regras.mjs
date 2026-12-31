@@ -593,3 +593,34 @@ export function sinaisDaCorda({ repeticoes, pularS, descansarS }) {
   ]);
   return [...sinais, { s: repeticoes * ciclo, tipo: 'fim' }];
 }
+
+/** O que foi feito em cada dia, do mais novo para o mais antigo. Dias sem nada não aparecem. */
+export function historico(progresso, hoje) {
+  const colecoes = ['treinos', 'feitos', 'cordas', 'caminhadas'];
+  const [treinos, feitos, cordas, caminhadas] = colecoes.map((c) => ativos(progresso[c] ?? []).filter((r) => r.data <= hoje));
+  const datas = [...new Set([...treinos, ...feitos, ...cordas, ...caminhadas].map((r) => r.data))].sort().reverse();
+  const doDia = (lista, data) => lista.filter((r) => r.data === data);
+  const somar = (lista, valor) => lista.reduce((n, r) => n + valor(r), 0);
+
+  return datas.map((data) => {
+    const marcas = doDia(feitos, data);
+    const marcados = marcas.filter((f) => f.tipo === 'academia');
+    const letras = [...new Set([...doDia(treinos, data), ...marcados].map((r) => r.treino))].sort();
+    const academia = letras.map((treino) => {
+      const series = doDia(treinos, data).filter((t) => t.treino === treino).flatMap((t) => t.series);
+      const nomes = marcados.filter((f) => f.treino === treino).flatMap((f) => f.exercicios ?? []);
+      return { tipo: 'academia', treino, exercicios: new Set([...nomes, ...series.map((s) => s.exercicio)]).size, series: series.length };
+    }).filter((a) => a.exercicios > 0);
+    const pulos = doDia(cordas, data);
+    const passeios = doDia(caminhadas, data);
+    const houve = (tipo, lista) => lista.length > 0 || marcas.some((f) => f.tipo === tipo);
+    return {
+      data,
+      itens: [
+        ...academia,
+        ...(houve('corda', pulos) ? [{ tipo: 'corda', intervalos: somar(pulos, (c) => c.repeticoes), segundos: somar(pulos, (c) => c.repeticoes * c.pularS) }] : []),
+        ...(houve('caminhada', passeios) ? [{ tipo: 'caminhada', minutos: somar(passeios, (c) => c.minutos) }] : []),
+      ],
+    };
+  }).filter((d) => d.itens.length > 0);
+}

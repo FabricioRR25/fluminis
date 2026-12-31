@@ -90,7 +90,7 @@ export function Treino({ aquecimento, dados, data, letra, semana, fase, pode, fe
                         : `Se o próximo peso passar disso, chegue antes a ${sugestao.repsComSobra} repetições em todas as séries.`}
                     </p>
                   )}
-                  {minhas.length > 0 && (
+                  {(pode || minhas.length > 0) && (
                     <ul className="registradas" aria-label={`Séries de ${e.nome}`}>
                       {minhas.map(({ serie, indice }, i) => (
                         <li key={indice}>
@@ -101,6 +101,10 @@ export function Treino({ aquecimento, dados, data, letra, semana, fase, pode, fe
                             {descrever(serie)}
                           </button>
                         </li>
+                      ))}
+                      {/* Lugares das séries que faltam; a contagem já está no botão de registrar. */}
+                      {!feitos.includes(e.id) && Array.from({ length: Math.max(0, alvo - minhas.length) }, (_, i) => (
+                        <li key={`falta-${i}`} className="falta" aria-hidden="true">{minhas.length + i + 1}</li>
                       ))}
                     </ul>
                   )}

@@ -6,6 +6,7 @@ import { casas, diaCurtoComMes, diaPorExtenso, mesPorExtenso, numero } from '../
 import { plano } from '../plano';
 import { Grafico } from './Grafico';
 import type { Ponto } from './Grafico';
+import { Historico } from './Historico';
 import { Medida } from './Medida';
 
 interface Reta { kgPorSemana: number; de: { data: string; kg: number }; ate: { data: string; kg: number } }
@@ -31,6 +32,7 @@ export function Progresso({ dados }: { dados: Dados }) {
       {comecou && resumo.alertas.map((a) => <p key={a} className="aviso">{a.replace(/\d{4}-\d{2}-\d{2}/, (d) => diaPorExtenso(d))}</p>)}
       <div className="paineis">
         {comecou && <Semana resumo={resumo} />}
+        {comecou && <Historico dados={dados} />}
         <Peso dados={dados} />
         <Cintura dados={dados} />
         <Cargas dados={dados} cargas={comecou ? resumo.cargas : []} />

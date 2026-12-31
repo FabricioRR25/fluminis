@@ -1,11 +1,12 @@
 import { useEffect, useRef, useState } from 'react';
-import { atividadeDoDia, momentoDaCorda, podeMarcar, sinaisDaCorda } from '../../nucleo/regras.mjs';
+import { atividadeDoDia, momentoDaCorda, podeMarcar, PREPARO_S, sinaisDaCorda } from '../../nucleo/regras.mjs';
 import { plano } from '../plano';
 import type { Atividade } from '../plano';
 import type { Dados, SessaoCorda } from '../estado';
 import { diaPorExtenso, minutosESegundos } from '../formato';
 import { agendarSinais, calar, prepararSom, somLigado, vibrar } from '../sinal';
 import type { Sinal } from '../sinal';
+import { AnelDeCorda, Pulador } from './Pulador';
 
 const TITULOS = { preparar: 'Prepare-se', pular: 'Pule', descansar: 'Descanse', fim: 'Sessão completa' };
 type Etapa = keyof typeof TITULOS;
@@ -25,6 +26,7 @@ function Sessao({ dados, sessao }: { dados: Dados; sessao: SessaoCorda }) {
   const momento = momentoDaCorda(sessao, ((pausadoEm ?? Math.max(agora, inicio - 5_000)) - inicio) / 1000);
   const etapa = momento.etapa as Etapa;
   const acabou = encerrada || etapa === 'fim';
+  const duracaoS = etapa === 'pular' ? sessao.pularS : etapa === 'descansar' ? sessao.descansarS : PREPARO_S;
 
   useEffect(() => {
     if (!janela.current?.open) janela.current?.showModal();
@@ -69,10 +71,21 @@ function Sessao({ dados, sessao }: { dados: Dados; sessao: SessaoCorda }) {
         ? <Fim dados={dados} sessao={sessao} feitos={momento.feitos} aoVoltar={etapa === 'fim' ? null : () => definirCorda({ ...sessao, encerrada: false })} />
         : (
           <>
-            <p className="contagem">Intervalo {momento.intervalo} de {sessao.repeticoes}</p>
-            <div>
+            <div className="contagem">
+              <p>Intervalo {momento.intervalo} de {sessao.repeticoes}</p>
+              <div className="contas" aria-hidden="true">
+                {Array.from({ length: sessao.repeticoes }, (_, i) => (
+                  <i key={i} className={i < momento.feitos ? 'cheia' : i === momento.intervalo - 1 ? 'atual' : undefined} />
+                ))}
+              </div>
+            </div>
+            <div className="palco">
               <h2 role="status">{pausada ? 'Pausado' : TITULOS[etapa]}</h2>
-              <p className="tempo" role="timer">{minutosESegundos(Math.ceil(momento.faltaS))}</p>
+              <div className="mostrador">
+                <AnelDeCorda key={etapa} fracao={momento.faltaS / duracaoS} />
+                <Pulador estado={pausada || etapa === 'descansar' ? 'descansando' : etapa === 'pular' ? 'pulando' : ''} />
+                <p className="tempo" role="timer">{minutosESegundos(Math.ceil(momento.faltaS))}</p>
+              </div>
               <p>{pausada ? PARADO[etapa] : etapa === 'descansar' && momento.intervalo === sessao.repeticoes ? 'Último descanso' : `Depois: ${etapa === 'pular' ? 'descansar' : 'pular'}`}</p>
               <p>Faltam {minutosESegundos(Math.ceil(momento.restanteS))} no total</p>
             </div>
