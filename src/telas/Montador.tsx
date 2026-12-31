@@ -81,6 +81,7 @@ export function Montador({ dados, aoTerminar, aoCancelar }: { dados: Dados; aoTe
       <div className="montador">
         <div className={`slide ${sentido}`}>
           <p>São perguntas rápidas, começando pelas de saúde. Dá para voltar quando quiser.</p>
+          {dados.conta.planoOriginal && <Original dados={dados} aoTerminar={aoTerminar} />}
           <div className="caminho">
             <button type="button" className="botao" onClick={() => comecar(false)}>Montar um treino para mim</button>
             <p>Sai de regras baseadas em pesquisas, sem inteligência artificial. Não substitui a avaliação de um profissional.</p>
@@ -97,7 +98,6 @@ export function Montador({ dados, aoTerminar, aoCancelar }: { dados: Dados; aoTe
           )}
           <p>A altura e o peso vêm do que você já informou: {numero(corpoDe(dados).alturaCm)} cm e {numero(corpoDe(dados).pesoKg)} kg.{aoCancelar && ' Se o peso mudou, registre em Progresso antes de começar.'}</p>
           <p>As respostas de saúde não são guardadas nem enviadas. Só o treino pronto é salvo.</p>
-          {dados.conta.planoOriginal && <Original dados={dados} aoTerminar={aoTerminar} />}
           {aoCancelar && <button type="button" className="texto" onClick={aoCancelar}>Cancelar</button>}
         </div>
       </div>
@@ -210,7 +210,7 @@ function Original({ dados, aoTerminar }: { dados: Dados; aoTerminar?: (data: str
   const [data] = inicios(dados);
   const usar = useSalvarTreino(dados, aoTerminar);
   return (
-    <details>
+    <details className="caminho-original">
       <summary>Usar o meu plano original</summary>
       <p>
         É o plano de academia em 3 dias, com corda em 4. Ele não considera dor, idade nem peso: use só se tem liberação para treinar.

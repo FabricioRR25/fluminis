@@ -175,7 +175,7 @@ export interface Conta {
   configurada: boolean;
   /** E-mail de quem entrou; `null` fora da conta. */
   email: string | null;
-  /** Conta marcada no banco para poder escolher o plano original. */
+  /** Conta que pode escolher o plano original: a dona do site ou a marcada no banco para isso. */
   planoOriginal: boolean;
   /** Conta marcada no banco para ler as mensagens do site. */
   dono: boolean;
@@ -321,7 +321,7 @@ export function useConta(pendentes: number, aoAtualizar: (mudou: { recebeu: bool
   return {
     configurada: nuvem !== null,
     email: sessao?.email ?? null,
-    planoOriginal: sessao?.planoOriginal === true,
+    planoOriginal: sessao?.planoOriginal === true || sessao?.dono === true,
     dono: sessao?.dono === true,
     caixa,
     situacao: sessao?.encerrada ? 'encerrada' : situacao,
