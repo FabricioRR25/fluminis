@@ -10,7 +10,7 @@ Perguntas com botões que terminam em um plano próprio. Usa regras fixas, sem I
 3. **Exercícios.** Cada treino pede movimentos (joelho, quadril, empurrar, puxar, centro do corpo). Entra o exercício permitido menos usado na semana; o evitado é trocado por outro do mesmo movimento.
 4. **Aeróbico.** Corda só sem dor, sem restrição, antes dos 65 e com IMC abaixo de 30, pelo topo da faixa de peso. Nos outros casos, caminhada.
 
-As respostas não são gravadas nem enviadas. Só o plano é salvo.
+As respostas não são gravadas nem enviadas. Só o plano é salvo, com a lista de exercícios permitidos para trocas, sem dizer por que algum ficou fora.
 
 ## Em que cada regra se apoia
 Pesquisa de dezembro de 2026. **T**: trechos do texto completo consultados. **R**: só o resumo.

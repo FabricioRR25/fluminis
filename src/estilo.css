@@ -530,3 +530,10 @@ summary { min-height: 3rem; line-height: 3rem; color: var(--acao); font-weight: 
 .quadro dt { color: var(--apoio); }
 .quadro dt::first-letter { text-transform: uppercase; }
 .quadro dd { margin: 0; }
+
+/* Troca de exercício */
+.troca-feita { font-weight: 600; }
+.troca-feita:empty { display: none; }
+.troca { display: grid; gap: .75rem; padding-top: .75rem; border-top: 1px solid var(--linha); }
+.troca .linha > button:not(.miniatura) { flex: 1; min-width: 0; }
+.troca .opcoes .miniatura { min-height: 0; padding: 0; border: 0; color: var(--acao); text-align: center; }

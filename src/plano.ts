@@ -1,5 +1,5 @@
 import dados from '../dados/plano.json';
-import { planoDoDia } from '../nucleo/regras.mjs';
+import { comoProprio, planoDoDia } from '../nucleo/regras.mjs';
 import type { Progresso } from './banco';
 
 export type Bloco = 'principal' | 'dupla' | 'final';
@@ -76,12 +76,11 @@ export interface PlanoProprio {
   semana: Record<string, Escolha & { aquecerComCorda?: true }>;
   treinos: Partial<Record<Letra, { id: string; bloco: Bloco }[]>>;
   fases?: FaseAcademia[];
+  /** Do montador: o que pode entrar em uma troca. Ausente, o catálogo todo. Não diz o motivo de um exercício ficar fora. */
+  permitidos?: string[];
   /** Só nos planos sem corda. */
   caminhada?: FaseCaminhada[];
 }
 
 /** O plano padrão como plano próprio, para quem escolhe ficar com ele. */
-export const padraoComoProprio = (): PlanoProprio => ({
-  semana: planoPadrao.semana,
-  treinos: Object.fromEntries(Object.entries(planoPadrao.academia.treinos).map(([letra, lista]) => [letra, lista.map(({ id, bloco }) => ({ id, bloco }))])),
-});
+export const padraoComoProprio = () => comoProprio(planoPadrao) as PlanoProprio;

@@ -71,17 +71,20 @@ function emSemanas(etapas, semana) {
   });
 }
 
-function montarTreinos(m, conhecidos, r, s, dias) {
+/** O que a pessoa pode fazer com o que tem e sem o que foi evitado. */
+function permitidosPara(m, catalogo, s) {
   const evitados = new Set([
     ...s.dores, s.comecando && 'comecando', s.idoso && 'idoso', s.semImpacto && 'semImpacto',
   ].filter(Boolean).flatMap((motivo) => m.evitar[motivo]));
-  const permitido = (id) => !evitados.has(id)
-    && (s.equipamento === null || conhecidos.get(id).casa?.every((item) => s.equipamento.includes(item)));
+  return catalogo.filter((e) => !evitados.has(e.id) && (s.equipamento === null || e.casa?.every((item) => s.equipamento.includes(item)))).map((e) => e.id);
+}
+
+function montarTreinos(m, permitidos, r, s, dias) {
   const usos = new Map();
   const blocoDe = new Map();
   /** O exercício menos usado na semana para o movimento; no empate, o primeiro da lista. */
   const escolher = (padrao, bloco, treino) => m.padroes[r.local][padrao]
-    .map((grupo) => grupo.find(permitido))
+    .map((grupo) => grupo.find((id) => permitidos.includes(id)))
     // A sugestão de carga é por exercício: ele fica no mesmo bloco em todos os treinos.
     .filter((id) => id && !treino.some((e) => e.id === id) && (blocoDe.get(id) ?? bloco) === bloco)
     .sort((a, b) => (usos.get(a) ?? 0) - (usos.get(b) ?? 0))[0];
@@ -116,16 +119,17 @@ export function montar(m, catalogo, respostas, { alturaCm, semana }) {
   const objetivo = s.pesoBaixo && r.objetivo === 'emagrecer' ? 'saude' : r.objetivo;
   const corda = s.podeCorda && r.corda === 'sim';
 
-  const treinos = montarTreinos(m, conhecidos, r, s, dias);
+  const permitidos = permitidosPara(m, catalogo, s);
+  const treinos = montarTreinos(m, permitidos, r, s, dias);
   const usados = [...new Set(Object.values(treinos).flat().map((e) => e.id))];
-  // Sem carga para ajustar, a faixa de repetições precisa ser mais larga.
-  const semCarga = usados.filter((id) => conhecidos.get(id).cargaOpcional && conhecidos.get(id).medida !== 'segundos');
+  // Sem carga para ajustar, a faixa de repetições precisa ser mais larga. Vale também para o que pode entrar em uma troca.
+  const semCarga = permitidos.filter((id) => conhecidos.get(id).cargaOpcional && conhecidos.get(id).medida !== 'segundos');
   const etapas = s.leve ? [['inicioLeve', m.semanasLeves], ['moderado']]
     : s.comecando ? [['adaptacao', m.semanasDeAdaptacao], [objetivo]] : [[objetivo]];
   const fases = emSemanas(etapas.map(([id, semanas]) => {
     const { excecoes = {}, ...fase } = m.fases[id];
     const minhas = Object.fromEntries([
-      ...Object.entries(excecoes).filter(([e]) => usados.includes(e)), ...semCarga.map((e) => [e, m.repsSemCarga]),
+      ...Object.entries(excecoes).filter(([e]) => permitidos.includes(e)), ...semCarga.map((e) => [e, m.repsSemCarga]),
     ]);
     return { ...fase, semanas, ...(Object.keys(minhas).length && { excecoes: minhas }) };
   }), inicio);
@@ -151,7 +155,7 @@ export function montar(m, catalogo, respostas, { alturaCm, semana }) {
   return {
     plano: {
       semana: Object.fromEntries(m.semanas[corda ? 'comCorda' : 'semCorda'][dias].map((d, i) => [DIAS[i], dia(d)])),
-      treinos, fases, ...(!corda && { caminhada: emSemanas(caminhada, inicio) }),
+      treinos, permitidos, fases, ...(!corda && { caminhada: emSemanas(caminhada, inicio) }),
     },
     avisos,
   };

@@ -55,12 +55,20 @@ const noPeriodo = (lista, de, ate) => ativos(lista).filter((r) => r.data >= de &
 /** Tudo o que um plano pode usar: os exercícios do plano padrão e os que só entram em planos próprios. */
 export const catalogo = (padrao) => [...exercicios(padrao), ...(padrao.catalogo ?? [])];
 
+const proprioDoDia = (progresso, data) => ativos(progresso.planos ?? []).filter((p) => p.data <= data).sort(porData).at(-1);
+
+/** O plano padrão no formato de plano próprio. */
+export const comoProprio = (padrao) => ({
+  semana: padrao.semana,
+  treinos: Object.fromEntries(Object.entries(padrao.academia.treinos).map(([letra, lista]) => [letra, lista.map(({ id, bloco }) => ({ id, bloco }))])),
+});
+
 /**
  * O plano que vale no dia: o próprio mais recente até ele ou, sem nenhum, o padrão. Trocar de plano não muda os dias
  * anteriores. O próprio guarda só o que difere; nomes, corda e textos vêm do padrão.
  */
 export function planoDoDia(padrao, progresso, data) {
-  const proprio = ativos(progresso.planos ?? []).filter((p) => p.data <= data).sort(porData).at(-1);
+  const proprio = proprioDoDia(progresso, data);
   if (!proprio) return padrao;
   const porId = new Map(catalogo(padrao).map((e) => [e.id, e]));
   const treinos = Object.fromEntries(Object.entries(proprio.treinos)
@@ -75,6 +83,40 @@ const diasDeCorda = (plano) => Object.values(plano.semana).filter((d) => d.tipo 
 /** Meta de caminhada em minutos por semana: a do plano próprio ou, nos planos com corda, a que acompanha a fase dela. */
 export const metaDeCaminhada = (plano, semana, semanaCorda) =>
   (plano.caminhada.fases ? naFase(plano.caminhada.fases, semana)?.minutos ?? 0 : faseCorda(plano, semanaCorda).caminhadaMin);
+
+/** O que pode entrar no lugar de um exercício: o mesmo movimento, fora deste treino e entre os permitidos do plano. */
+function opcoesNoPlano(padrao, proprio, letra, id) {
+  const treino = proprio.treinos[letra] ?? [];
+  const atual = treino.find((e) => e.id === id);
+  if (!atual) return [];
+  const todos = catalogo(padrao);
+  const { movimento } = todos.find((e) => e.id === id);
+  const blocoDe = new Map(Object.values(proprio.treinos).flat().map((e) => [e.id, e.bloco]));
+  return todos.filter((e) => e.movimento === movimento && !treino.some((t) => t.id === e.id)
+    && (!proprio.permitidos || proprio.permitidos.includes(e.id))
+    && (blocoDe.get(e.id) ?? atual.bloco) === atual.bloco);
+}
+
+export const opcoesDeTroca = (padrao, progresso, data, letra, id) =>
+  opcoesNoPlano(padrao, proprioDoDia(progresso, data) ?? comoProprio(padrao), letra, id);
+
+/**
+ * Os registros que mudam ao trocar um exercício de um treino. `soNoDia`: no dia seguinte o plano volta a ser o de antes.
+ * Sem isso, a troca vale também nos planos já marcados para depois, quando couber neles.
+ */
+export function trocarExercicio(padrao, progresso, data, letra, de, para, soNoDia, agora) {
+  const antes = proprioDoDia(progresso, data) ?? comoProprio(padrao);
+  const cabe = (p) => opcoesNoPlano(padrao, p, letra, de).some((e) => e.id === para);
+  if (!cabe(antes)) return [];
+  const trocado = (p) => ({
+    ...p, atualizadoEm: agora, treinos: { ...p.treinos, [letra]: p.treinos[letra].map((e) => (e.id === de ? { ...e, id: para } : e)) },
+  });
+  const em = (p, dia) => ({ ...p, id: p.data === dia ? p.id : `plano-${dia}`, data: dia, atualizadoEm: agora });
+  const depois = ativos(progresso.planos ?? []).filter((p) => p.data > data);
+  const seguinte = somarDias(data, 1);
+  if (soNoDia) return [em(trocado(antes), data), ...(depois.some((p) => p.data === seguinte) ? [] : [em(antes, seguinte)])];
+  return [em(trocado(antes), data), ...depois.filter(cabe).map(trocado)];
+}
 
 /** Quem já tem plano próprio ou qualquer treino registrado não passa pelo montador ao entrar. */
 export const jaEscolheuPlano = (progresso) =>
@@ -558,7 +600,7 @@ export function novidades(junto, base) {
 const BLOCOS = ['principal', 'dupla', 'final'];
 
 /** O problema de um plano próprio, ou `true`. */
-function conferirPlano({ semana, treinos, fases, caminhada }, conhecidos) {
+function conferirPlano({ semana, treinos, fases, caminhada, permitidos }, conhecidos) {
   const letras = Object.keys(treinos ?? {});
   if (!letras.length || !letras.every((l) => LETRAS.includes(l))) return 'treinos precisam ser de A a E';
   const blocoDe = new Map();
@@ -574,6 +616,7 @@ function conferirPlano({ semana, treinos, fases, caminhada }, conhecidos) {
   }
   const diaCerto = (d) => (d?.tipo === 'academia' ? letras.includes(d.treino) : ['corda', 'caminhada', 'descanso'].includes(d?.tipo));
   if (!DIAS.every((dia) => diaCerto(semana?.[dia]))) return 'semana precisa dos sete dias, com treinos do plano';
+  if (permitidos !== undefined && !(Array.isArray(permitidos) && permitidos.every((id) => conhecidos.has(id)))) return 'permitidos precisam ser do catálogo';
   const positivo = (n) => Number.isInteger(n) && n > 0;
   // Sem buraco entre as fases e sem fim: toda semana precisa de uma.
   const seguidas = (lista) => Array.isArray(lista) && lista.length > 0 && lista.at(-1)?.ateSemana === null

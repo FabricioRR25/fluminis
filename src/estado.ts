@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useState } from 'react';
 import { precisaDeCopia } from '../nucleo/regras.mjs';
-import { alternar, aoMudarEmOutraAba, apagar, apagarSerie, carregar, contarPendentes, gravarCaminhada, gravarCorda, gravarDor, gravarMedida, gravarPlano, gravarSerie, importar, salvarPerfil } from './banco';
+import { alternar, aoMudarEmOutraAba, apagar, apagarSerie, carregar, contarPendentes, gravarCaminhada, gravarCorda, gravarDor, gravarMedida, gravarPlano, gravarSerie, gravarTroca, importar, salvarPerfil } from './banco';
 import type { Dor, Intervalos, Perfil, Progresso, Serie } from './banco';
 import { useConta } from './conta';
 import type { Conta } from './conta';
@@ -88,6 +88,7 @@ export interface Dados {
   trocas: Record<string, Escolha>;
   trocar: (data: string, escolha: Escolha) => void;
   salvarPlano: (data: string, plano: PlanoProprio) => Promise<boolean>;
+  trocarExercicio: (data: string, letra: Letra, de: string, para: string, soNoDia: boolean) => Promise<boolean>;
   salvarPerfil: (perfil: Omit<Perfil, 'atualizadoEm'>) => Promise<boolean>;
   exportar: () => Promise<boolean>;
   importar: (arquivo: Progresso) => Promise<string[]>;
@@ -166,6 +167,7 @@ export function useDados() {
     trocas,
     trocar: (data, escolha) => definirTrocas({ ...trocas, [data]: escolha }),
     salvarPlano: (data, plano) => gravar(() => gravarPlano(data, plano)),
+    trocarExercicio: (data, letra, de, para, soNoDia) => gravar(() => gravarTroca(data, letra, de, para, soNoDia)),
     salvarPerfil: (perfil) => gravar(() => salvarPerfil(perfil)),
     exportar: async () => {
       try {

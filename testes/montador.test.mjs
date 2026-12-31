@@ -88,6 +88,30 @@ test('dor, idade, peso e falta de prática tiram os exercícios da lista de evit
   for (const id of [...Object.values(m.evitar).flat(), ...Object.values(m.padroes).flatMap((p) => Object.values(p).flat(2))]) assert.ok(porId.has(id), id);
 });
 
+test('nenhuma troca traz de volta o que foi evitado nem quebra o plano', () => {
+  const vistos = new Set();
+  let trocas = 0;
+  for (const c of PLANOS) {
+    const chave = JSON.stringify([c.plano.treinos, c.plano.permitidos]);
+    if (vistos.has(chave)) continue;
+    vistos.add(chave);
+    const p = comPlano({ planos: R.trocarPlano([], '2027-01-04', c.plano, em) });
+    const proibidos = c.respostas.dor.flatMap((d) => m.evitar[d]);
+    for (const [letra, lista] of Object.entries(c.plano.treinos)) {
+      for (const { id } of lista) {
+        for (const o of R.opcoesDeTroca(padrao, p, '2027-01-04', letra, id)) {
+          trocas++;
+          assert.ok(!proibidos.includes(o.id), o.id);
+          if (c.respostas.local === 'casa') assert.ok(o.casa?.every((x) => c.respostas.equipamento.includes(x)), o.id);
+          const novo = R.trocarExercicio(padrao, p, '2027-01-04', letra, id, o.id, false, em);
+          assert.deepEqual(R.validar(padrao, { ...p, planos: novo }), []);
+        }
+      }
+    }
+  }
+  assert.ok(trocas > 1000, `${trocas} trocas`);
+});
+
 test('corda só sem dor, sem restrição, antes dos 65 e abaixo do limite de peso para a altura', () => {
   todos(PLANOS.filter(temCorda), (c) => {
     const { ate } = m.perguntas.peso.opcoes.find((o) => o.id === c.respostas.peso);

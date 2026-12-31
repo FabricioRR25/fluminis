@@ -38,38 +38,38 @@
     },
     "treinos": {
       "A": [
-        { "id": "leg-press", "nome": "Leg press", "bloco": "principal", "perna": true, "aumentoMaxPct": 10 },
-        { "id": "supino-halteres", "nome": "Supino com halteres", "bloco": "principal" },
-        { "id": "remada-baixa", "nome": "Remada baixa", "bloco": "dupla" },
-        { "id": "cadeira-flexora", "nome": "Cadeira flexora", "bloco": "dupla", "perna": true, "aumentoMaxPct": 10 },
-        { "id": "prancha", "nome": "Prancha", "bloco": "final", "medida": "segundos", "segundosMin": 20, "segundosMax": 40, "casa": [] }
+        { "id": "leg-press", "nome": "Leg press", "movimento": "joelho", "bloco": "principal", "perna": true, "aumentoMaxPct": 10 },
+        { "id": "supino-halteres", "nome": "Supino com halteres", "movimento": "empurrar", "bloco": "principal" },
+        { "id": "remada-baixa", "nome": "Remada baixa", "movimento": "puxar", "bloco": "dupla" },
+        { "id": "cadeira-flexora", "nome": "Cadeira flexora", "movimento": "quadril", "bloco": "dupla", "perna": true, "aumentoMaxPct": 10 },
+        { "id": "prancha", "nome": "Prancha", "movimento": "centro", "bloco": "final", "medida": "segundos", "segundosMin": 20, "segundosMax": 40, "casa": [] }
       ],
       "B": [
-        { "id": "agachamento", "nome": "Agachamento com halteres", "bloco": "principal", "perna": true, "aumentoMaxPct": 10, "casa": ["halteres"] },
-        { "id": "puxada-frente", "nome": "Puxada na frente", "bloco": "principal" },
-        { "id": "desenvolvimento", "nome": "Desenvolvimento com halteres", "bloco": "dupla", "casa": ["halteres"] },
-        { "id": "elevacao-pelvica", "nome": "Elevação pélvica", "bloco": "dupla", "perna": true, "aumentoMaxPct": 10 },
-        { "id": "panturrilha", "nome": "Panturrilha leve", "bloco": "final", "casa": [] }
+        { "id": "agachamento", "nome": "Agachamento com halteres", "movimento": "joelho", "bloco": "principal", "perna": true, "aumentoMaxPct": 10, "casa": ["halteres"] },
+        { "id": "puxada-frente", "nome": "Puxada na frente", "movimento": "puxar", "bloco": "principal" },
+        { "id": "desenvolvimento", "nome": "Desenvolvimento com halteres", "movimento": "empurrar", "bloco": "dupla", "casa": ["halteres"] },
+        { "id": "elevacao-pelvica", "nome": "Elevação pélvica", "movimento": "quadril", "bloco": "dupla", "perna": true, "aumentoMaxPct": 10 },
+        { "id": "panturrilha", "nome": "Panturrilha leve", "movimento": "panturrilha", "bloco": "final", "casa": [] }
       ],
       "C": [
-        { "id": "terra-romeno", "nome": "Levantamento terra romeno", "bloco": "principal", "perna": true },
-        { "id": "supino-inclinado", "nome": "Supino inclinado com halteres", "bloco": "principal" },
-        { "id": "remada-maquina", "nome": "Remada na máquina", "bloco": "dupla" },
-        { "id": "cadeira-extensora", "nome": "Cadeira extensora", "bloco": "dupla", "perna": true, "aumentoMaxPct": 10 },
-        { "id": "abdominal", "nome": "Abdominal", "bloco": "final", "casa": [] }
+        { "id": "terra-romeno", "nome": "Levantamento terra romeno", "movimento": "quadril", "bloco": "principal", "perna": true },
+        { "id": "supino-inclinado", "nome": "Supino inclinado com halteres", "movimento": "empurrar", "bloco": "principal" },
+        { "id": "remada-maquina", "nome": "Remada na máquina", "movimento": "puxar", "bloco": "dupla" },
+        { "id": "cadeira-extensora", "nome": "Cadeira extensora", "movimento": "joelho", "bloco": "dupla", "perna": true, "aumentoMaxPct": 10 },
+        { "id": "abdominal", "nome": "Abdominal", "movimento": "centro", "bloco": "final", "casa": [] }
       ]
     }
   },
   "catalogo": [
-    { "id": "flexao", "nome": "Flexão de braço", "casa": [], "cargaOpcional": true, "maisDificil": "desça em 3 segundos ou apoie os pés em um degrau firme" },
-    { "id": "flexao-apoio", "nome": "Flexão com apoio alto", "casa": [], "cargaOpcional": true, "maisDificil": "use um apoio mais baixo e firme" },
-    { "id": "remada-halter", "nome": "Remada com halter", "casa": ["halteres"] },
-    { "id": "remada-elastico", "nome": "Remada com elástico", "casa": ["elastico"], "cargaOpcional": true, "maisDificil": "use um elástico mais forte ou segure mais curto" },
-    { "id": "agachamento-cadeira", "nome": "Agachamento na cadeira", "perna": true, "casa": [], "cargaOpcional": true, "maisDificil": "desça em 3 segundos e só encoste na cadeira, sem sentar" },
-    { "id": "avanco", "nome": "Avanço", "perna": true, "aumentoMaxPct": 10, "casa": [], "cargaOpcional": true, "maisDificil": "desça em 3 segundos ou segure um peso em cada mão" },
-    { "id": "ponte", "nome": "Ponte de glúteos", "perna": true, "aumentoMaxPct": 10, "casa": [], "cargaOpcional": true, "maisDificil": "faça com uma perna de cada vez ou apoie um peso no quadril" },
-    { "id": "terra-romeno-halteres", "nome": "Terra romeno com halteres", "perna": true, "casa": ["halteres"] },
-    { "id": "equilibrio", "nome": "Equilíbrio em um pé só", "medida": "segundos", "segundosMin": 10, "segundosMax": 30, "casa": [], "cargaOpcional": true }
+    { "id": "flexao", "nome": "Flexão de braço", "movimento": "empurrar", "casa": [], "cargaOpcional": true, "maisDificil": "desça em 3 segundos ou apoie os pés em um degrau firme" },
+    { "id": "flexao-apoio", "nome": "Flexão com apoio alto", "movimento": "empurrar", "casa": [], "cargaOpcional": true, "maisDificil": "use um apoio mais baixo e firme" },
+    { "id": "remada-halter", "nome": "Remada com halter", "movimento": "puxar", "casa": ["halteres"] },
+    { "id": "remada-elastico", "nome": "Remada com elástico", "movimento": "puxar", "casa": ["elastico"], "cargaOpcional": true, "maisDificil": "use um elástico mais forte ou segure mais curto" },
+    { "id": "agachamento-cadeira", "nome": "Agachamento na cadeira", "movimento": "joelho", "perna": true, "casa": [], "cargaOpcional": true, "maisDificil": "desça em 3 segundos e só encoste na cadeira, sem sentar" },
+    { "id": "avanco", "nome": "Avanço", "movimento": "joelho", "perna": true, "aumentoMaxPct": 10, "casa": [], "cargaOpcional": true, "maisDificil": "desça em 3 segundos ou segure um peso em cada mão" },
+    { "id": "ponte", "nome": "Ponte de glúteos", "movimento": "quadril", "perna": true, "aumentoMaxPct": 10, "casa": [], "cargaOpcional": true, "maisDificil": "faça com uma perna de cada vez ou apoie um peso no quadril" },
+    { "id": "terra-romeno-halteres", "nome": "Terra romeno com halteres", "movimento": "quadril", "perna": true, "casa": ["halteres"] },
+    { "id": "equilibrio", "nome": "Equilíbrio em um pé só", "movimento": "equilibrio", "medida": "segundos", "segundosMin": 10, "segundosMax": 30, "casa": [], "cargaOpcional": true }
   ],
   "corda": {
     "aquecimento": "5 min de marcha no lugar e mobilidade, com círculos de tornozelo e subidas na ponta dos pés",

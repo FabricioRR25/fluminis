@@ -51,6 +51,11 @@ Alternativas descartadas: só arquivo no aparelho (PC e celular ficariam diferen
 - As respostas ficam só na tela; o plano entra na lista `planos` e vale a partir de hoje ou da próxima segunda
 - Exercício sem carga: ao chegar ao topo das repetições em todas as séries, sem dor, a tela sugere a forma mais difícil (`maisDificil`)
 
+### Trocar exercício
+- Em cada exercício ainda não começado, de hoje em diante. Oferece só o mesmo `movimento`, entre os `permitidos` do plano; sem essa lista, o catálogo todo
+- "Só hoje" grava o plano trocado no dia e o de antes no dia seguinte. "Daqui em diante" vale naquele treino e nos planos futuros em que couber
+- Some quando não há opção, como na panturrilha
+
 ### Calendário
 - Mês atual pela data do aparelho, com o previsto e o que foi feito, completo ou em parte
 - Tocar em um dia mostra o treino. Dias passados podem ser marcados; futuros são só consulta
@@ -118,7 +123,7 @@ Alternativas descartadas: só arquivo no aparelho (PC e celular ficariam diferen
 - `id` único em todo o arquivo (`crypto.randomUUID()`); `data` no dia local; `atualizadoEm` em UTC
 - `feitos` guarda as marcações, sem carga nem tempo. O `id` é `feito-<data>-<tipo>`, para dois aparelhos não duplicarem o dia. A lista pode faltar em arquivos antigos
 - Em `dados/plano.json`, `catalogo` lista os exercícios que só entram em planos próprios. `casa` diz o que é preciso para fazer em casa: `[]` é nada, `["halteres"]` ou `["elastico"]`; sem o campo, só na academia. Com `cargaOpcional`, a série pode ser salva sem carga
-- `planos` guarda os planos próprios da pessoa e pode faltar. Cada um vale a partir de `data`, até o seguinte; sem nenhum, vale `dados/plano.json`. Formato: `{ "id": "plano-<data>", "data", "semana", "treinos": { "A": [{ "id", "bloco" }] }, "fases" (opcional), "caminhada" (opcional, metas nos planos sem corda), "atualizadoEm" }`, com treinos de A a E. O dia usa sempre `planoDoDia`
+- `planos` guarda os planos próprios da pessoa e pode faltar. Cada um vale a partir de `data`, até o seguinte; sem nenhum, vale `dados/plano.json`. Formato: `{ "id": "plano-<data>", "data", "semana", "treinos": { "A": [{ "id", "bloco" }] }, "fases" (opcional), "caminhada" (opcional, metas nos planos sem corda), "permitidos" (opcional, ids aceitos em trocas), "atualizadoEm" }`, com treinos de A a E. O dia usa sempre `planoDoDia`
 - Um registro com treino ou exercício que não está no plano do dia continua válido: foi feito com outro plano
 - `dor` e `observacao` são opcionais; `dor` também vale em `cordas` e em `feitos`. Um treino pode ter só `dor`, sem séries; nesse caso não conta como treino feito
 - Um exercício fica feito com a marcação ou com todas as séries da fase. O `id` de treino criado no site é `treino-<data>-<letra>`

@@ -730,6 +730,7 @@ test('plano próprio entra e sai com as outras listas; o malfeito é recusado', 
     { treinos: { ...base.treinos, D: [{ id: 'prancha', bloco: 'dupla' }] } },
     { fases: [] }, { fases: [fase] }, { fases: [{ ...fase, daSemana: 2, ateSemana: null }] }, { fases: [{ ...fase, ateSemana: null, blocos: {} }] },
     { fases: [{ ...fase, ateSemana: null, excecoes: { 'nao-existe': { repsMin: 8 } } }] }, { fases: [{ ...fase, ateSemana: null, excecoes: { agachamento: { repsMin: 20 } } }] },
+    { permitidos: 'leg-press' }, { permitidos: ['nao-existe'] },
     { caminhada: [] }, { caminhada: [{ daSemana: 1, ateSemana: null, minutos: 0 }] }, { caminhada: [{ daSemana: 1, ateSemana: 4, minutos: 60 }] },
   ]) assert.equal(R.validar(plano, { ...p, planos: [{ ...base, ...ruim }] }).length, 1, JSON.stringify(ruim));
 });
@@ -749,4 +750,50 @@ test('exercícios de casa entram em um plano próprio e dizem o que pedem', () =
   const p = { ...comInicio(), planos: [planoProprio('2027-03-01', { treinos: { A: [{ id: 'flexao', bloco: 'principal' }], D: [{ id: 'ponte', bloco: 'final' }] } })] };
   assert.deepEqual(R.validar(plano, p), []);
   assert.equal(R.planoDoDia(plano, p, '2027-03-01').academia.treinos.A[0].nome, 'Flexão de braço');
+});
+
+const ids = (lista) => lista.map((e) => e.id);
+const trocar = (p, data, letra, de, para, soNoDia, agora = em) =>
+  R.juntar(p, { ...semNada(), planos: R.trocarExercicio(plano, p, data, letra, de, para, soNoDia, agora) });
+const treinoNoDia = (p, data, letra) => ids(R.planoDoDia(plano, p, data).academia.treinos[letra]);
+const [DEPOIS, MAIS_TARDE] = ['2027-02-01T10:00:00Z', '2027-02-01T11:00:00Z'];
+
+test('todo exercício tem movimento, e a troca só oferece o mesmo', () => {
+  assert.ok(R.catalogo(plano).every((e) => e.movimento));
+  const p = comInicio();
+  const opcoes = R.opcoesDeTroca(plano, p, '2027-02-01', 'A', 'leg-press');
+  assert.ok(opcoes.length && opcoes.every((e) => e.movimento === 'joelho'));
+  assert.ok(!ids(opcoes).includes('leg-press'));
+  // A extensora é da dupla no treino C: não pode virar principal no A.
+  assert.ok(!ids(opcoes).includes('cadeira-extensora'));
+  assert.deepEqual(R.opcoesDeTroca(plano, p, '2027-02-01', 'A', 'agachamento'), []);
+  const proprio = { ...p, planos: [planoProprio('2027-01-04', { permitidos: ['agachamento', 'leg-press'] })] };
+  assert.deepEqual(ids(R.opcoesDeTroca(plano, proprio, '2027-02-01', 'A', 'agachamento')), ['leg-press']);
+});
+
+test('trocar só no dia volta no seguinte; trocar de vez continua', () => {
+  const p = comInicio();
+  const dia = trocar(p, '2027-02-01', 'A', 'leg-press', 'agachamento', true);
+  assert.deepEqual(R.validar(plano, dia), []);
+  assert.equal(treinoNoDia(dia, '2027-01-31', 'A')[0], 'leg-press');
+  assert.equal(treinoNoDia(dia, '2027-02-01', 'A')[0], 'agachamento');
+  assert.equal(treinoNoDia(dia, '2027-02-02', 'A')[0], 'leg-press');
+  // Outra troca no mesmo dia não desfaz a primeira nem passa para amanhã.
+  const duas = trocar(dia, '2027-02-01', 'A', 'prancha', 'abdominal', true, DEPOIS);
+  assert.deepEqual([treinoNoDia(duas, '2027-02-01', 'A')[0], treinoNoDia(duas, '2027-02-01', 'A').at(-1)], ['agachamento', 'abdominal']);
+  assert.deepEqual(treinoNoDia(duas, '2027-02-02', 'A'), treinoNoDia(p, '2027-02-02', 'A'));
+  // E uma troca de vez depois dessas alcança o plano que volta amanhã.
+  const deVez = trocar(duas, '2027-02-01', 'A', 'supino-halteres', 'flexao', false, MAIS_TARDE);
+  assert.equal(treinoNoDia(deVez, '2027-02-01', 'A')[1], 'flexao');
+  assert.deepEqual(treinoNoDia(deVez, '2027-03-01', 'A').slice(0, 2), ['leg-press', 'flexao']);
+  assert.equal(treinoNoDia(deVez, '2027-01-31', 'A')[1], 'supino-halteres');
+  assert.deepEqual(R.validar(plano, deVez), []);
+});
+
+test('a troca de vez não mexe em um plano futuro que não permite o exercício, nem troca o que não cabe', () => {
+  const futuro = planoProprio('2027-02-08', { treinos: { A: [{ id: 'leg-press', bloco: 'principal' }], D: [{ id: 'abdominal', bloco: 'final' }] }, permitidos: ['leg-press'] });
+  const p = trocar({ ...comInicio(), planos: [futuro] }, '2027-02-01', 'A', 'leg-press', 'agachamento', false);
+  assert.equal(treinoNoDia(p, '2027-02-01', 'A')[0], 'agachamento');
+  assert.equal(treinoNoDia(p, '2027-02-08', 'A')[0], 'leg-press');
+  assert.deepEqual(R.trocarExercicio(plano, comInicio(), '2027-02-01', 'A', 'leg-press', 'prancha', false, em), []);
 });

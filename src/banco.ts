@@ -1,5 +1,5 @@
 import {
-  acharTreino, alternarFeito, COLECOES, definirDor, idFeito, juntar, novidades, novoTreino, podeMarcar, removerSerie, salvarMedida, salvarSerie, somarCaminhada, trocarPlano, validar,
+  acharTreino, alternarFeito, COLECOES, definirDor, idFeito, juntar, novidades, novoTreino, podeMarcar, removerSerie, salvarMedida, salvarSerie, somarCaminhada, trocarExercicio, trocarPlano, validar,
 } from '../nucleo/regras.mjs';
 import { planoDe, planoPadrao } from './plano';
 import type { Atividade, Letra, PlanoProprio } from './plano';
@@ -253,6 +253,10 @@ export const gravarCaminhada = (data: string, minutos: number) =>
 /** O plano passa a valer em `data`; os dias anteriores e os registros não mudam. */
 export const gravarPlano = (data: string, plano: PlanoProprio) =>
   alterar((p, agora) => (trocarPlano(p.planos, data, plano, agora) as RegistroDePlano[]).map((dados) => ({ colecao: 'planos', dados })));
+
+export const gravarTroca = (data: string, letra: Letra, de: string, para: string, soNoDia: boolean) =>
+  alterar((p, agora) => (trocarExercicio(planoPadrao, p, data, letra, de, para, soNoDia, agora) as RegistroDePlano[])
+    .map((dados) => ({ colecao: 'planos', dados })));
 
 export const apagar = (colecao: 'cordas' | 'pesos' | 'cinturas', id: string) =>
   alterar((p, agora) => {

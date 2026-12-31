@@ -24,7 +24,7 @@ Faça uma por vez, com `/proxima-etapa`. Marque a caixa só depois de conferir o
   *Pronto quando:* com um plano próprio, os dias a partir da data dele mudam e os anteriores não; o plano sincroniza; quem não tem plano próprio não percebe diferença.
 - [x] **10. Exercícios para casa.** Oito exercícios novos, com guia e ilustração: flexão, flexão com apoio alto, remada com halter, remada com elástico, agachamento na cadeira, avanço, ponte de glúteos e terra romeno com halteres. O plano padrão não muda.
   *Pronto quando:* um plano só com exercícios de casa abre, registra e mostra os guias; cada exercício diz o que pede (nada, halteres ou elástico).
-- [ ] **11. Montador de treino.** Perguntas com botões, por regras, sem IA paga. Aparece depois do perfil e em Ajustes. Fontes e limites em `docs/montador.md`. Construído e conferido no navegador; faltam a publicação e a revisão de um profissional, que deve vir antes de divulgar o site.
+- [ ] **11. Montador de treino.** Perguntas com botões, por regras, sem IA paga. Aparece depois do perfil e em Ajustes. Cada exercício ainda não começado tem "Trocar exercício", só no dia ou de vez. Fontes e limites em `docs/montador.md`. Construído e conferido no navegador; faltam a publicação e a revisão de um profissional, que deve vir antes de divulgar o site.
   *Pronto quando:* toda combinação de respostas termina em um plano aceito ou em orientação para procurar um profissional; refazer não muda os dias anteriores; as respostas não ficam gravadas.
 
 As etapas 6 e 7 podem vir logo depois da 3, se o usuário quiser usar no celular antes.
