@@ -142,7 +142,7 @@ function FormularioSerie({ exercicio, rascunho, titulo, mudar, salvar, excluir }
   salvar: (serie: Serie, indice: number | null) => Promise<void>; excluir: (indice: number) => Promise<void>;
 }) {
   const porTempo = exercicio.medida === 'segundos';
-  const cargaOpcional = exercicio.bloco === 'final';
+  const cargaOpcional = exercicio.cargaOpcional || exercicio.bloco === 'final';
   const [erro, setErro] = useState('');
   const [ocupado, setOcupado] = useState(false);
   const caixa = useRef<HTMLFormElement>(null);

@@ -30,7 +30,7 @@ O Git ignora `dados/progresso.json` e `.env.local`. Não envie esses arquivos ao
 
 ## Imagens e vídeos
 
-O guia dos 15 exercícios e da corda está em `dados/exercicios.json`. Para trocar um vídeo, mude `titulo` e `url`. Os créditos das ilustrações estão em `public/exercicios/CREDITOS.md`.
+O guia de todos os exercícios e da corda está em `dados/exercicios.json`. Para trocar um vídeo, mude `titulo` e `url`. Os créditos das ilustrações estão em `public/exercicios/CREDITOS.md`.
 
 ## Privacidade
 

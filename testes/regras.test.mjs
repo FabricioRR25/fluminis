@@ -236,9 +236,9 @@ test('juntar mantém o perfil mais novo', () => {
   assert.equal(R.juntar(b, a).perfil.alturaCm, 176);
 });
 
-test('todo exercício do plano e a corda têm guia, imagens e vídeo', () => {
+test('todo exercício do catálogo e a corda têm guia, imagens e vídeo', () => {
   const guia = ler('exercicios.json').exercicios;
-  const ids = [...R.exercicios(plano).map((e) => e.id), 'corda'];
+  const ids = [...R.catalogo(plano).map((e) => e.id), 'corda'];
   assert.deepEqual(Object.keys(guia).sort(), ids.sort());
   for (const id of ids) {
     const g = guia[id];
@@ -726,4 +726,21 @@ test('plano próprio entra e sai com as outras listas; o malfeito é recusado', 
     { treinos: { ...base.treinos, D: [{ id: 'prancha', bloco: 'dupla' }] } },
     { fases: [] }, { fases: [fase] }, { fases: [{ ...fase, daSemana: 2, ateSemana: null }] }, { fases: [{ ...fase, ateSemana: null, blocos: {} }] },
   ]) assert.equal(R.validar(plano, { ...p, planos: [{ ...base, ...ruim }] }).length, 1, JSON.stringify(ruim));
+});
+
+test('exercícios de casa entram em um plano próprio e dizem o que pedem', () => {
+  const todos = R.catalogo(plano);
+  assert.equal(new Set(todos.map((e) => e.id)).size, todos.length);
+  const emCasa = todos.filter((e) => e.casa);
+  assert.ok(emCasa.every((e) => e.casa.every((item) => ['halteres', 'elastico'].includes(item))));
+  // Sem nada em casa dá para empurrar, treinar pernas e abdômen; puxar pede halteres ou elástico.
+  const semNadaEmCasa = emCasa.filter((e) => !e.casa.length).map((e) => e.id);
+  for (const id of ['flexao', 'flexao-apoio', 'agachamento-cadeira', 'avanco', 'ponte', 'prancha', 'abdominal']) assert.ok(semNadaEmCasa.includes(id), id);
+  // Sem peso nas mãos, a série precisa poder ser salva só com as repetições.
+  assert.ok(plano.catalogo.every((e) => Boolean(e.cargaOpcional) === !e.casa.includes('halteres')));
+  assert.deepEqual(todos.find((e) => e.id === 'remada-halter').casa, ['halteres']);
+  assert.deepEqual(todos.find((e) => e.id === 'remada-elastico').casa, ['elastico']);
+  const p = { ...comInicio(), planos: [planoProprio('2027-03-01', { treinos: { A: [{ id: 'flexao', bloco: 'principal' }], D: [{ id: 'ponte', bloco: 'final' }] } })] };
+  assert.deepEqual(R.validar(plano, p), []);
+  assert.equal(R.planoDoDia(plano, p, '2027-03-01').academia.treinos.A[0].nome, 'Flexão de braço');
 });

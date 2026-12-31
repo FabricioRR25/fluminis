@@ -332,6 +332,182 @@
       },
       "buscaDeVideo": "https://www.youtube.com/results?search_query=abdominal%20supra%20no%20solo%20execu%C3%A7%C3%A3o%20correta"
     },
+    "flexao": {
+      "musculos": "Peito, ombros, tríceps e abdômen",
+      "passos": [
+        "Apoie as mãos no chão, um pouco além da largura dos ombros, com o corpo reto da cabeça aos calcanhares.",
+        "Desça o peito até perto do chão, com os cotovelos a uns 45 graus do tronco.",
+        "Empurre o chão até quase esticar os braços. Se o quadril cair, use a flexão com apoio alto."
+      ],
+      "erros": [
+        "Deixar o quadril cair ou empinar",
+        "Abrir os cotovelos na linha dos ombros"
+      ],
+      "imagens": [
+        "exercicios/flexao-1.svg",
+        "exercicios/flexao-2.svg"
+      ],
+      "creditoImagem": "Desenho do projeto",
+      "video": {
+        "titulo": "Como fazer FLEXÃO DE BRAÇOS - Flexão de braços para iniciantes - Treino para o peito em casa",
+        "url": "https://www.youtube.com/watch?v=HaaWL7Gt4Cs"
+      },
+      "buscaDeVideo": "https://www.youtube.com/results?search_query=flex%C3%A3o%20de%20bra%C3%A7o%20execu%C3%A7%C3%A3o%20correta"
+    },
+    "flexao-apoio": {
+      "musculos": "Peito, ombros e tríceps",
+      "passos": [
+        "Apoie as mãos em algo firme que não escorregue, como uma mesa pesada ou um banco encostado na parede.",
+        "Afaste os pés até o corpo ficar reto e desça o peito em direção ao apoio.",
+        "Empurre até quase esticar os braços. Quanto mais baixo o apoio, mais difícil."
+      ],
+      "erros": [
+        "Usar um móvel leve ou com rodas",
+        "Dobrar o quadril em vez dos braços"
+      ],
+      "imagens": [
+        "exercicios/flexao-apoio-1.svg",
+        "exercicios/flexao-apoio-2.svg"
+      ],
+      "creditoImagem": "Desenho do projeto",
+      "video": {
+        "titulo": "Flexão de Braço no Banco",
+        "url": "https://www.youtube.com/watch?v=Lh4_4vKULVU"
+      },
+      "buscaDeVideo": "https://www.youtube.com/results?search_query=flex%C3%A3o%20de%20bra%C3%A7o%20inclinada%20m%C3%A3os%20no%20banco"
+    },
+    "remada-halter": {
+      "musculos": "Costas e bíceps",
+      "passos": [
+        "Apoie um joelho e a mão do mesmo lado em um banco firme, com as costas retas e o outro pé no chão.",
+        "Puxe o halter em direção ao quadril, com o cotovelo rente ao corpo.",
+        "Desça devagar até esticar o braço. Faça todas as repetições de um lado e depois do outro: juntos, valem uma série."
+      ],
+      "erros": [
+        "Girar o tronco para puxar",
+        "Arredondar as costas"
+      ],
+      "imagens": [
+        "exercicios/remada-halter-1.svg",
+        "exercicios/remada-halter-2.svg"
+      ],
+      "creditoImagem": "Desenho do projeto",
+      "video": {
+        "titulo": "Remada Unilateral com Haltere (Serrote) - Exercício para Costas",
+        "url": "https://www.youtube.com/watch?v=EUisRaNkCd4"
+      },
+      "buscaDeVideo": "https://www.youtube.com/results?search_query=remada%20unilateral%20com%20halter%20execu%C3%A7%C3%A3o%20correta"
+    },
+    "remada-elastico": {
+      "musculos": "Costas e bíceps",
+      "passos": [
+        "Veja se o elástico não tem cortes. Sente no chão com as pernas à frente e passe-o pela sola dos pés, bem preso.",
+        "Com a coluna reta, puxe as mãos até a barriga, levando os cotovelos para trás.",
+        "Volte devagar, sem deixar o elástico puxar você. Para dificultar, segure mais perto dos pés."
+      ],
+      "erros": [
+        "Balançar o tronco para trás",
+        "Deixar o elástico na ponta dos pés, de onde ele escapa"
+      ],
+      "imagens": [
+        "exercicios/remada-elastico-1.svg",
+        "exercicios/remada-elastico-2.svg"
+      ],
+      "creditoImagem": "Desenho do projeto",
+      "video": {
+        "titulo": "Remada sentada com elástico",
+        "url": "https://www.youtube.com/watch?v=ssyIxRv5F8Y"
+      },
+      "buscaDeVideo": "https://www.youtube.com/results?search_query=remada%20sentada%20com%20el%C3%A1stico"
+    },
+    "agachamento-cadeira": {
+      "musculos": "Coxas e glúteos",
+      "passos": [
+        "Encoste uma cadeira firme na parede e fique em pé à frente dela, com os pés na largura dos ombros e os braços à frente.",
+        "Leve o quadril para trás e desça até encostar de leve no assento.",
+        "Suba empurrando o chão com o pé inteiro, sem se jogar para a frente."
+      ],
+      "erros": [
+        "Desabar na cadeira",
+        "Deixar os joelhos caírem para dentro"
+      ],
+      "imagens": [
+        "exercicios/agachamento-cadeira-1.svg",
+        "exercicios/agachamento-cadeira-2.svg"
+      ],
+      "creditoImagem": "Desenho do projeto",
+      "video": {
+        "titulo": "Agachamento LIVRE passo a passo! *Ideal para INICIANTES",
+        "url": "https://www.youtube.com/watch?v=CaTbpJH49i4"
+      },
+      "buscaDeVideo": "https://www.youtube.com/results?search_query=agachamento%20na%20cadeira%20como%20fazer"
+    },
+    "avanco": {
+      "musculos": "Coxas e glúteos",
+      "passos": [
+        "Em pé, dê um passo largo à frente. Se precisar de equilíbrio, apoie uma mão na parede.",
+        "Desça reto até o joelho de trás chegar perto do chão, com o pé da frente inteiro apoiado.",
+        "Empurre com a perna da frente para voltar. Faça todas as repetições de um lado e depois do outro: juntos, valem uma série."
+      ],
+      "erros": [
+        "Dar um passo curto e tirar o calcanhar da frente do chão",
+        "Deixar o joelho da frente cair para dentro"
+      ],
+      "imagens": [
+        "exercicios/avanco-1.svg",
+        "exercicios/avanco-2.svg"
+      ],
+      "creditoImagem": "Desenho do projeto",
+      "video": {
+        "titulo": "COMO FAZER AFUNDO CORRETAMENTE - PASSO A PASSO SIMPLES",
+        "url": "https://www.youtube.com/watch?v=xLaKue8vfGY"
+      },
+      "buscaDeVideo": "https://www.youtube.com/results?search_query=avan%C3%A7o%20afundo%20execu%C3%A7%C3%A3o%20correta"
+    },
+    "ponte": {
+      "musculos": "Glúteos e parte de trás da coxa",
+      "passos": [
+        "Deite de costas com os joelhos dobrados e os pés apoiados perto do quadril.",
+        "Suba o quadril até alinhar ombros, quadril e joelhos.",
+        "Segure 1 segundo contraindo os glúteos e desça devagar. Para dificultar, apoie um peso sobre o quadril."
+      ],
+      "erros": [
+        "Subir demais e arquear a lombar",
+        "Empurrar com a ponta dos pés"
+      ],
+      "imagens": [
+        "exercicios/ponte-1.svg",
+        "exercicios/ponte-2.svg"
+      ],
+      "creditoImagem": "Desenho do projeto",
+      "video": {
+        "titulo": "Elevação de Quadril Livre no Solo - Elevação Pélvica",
+        "url": "https://www.youtube.com/watch?v=T2i-N2kkz3E"
+      },
+      "buscaDeVideo": "https://www.youtube.com/results?search_query=eleva%C3%A7%C3%A3o%20de%20quadril%20no%20solo%20execu%C3%A7%C3%A3o%20correta"
+    },
+    "terra-romeno-halteres": {
+      "musculos": "Parte de trás da coxa, glúteos e lombar",
+      "passos": [
+        "Em pé, segure os halteres à frente das coxas, com os joelhos levemente dobrados.",
+        "Leve o quadril para trás e desça os halteres rentes às pernas, com as costas retas.",
+        "Pare quando sentir alongar atrás da coxa e suba levando o quadril para a frente."
+      ],
+      "erros": [
+        "Arredondar as costas",
+        "Dobrar os joelhos como em um agachamento"
+      ],
+      "imagens": [
+        "exercicios/terra-romeno-halteres-1.svg",
+        "exercicios/terra-romeno-halteres-2.svg"
+      ],
+      "creditoImagem": "Desenho do projeto",
+      "video": {
+        "titulo": "RDL with Dumbbells - Levantamento terra com halteres",
+        "url": "https://www.youtube.com/watch?v=AbSiePT6hP0"
+      },
+      "buscaDeVideo": "https://www.youtube.com/results?search_query=terra%20romeno%20com%20halteres%20execu%C3%A7%C3%A3o%20correta"
+    },
     "corda": {
       "musculos": "Fôlego, panturrilhas e coordenação",
       "passos": [

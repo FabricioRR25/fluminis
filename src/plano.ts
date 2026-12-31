@@ -13,6 +13,10 @@ export interface Exercicio {
   segundosMin?: number;
   segundosMax?: number;
   perna?: true;
+  /** Feito com o peso do corpo ou elástico: a série pode ser salva sem carga. */
+  cargaOpcional?: true;
+  /** O que é preciso para fazer em casa; vazio é nada, ausente é só na academia. */
+  casa?: ('halteres' | 'elastico')[];
 }
 
 export interface AlvoDoBloco {

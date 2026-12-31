@@ -111,6 +111,7 @@ Alternativas descartadas: só arquivo no aparelho (PC e celular ficariam diferen
 
 - `id` único em todo o arquivo (`crypto.randomUUID()`); `data` no dia local; `atualizadoEm` em UTC
 - `feitos` guarda as marcações, sem carga nem tempo. O `id` é `feito-<data>-<tipo>`, para dois aparelhos não duplicarem o dia. A lista pode faltar em arquivos antigos
+- Em `dados/plano.json`, `catalogo` lista os exercícios que só entram em planos próprios. `casa` diz o que é preciso para fazer em casa: `[]` é nada, `["halteres"]` ou `["elastico"]`; sem o campo, só na academia. Com `cargaOpcional`, a série pode ser salva sem carga
 - `planos` guarda os planos próprios da pessoa e pode faltar. Cada um vale a partir de `data`, até o seguinte; sem nenhum, vale `dados/plano.json`. Formato: `{ "id": "plano-<data>", "data", "semana", "treinos": { "A": [{ "id", "bloco" }] }, "fases" (opcional), "atualizadoEm" }`, com treinos de A a E. O dia usa sempre `planoDoDia`
 - Um registro com treino ou exercício que não está no plano do dia continua válido: foi feito com outro plano
 - `dor` e `observacao` são opcionais; `dor` também vale em `cordas` e em `feitos`. Um treino pode ter só `dor`, sem séries; nesse caso não conta como treino feito

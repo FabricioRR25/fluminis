@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { ativos, cinturaPorMes, dorRecente, evolucaoDoExercicio, exercicios, proximaMeta, resumoDaSemana, retaDoPeso } from '../../nucleo/regras.mjs';
+import { ativos, catalogo, cinturaPorMes, dorRecente, evolucaoDoExercicio, exercicios, proximaMeta, resumoDaSemana, retaDoPeso } from '../../nucleo/regras.mjs';
 import type { Medida as RegistroDeMedida, Meta } from '../banco';
 import type { Dados } from '../estado';
 import { casas, diaCurtoComMes, diaPorExtenso, mesPorExtenso, numero } from '../formato';
@@ -118,7 +118,7 @@ function Cargas({ dados, cargas }: { dados: Dados; cargas: Carga[] }) {
   const [escolhido, setEscolhido] = useState<string | null>(null);
   const doPlano = exercicios(plano) as Exercicio[];
   // O que foi registrado com um plano anterior continua à vista.
-  const anteriores = (exercicios(planoPadrao) as Exercicio[]).filter((e) => !doPlano.some((d) => d.id === e.id) && evolucao(e.id).pontos.length);
+  const anteriores = (catalogo(planoPadrao) as Exercicio[]).filter((e) => !doPlano.some((d) => d.id === e.id) && evolucao(e.id).pontos.length);
   const todos = [...doPlano, ...anteriores];
   const id = escolhido ?? todos.find((e) => evolucao(e.id).pontos.length)?.id;
   if (!id) {

@@ -42,24 +42,34 @@
         { "id": "supino-halteres", "nome": "Supino com halteres", "bloco": "principal" },
         { "id": "remada-baixa", "nome": "Remada baixa", "bloco": "dupla" },
         { "id": "cadeira-flexora", "nome": "Cadeira flexora", "bloco": "dupla", "perna": true, "aumentoMaxPct": 10 },
-        { "id": "prancha", "nome": "Prancha", "bloco": "final", "medida": "segundos", "segundosMin": 20, "segundosMax": 40 }
+        { "id": "prancha", "nome": "Prancha", "bloco": "final", "medida": "segundos", "segundosMin": 20, "segundosMax": 40, "casa": [] }
       ],
       "B": [
-        { "id": "agachamento", "nome": "Agachamento com halteres", "bloco": "principal", "perna": true, "aumentoMaxPct": 10 },
+        { "id": "agachamento", "nome": "Agachamento com halteres", "bloco": "principal", "perna": true, "aumentoMaxPct": 10, "casa": ["halteres"] },
         { "id": "puxada-frente", "nome": "Puxada na frente", "bloco": "principal" },
-        { "id": "desenvolvimento", "nome": "Desenvolvimento com halteres", "bloco": "dupla" },
+        { "id": "desenvolvimento", "nome": "Desenvolvimento com halteres", "bloco": "dupla", "casa": ["halteres"] },
         { "id": "elevacao-pelvica", "nome": "Elevação pélvica", "bloco": "dupla", "perna": true, "aumentoMaxPct": 10 },
-        { "id": "panturrilha", "nome": "Panturrilha leve", "bloco": "final" }
+        { "id": "panturrilha", "nome": "Panturrilha leve", "bloco": "final", "casa": [] }
       ],
       "C": [
         { "id": "terra-romeno", "nome": "Levantamento terra romeno", "bloco": "principal", "perna": true },
         { "id": "supino-inclinado", "nome": "Supino inclinado com halteres", "bloco": "principal" },
         { "id": "remada-maquina", "nome": "Remada na máquina", "bloco": "dupla" },
         { "id": "cadeira-extensora", "nome": "Cadeira extensora", "bloco": "dupla", "perna": true, "aumentoMaxPct": 10 },
-        { "id": "abdominal", "nome": "Abdominal", "bloco": "final" }
+        { "id": "abdominal", "nome": "Abdominal", "bloco": "final", "casa": [] }
       ]
     }
   },
+  "catalogo": [
+    { "id": "flexao", "nome": "Flexão de braço", "casa": [], "cargaOpcional": true },
+    { "id": "flexao-apoio", "nome": "Flexão com apoio alto", "casa": [], "cargaOpcional": true },
+    { "id": "remada-halter", "nome": "Remada com halter", "casa": ["halteres"] },
+    { "id": "remada-elastico", "nome": "Remada com elástico", "casa": ["elastico"], "cargaOpcional": true },
+    { "id": "agachamento-cadeira", "nome": "Agachamento na cadeira", "perna": true, "casa": [], "cargaOpcional": true },
+    { "id": "avanco", "nome": "Avanço", "perna": true, "aumentoMaxPct": 10, "casa": [], "cargaOpcional": true },
+    { "id": "ponte", "nome": "Ponte de glúteos", "perna": true, "aumentoMaxPct": 10, "casa": [], "cargaOpcional": true },
+    { "id": "terra-romeno-halteres", "nome": "Terra romeno com halteres", "perna": true, "casa": ["halteres"] }
+  ],
   "corda": {
     "aquecimento": "5 min de marcha no lugar e mobilidade, com círculos de tornozelo e subidas na ponta dos pés",
     "final": "3 min de marcha leve no lugar, até a respiração acalmar",

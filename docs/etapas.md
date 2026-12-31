@@ -22,7 +22,8 @@ Faça uma por vez, com `/proxima-etapa`. Marque a caixa só depois de conferir o
   *Pronto quando:* uma pessoa nova cria a conta, confirma pelo e-mail, preenche o perfil e só então vê os treinos; a senha pode ser recuperada; quem já entrou abre o site sem internet.
 - [ ] **9. Um plano por pessoa.** Cada plano vale a partir de uma data; quem não tem um próprio usa o atual. Construído; falta rodar `supabase/esquema.sql` de novo no projeto real.
   *Pronto quando:* com um plano próprio, os dias a partir da data dele mudam e os anteriores não; o plano sincroniza; quem não tem plano próprio não percebe diferença.
-- [ ] **10. Exercícios para casa.** Flexão, remada com halter ou elástico e outros, com guia e ilustração.
+- [x] **10. Exercícios para casa.** Oito exercícios novos, com guia e ilustração: flexão, flexão com apoio alto, remada com halter, remada com elástico, agachamento na cadeira, avanço, ponte de glúteos e terra romeno com halteres. O plano padrão não muda.
+  *Pronto quando:* um plano só com exercícios de casa abre, registra e mostra os guias; cada exercício diz o que pede (nada, halteres ou elástico).
 - [ ] **11. Montador de treino.** Perguntas com botões, por regras, sem IA paga. Só depois dele o site deve ser divulgado.
 
 As etapas 6 e 7 podem vir logo depois da 3, se o usuário quiser usar no celular antes.

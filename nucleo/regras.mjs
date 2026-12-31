@@ -52,6 +52,9 @@ export const ativos = (lista) => lista.filter((r) => !r.excluido);
 const porData = (a, b) => a.data.localeCompare(b.data);
 const noPeriodo = (lista, de, ate) => ativos(lista).filter((r) => r.data >= de && r.data <= ate);
 
+/** Tudo o que um plano pode usar: os exercícios do plano padrão e os que só entram em planos próprios. */
+export const catalogo = (padrao) => [...exercicios(padrao), ...(padrao.catalogo ?? [])];
+
 /**
  * O plano que vale no dia: o próprio mais recente até ele ou, sem nenhum, o padrão. Trocar de plano não muda os dias
  * anteriores. O próprio guarda só o que difere; nomes, corda e textos vêm do padrão.
@@ -59,9 +62,9 @@ const noPeriodo = (lista, de, ate) => ativos(lista).filter((r) => r.data >= de &
 export function planoDoDia(padrao, progresso, data) {
   const proprio = ativos(progresso.planos ?? []).filter((p) => p.data <= data).sort(porData).at(-1);
   if (!proprio) return padrao;
-  const catalogo = new Map(exercicios(padrao).map((e) => [e.id, e]));
+  const porId = new Map(catalogo(padrao).map((e) => [e.id, e]));
   const treinos = Object.fromEntries(Object.entries(proprio.treinos)
-    .map(([letra, lista]) => [letra, lista.map(({ id, bloco }) => ({ ...catalogo.get(id), bloco }))]));
+    .map(([letra, lista]) => [letra, lista.map(({ id, bloco }) => ({ ...porId.get(id), bloco }))]));
   return { ...padrao, semana: proprio.semana, academia: { ...padrao.academia, fases: proprio.fases ?? padrao.academia.fases, treinos } };
 }
 
@@ -565,7 +568,7 @@ export function validar(plano, progresso) {
     && numero(m.maxKg, ...LIMITES.pesoKg) && m.minKg <= m.maxKg;
   if (perfil.metas !== undefined && !(Array.isArray(perfil.metas) && perfil.metas.every(metaCerta))) erros.push('perfil.metas precisa de mes, minKg e maxKg');
 
-  const conhecidos = new Set(exercicios(plano).map((e) => e.id));
+  const conhecidos = new Set(catalogo(plano).map((e) => e.id));
   const ids = new Set();
   // O treino pode ser de um plano que já mudou: recusar travaria a sincronização inteira.
   const treinoExiste = (letra) => LETRAS.includes(letra);
