@@ -35,16 +35,20 @@
       { "id": "halteres", "texto": "Halteres" }, { "id": "elastico", "texto": "Elástico" } ] },
     "dias": { "texto": "Quantos dias de musculação por semana?", "opcoes": [
       { "id": "2", "texto": "2 dias" }, { "id": "3", "texto": "3 dias" }, { "id": "4", "texto": "4 dias" } ] },
-    "corda": { "texto": "Além da musculação, o que você quer fazer?", "opcoes": [
-      { "id": "transicao", "texto": "Corda e caminhada, até ficar só a corda", "direta": true },
-      { "id": "ambas", "texto": "Corda e caminhada, sempre as duas", "direta": true },
-      { "id": "so", "texto": "Só corda", "direta": true },
-      { "id": "gradual", "texto": "Começar pela caminhada e ir passando para a corda" },
-      { "id": "nao", "texto": "Só caminhada" } ],
-      "dicas": {
-        "leve": "Pelo que você respondeu, a corda não entra logo no começo: primeiro vêm 8 semanas de caminhada, e ela só começa se você estiver sem dor.",
-        "semImpacto": "Pelo seu peso e altura, sugerimos começar pela caminhada, para o corpo se adaptar antes dos saltos. A escolha é sua."
-      } }
+    "corda": { "texto": "Além da musculação, o que prefere?", "opcoes": [
+      { "id": "sim", "texto": "Pular corda e caminhar" },
+      { "id": "gradual", "texto": "Caminhar e entrar na corda aos poucos" },
+      { "id": "nao", "texto": "Só caminhar" },
+      { "id": "quero", "texto": "Quero corda" } ] },
+    "avisoCorda": { "texto": "Para você, começar com corda não é recomendado agora",
+      "motivos": {
+        "dor": "Você marcou dor, e os saltos podem piorá-la",
+        "liberado": "Você marcou um sintoma ou uma doença: a corda exige bastante do coração e das articulações. Pergunte ao seu médico se pode pular",
+        "idoso": "Aos 65 anos ou mais, o risco de queda e de lesão nos saltos pesa mais",
+        "semImpacto": "Pelo seu peso e altura, a corda exige mais dos joelhos, das canelas e dos tornozelos"
+      },
+      "dica": "Você pode seguir mesmo assim. Se fizer isso, pare de pular ao sentir dor, tontura ou falta de ar fora do normal.",
+      "opcoes": [ { "id": "nao", "texto": "Seguir o recomendado" }, { "id": "sim", "texto": "Entendi e quero corda mesmo assim" } ] }
   },
   "bloqueios": {
     "menor": { "titulo": "Este montador é só para adultos", "texto": "Antes dos 18 anos, o treino deve ser montado e acompanhado por um profissional de educação física, com o conhecimento dos responsáveis." },
@@ -53,6 +57,7 @@
     "alerta": { "titulo": "Essa dor precisa ser avaliada primeiro", "texto": "O que você marcou precisa ser visto por um médico ou fisioterapeuta antes de um treino novo.", "urgente": "Perda de força, dormência entre as pernas ou dificuldade nova com urina ou fezes: procure atendimento de urgência agora. Vale o mesmo depois de uma queda forte." }
   },
   "imcSemImpacto": 30,
+  "imcSemCorda": 40,
   "imcBaixo": 18.5,
   "treinos": {
     "2": ["corpo", "corpo"],
@@ -160,13 +165,13 @@
     "treinaEmagrecer": [ { "semanas": 4, "minutos": 150 }, { "semanas": 8, "minutos": 180 }, { "minutos": 200 } ]
   },
   "avisos": {
-    "liberado": "Leve este plano para o médico que liberou você e siga os limites que ele deu. O ritmo começa leve. Se escolheu chegar até a corda, pergunte também se você pode pular.",
+    "liberado": "Leve este plano para o médico que liberou você e siga os limites que ele deu. O ritmo começa leve.",
     "pesoBaixo": "Pela faixa de peso e pela altura do seu perfil, emagrecer pode não ser indicado. O treino foi montado para cuidar da saúde. Converse com um médico ou nutricionista.",
     "dor": "Tiramos os exercícios que mais costumam incomodar onde você sente dor e mantivemos os outros, em ritmo leve. Um desconforto leve, que passa até o dia seguinte, pode acontecer. Se a dor aumentar ou não melhorar em algumas semanas, procure um fisioterapeuta ou médico.",
     "idoso": "Todo treino termina com equilíbrio, para ajudar a prevenir quedas. Faça sempre perto de uma parede ou cadeira firme.",
-    "entradaCorda": "A corda entra aos poucos: primeiro 8 semanas ou mais só de caminhada, depois pulos curtos em 2 dias por semana, até ficar só a corda. O site avisa quando dá para passar de etapa, e a dor segura o avanço. Os tempos são uma escolha cuidadosa nossa, sem estudo direto. Se puder, converse com um profissional antes de começar a pular.",
-    "cordaPeso": "Pelo seu peso e altura, a corda exige mais dos joelhos, das canelas e dos tornozelos. Os estudos de corda com pessoas acima do peso são pequenos e não informam lesões. Se sentir dor, pare de pular e refaça o treino começando pela caminhada.",
-    "soCorda": "Só com a corda, o tempo de aeróbico fica abaixo dos 150 minutos por semana recomendados. Quando puder, some caminhadas: dá para registrar em qualquer dia.",
+    "entradaCorda": "A corda entra aos poucos: primeiro 8 semanas ou mais só de caminhada, depois pulos curtos em 2 dias por semana. O site avisa quando dá para passar de etapa, e a dor segura o avanço. Os tempos são uma escolha cuidadosa nossa: não achamos estudo que teste corda para o seu peso e altura. Se puder, converse com um profissional antes de começar a pular.",
+    "cordaContra": "Você escolheu a corda mesmo sem ser o recomendado. Comece com pulos baixos, em piso que amorteça e com tênis. Se surgir dor, pare de pular e refaça o treino sem corda. Se puder, converse com um profissional antes.",
+    "semImpacto": "Pelo seu peso e altura, começamos com caminhada em vez de corda, para poupar as articulações enquanto o corpo se adapta. Você pode refazer o plano mais adiante.",
     "semPuxar": "Sem halteres nem elástico, falta um exercício bom para as costas. Um elástico simples já resolve: quando tiver um, refaça o plano.",
     "forcaSemPeso": "Só com o peso do corpo dá para ganhar força, mas o avanço tende a parar mais cedo. Halteres ou academia ajudam a continuar.",
     "emagrecer": "O exercício ajuda, mas sozinho costuma mudar o peso em poucos quilos. A alimentação pesa mais: um nutricionista pode orientar você.",

@@ -19,6 +19,8 @@ function situacao(m, r, alturaCm) {
   return {
     dores, idoso, liberado, comecando, semImpacto, leve,
     pesoBaixo: imc !== undefined && imc < m.imcBaixo,
+    podeCorda: !leve && !semImpacto,
+    podeEntrar: !leve && semImpacto && imc < m.imcSemCorda,
     equipamento: r.local === 'casa' ? r.equipamento ?? [] : null,
   };
 }
@@ -30,14 +32,18 @@ function roteiro(m, r, alturaCm) {
   const ids = [
     'idade', 'sintomas', 'condicoes', !s.idoso && 'gestacao', s.liberado && 'liberacao', 'objetivo', 'experiencia', 'peso',
     'dor', s.dores.length && 'alerta', s.dores.length && r.alerta === 'sim' && 'avaliacaoDor',
-    'local', r.local === 'casa' && 'equipamento', !s.idoso && 'dias', 'corda',
+    'local', r.local === 'casa' && 'equipamento', !s.idoso && 'dias', 'corda', r.corda === 'quero' && 'avisoCorda',
   ].filter(Boolean);
   return ids.map((id) => {
-    const { dicas, ...p } = m.perguntas[id];
-    const dica = dicas?.[s.leve ? 'leve' : s.semImpacto ? 'semImpacto' : ''];
-    // Com dor, liberação médica ou 65 anos, a corda só entra pelo caminho gradual.
-    const opcoes = p.opcoes.filter((o) => (id !== 'dias' || o.id !== '4' || quatro) && !(o.direta && s.leve));
-    return { id, ...p, ...(dica && { dica }), opcoes };
+    const { motivos, ...p } = m.perguntas[id];
+    const vale = {
+      dias: (o) => o !== '4' || quatro,
+      // O caminho recomendado e, para quem não teria corda no começo, a escolha de pular mesmo assim.
+      corda: (o) => o === 'nao' || o === (s.podeCorda ? 'sim' : 'quero') || (o === 'gradual' && s.podeEntrar),
+    }[id] ?? (() => true);
+    const itens = motivos && [s.dores.length && 'dor', s.liberado && 'liberado', s.idoso && 'idoso', s.semImpacto && 'semImpacto']
+      .filter(Boolean).map((motivo) => motivos[motivo]);
+    return { id, ...p, ...(itens && { itens }), opcoes: p.opcoes.filter((o) => vale(o.id)) };
   });
 }
 
@@ -140,8 +146,10 @@ export function montar(m, catalogo, respostas, { alturaCm, semana, data }) {
   const inicio = Math.max(1, semana);
   const dias = s.idoso ? '3' : r.dias;
   const objetivo = s.pesoBaixo && r.objetivo === 'emagrecer' ? 'saude' : r.objetivo;
-  const corda = !s.leve && ['transicao', 'ambas', 'so'].includes(r.corda);
-  const entrada = r.corda === 'gradual';
+  const contra = !s.podeCorda && r.corda === 'quero' && r.avisoCorda === 'sim';
+  const corda = contra || (s.podeCorda && r.corda === 'sim');
+  // Quem desiste no aviso fica com o recomendado: a entrada gradual, onde ela cabe, ou só caminhada.
+  const entrada = s.podeEntrar && !contra && r.corda !== 'nao';
 
   const permitidos = permitidosPara(m, catalogo, s);
   const treinos = montarTreinos(m, permitidos, r, s, dias);
@@ -159,9 +167,7 @@ export function montar(m, catalogo, respostas, { alturaCm, semana, data }) {
   }), inicio);
 
   const ritmo = s.comecando || s.leve ? 'comecando' : 'treina';
-  // Na transição não há meta própria: a caminhada segue a tabela da corda, que a diminui até zero.
-  const caminhada = corda && r.corda === 'transicao' ? null : corda && r.corda === 'so' ? [{ minutos: 0 }]
-    : m.caminhada[objetivo === 'emagrecer' && !s.leve ? `${ritmo}Emagrecer` : ritmo];
+  const caminhada = m.caminhada[objetivo === 'emagrecer' && !s.leve ? `${ritmo}Emagrecer` : ritmo];
 
   const puxa = Object.values(m.padroes[r.local].puxar).flat();
   const avisos = [
@@ -170,8 +176,8 @@ export function montar(m, catalogo, respostas, { alturaCm, semana, data }) {
     s.pesoBaixo && r.objetivo === 'emagrecer' && 'pesoBaixo',
     s.idoso && 'idoso',
     entrada && 'entradaCorda',
-    corda && s.semImpacto && 'cordaPeso',
-    corda && r.corda === 'so' && 'soCorda',
+    contra && 'cordaContra',
+    s.semImpacto && !s.leve && !entrada && !corda && 'semImpacto',
     !usados.some((id) => puxa.includes(id)) && 'semPuxar',
     objetivo === 'forca' && s.equipamento && !s.equipamento.includes('halteres') && 'forcaSemPeso',
     objetivo === 'emagrecer' && 'emagrecer',
@@ -181,7 +187,7 @@ export function montar(m, catalogo, respostas, { alturaCm, semana, data }) {
   return {
     plano: {
       semana: semanaDe(m.semanas[corda ? 'comCorda' : 'semCorda'][dias]),
-      treinos, permitidos, fases, ...(caminhada && { caminhada: emSemanas(caminhada, inicio) }),
+      treinos, permitidos, fases, ...(!corda && { caminhada: emSemanas(caminhada, inicio) }),
       ...(entrada && { corda: { etapa: 'preparo', desde: data } }),
     },
     avisos,

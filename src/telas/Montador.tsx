@@ -174,7 +174,7 @@ function Proposta({ dados, respostas, titulo, sentido, aoTerminar, emAjustes }: 
             return <div key={dia} style={{ display: 'contents' }}><dt>{nome}</dt><dd>{oQue}</dd></div>;
           })}
         </dl>
-        {plano.caminhada ? plano.caminhada[0].minutos > 0 && (
+        {plano.caminhada ? (
           <p>Caminhada: comece com {plano.caminhada[0].minutos} min por semana, somados em qualquer dia{plano.caminhada.length > 1 && `, até chegar a ${plano.caminhada.at(-1)!.minutos}`}.</p>
         ) : <p>Caminhada: comece com {planoPadrao.corda.fases[0].caminhadaMin} min por semana, somados em qualquer dia. Conforme a corda cresce, ela diminui, até ficar só a corda.</p>}
       </div>
