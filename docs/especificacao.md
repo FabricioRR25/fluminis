@@ -53,6 +53,7 @@ Alternativas descartadas: só arquivo no aparelho (PC e celular ficariam diferen
 
 ### Trocar exercício
 - Em cada exercício ainda não começado, de hoje em diante. Oferece só o mesmo `movimento`, entre os `permitidos` do plano; sem essa lista, o catálogo todo
+- Abre um popup. Depois da escolha, um círculo enche por 2,5 s, com "Cancelar"; a troca só é gravada quando ele fecha
 - "Só hoje" grava o plano trocado no dia e o de antes no dia seguinte. "Daqui em diante" vale naquele treino e nos planos futuros em que couber
 - Some quando não há opção, como na panturrilha
 

@@ -8,6 +8,7 @@ import { planoDe, planoPadrao } from '../plano';
 import type { Exercicio, FaseAcademia, Letra } from '../plano';
 import { prepararSom } from '../sinal';
 import { BotaoComoFazer } from './ComoFazer';
+import { Troca } from './Troca';
 
 interface UltimaVez { data: string; series: Serie[] }
 interface Sugestao { acao: 'aumentar' | 'manter'; deKg: number; ateKg: number; comSobra: boolean; repsComSobra: number }
@@ -36,7 +37,7 @@ export function Treino({ aquecimento, dados, data, letra, semana, fase, pode, fe
   const doExercicio = (id: string) => series.filter((s) => s.serie.exercicio === id);
   const ultimaDe = (id: string) => ultimaVez(treinos, id, data) as UltimaVez | null;
   const comDor = dorRecente(dados.progresso, data) !== null;
-  const [trocando, setTrocando] = useState<string | null>(null);
+  const [trocando, setTrocando] = useState<{ de: Exercicio; opcoes: Exercicio[] } | null>(null);
   const [trocado, setTrocado] = useState('');
   const anteriores = treinos.filter((t) => t.data < data);
 
@@ -60,10 +61,10 @@ export function Treino({ aquecimento, dados, data, letra, semana, fase, pode, fe
   }
 
   async function trocar(de: Exercicio, para: Exercicio, soNoDia: boolean) {
-    if (!(await dados.trocarExercicio(data, letra, de.id, para.id, soNoDia))) return;
+    if (!(await dados.trocarExercicio(data, letra, de.id, para.id, soNoDia))) return false;
     if (dados.rascunho?.data === data && dados.rascunho.exercicio === de.id) dados.definirRascunho(null);
-    setTrocando(null);
     setTrocado(`${de.nome} deu lugar a ${para.nome}, ${soNoDia ? 'só neste dia' : `daqui em diante no treino ${letra}`}.`);
+    return true;
   }
 
   return (
@@ -73,6 +74,13 @@ export function Treino({ aquecimento, dados, data, letra, semana, fase, pode, fe
         <p>{aquecimento}.</p>
       </section>
       <p className="troca-feita" role="status">{trocado}</p>
+      {/* Fora da lista, porque o exercício trocado sai dela antes de o popup fechar. */}
+      {trocando && (
+        <Troca
+          key={trocando.de.id} {...trocando} hoje={data === dados.hoje}
+          trocar={(para, soNoDia) => trocar(trocando.de, para, soNoDia)} fechar={() => setTrocando(null)}
+        />
+      )}
       {blocos.map((bloco) => (
         <section key={bloco} className={`bloco ${bloco}`}>
           {bloco === 'dupla' && lista.filter((e) => e.bloco === bloco).length > 1 && <h3>Em dupla: faça uma série de cada e só então descanse</h3>}
@@ -142,12 +150,9 @@ export function Treino({ aquecimento, dados, data, letra, semana, fase, pode, fe
                     </button>
                   )}
                   {opcoes.length > 0 && !aberto && (
-                    <button type="button" className="texto" aria-expanded={trocando === e.id} aria-label={`Trocar ${e.nome}`} onClick={() => setTrocando(trocando === e.id ? null : e.id)}>
-                      {trocando === e.id ? 'Não trocar' : 'Trocar exercício'}
+                    <button type="button" className="texto" aria-haspopup="dialog" aria-label={`Trocar ${e.nome}`} onClick={() => setTrocando({ de: e, opcoes })}>
+                      Trocar exercício
                     </button>
-                  )}
-                  {opcoes.length > 0 && !aberto && trocando === e.id && (
-                    <Troca opcoes={opcoes} hoje={data === dados.hoje} trocar={(para, soNoDia) => trocar(e, para, soNoDia)} />
                   )}
                 </li>
               );
@@ -157,37 +162,6 @@ export function Treino({ aquecimento, dados, data, letra, semana, fase, pode, fe
         </section>
       ))}
     </>
-  );
-}
-
-/** Escolher outro exercício do mesmo movimento, só no dia ou de vez. */
-function Troca({ opcoes, hoje, trocar }: { opcoes: Exercicio[]; hoje: boolean; trocar: (para: Exercicio, soNoDia: boolean) => Promise<void> }) {
-  const [id, setId] = useState('');
-  const [ocupado, setOcupado] = useState(false);
-  const para = opcoes.find((o) => o.id === id);
-  const confirmar = async (soNoDia: boolean) => {
-    setOcupado(true);
-    await trocar(para!, soNoDia);
-    setOcupado(false);
-  };
-  return (
-    <div className="troca" role="group" aria-label="Trocar por">
-      <p>Estes trabalham o mesmo movimento:</p>
-      <ul className="opcoes">
-        {opcoes.map((o) => (
-          <li key={o.id} className="linha">
-            <BotaoComoFazer id={o.id} nome={o.nome} />
-            <button type="button" aria-pressed={o.id === id} onClick={() => setId(o.id)}>{o.nome}</button>
-          </li>
-        ))}
-      </ul>
-      {para && (
-        <p className="videos">
-          <button type="button" className="botao" disabled={ocupado} onClick={() => void confirmar(true)}>{hoje ? 'Só hoje' : 'Só neste dia'}</button>
-          <button type="button" className="secundario" disabled={ocupado} onClick={() => void confirmar(false)}>Daqui em diante</button>
-        </p>
-      )}
-    </div>
   );
 }
 

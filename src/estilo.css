@@ -557,6 +557,26 @@ main:has(.montador-topo) > details { display: none; }
 /* Troca de exercício */
 .troca-feita { font-weight: 600; }
 .troca-feita:empty { display: none; }
-.troca { display: grid; gap: .75rem; padding-top: .75rem; border-top: 1px solid var(--linha); }
-.troca .linha > button:not(.miniatura) { flex: 1; min-width: 0; }
-.troca .opcoes .miniatura { min-height: 0; padding: 0; border: 0; color: var(--acao); text-align: center; }
+.popup { width: min(26rem, 100% - 2rem); max-height: calc(100dvh - 2rem); border-radius: 1.25rem; background: var(--superficie); }
+dialog.popup[open] { margin: auto; }
+.popup h2 { outline: none; font-size: 1.5rem; }
+.troca { display: grid; gap: .75rem; padding: 1.25rem 1.25rem 0; }
+.troca .opcoes button[aria-pressed] { flex: 1; min-width: 0; min-height: 4.75rem; }
+.troca .opcoes .miniatura { width: 4.75rem; min-height: 0; padding: 0; border: 0; color: var(--acao); font-size: .8125rem; text-align: center; }
+.troca .opcoes .miniatura img { height: 4.75rem; }
+.troca .linha { align-items: flex-start; }
+.troca-acoes { position: sticky; bottom: 0; display: grid; grid-template-columns: 1fr 1fr; gap: .25rem .5rem; padding: .75rem 0 .5rem; background: var(--superficie); }
+.troca-acoes > * { justify-content: center; padding-inline: .5rem; }
+.troca-acoes .texto { grid-column: 1 / -1; }
+.popup button:disabled { opacity: .45; cursor: default; }
+.trocando { justify-items: center; gap: 1rem; padding-bottom: 1.5rem; text-align: center; }
+/* O círculo enche até a troca valer e fica verde quando ela foi salva. */
+.progresso-troca { position: relative; width: 11rem; aspect-ratio: 1; margin-top: .5rem; }
+.progresso-troca img { position: absolute; inset: .875rem; width: calc(100% - 1.75rem); height: calc(100% - 1.75rem); padding: 1.5rem; border-radius: 50%; background: #fff; object-fit: contain; }
+.progresso-troca svg { width: 100%; fill: none; transform: rotate(-90deg); }
+.progresso-troca circle { stroke-width: 7; }
+.progresso-troca .trilho { stroke: var(--linha); opacity: 1; }
+.progresso-troca .feito { stroke: var(--acao); stroke-dasharray: 1 1; stroke-dashoffset: 1; animation: encher var(--espera) linear forwards; }
+.progresso-troca.pronto .feito { stroke: var(--verde); stroke-dashoffset: 0; animation: none; }
+.progresso-troca .completo { position: absolute; right: .25rem; bottom: .25rem; width: 3rem; height: 3rem; border-radius: 50%; font-size: 1.5rem; line-height: 3rem; }
+@keyframes encher { to { stroke-dashoffset: 0; } }

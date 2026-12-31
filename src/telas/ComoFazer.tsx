@@ -14,6 +14,9 @@ const guias = dados.exercicios as Record<string, Guia>;
 const LICENCA = 'CC BY-SA 4.0';
 const endereco = (imagem: string) => import.meta.env.BASE_URL + imagem;
 
+/** O primeiro desenho do exercício. */
+export const imagemDe = (id: string) => endereco(guias[id].imagens[0]);
+
 /** Miniatura do exercício; ao tocar, o guia abre por cima da tela. */
 export function BotaoComoFazer({ id, nome }: { id: string; nome: string }) {
   const janela = useRef<HTMLDialogElement>(null);
@@ -24,7 +27,7 @@ export function BotaoComoFazer({ id, nome }: { id: string; nome: string }) {
         type="button" className="miniatura" aria-label={`Como fazer: ${nome}`}
         onClick={() => { setAberta(true); janela.current?.showModal(); }}
       >
-        <img src={endereco(guias[id].imagens[0])} alt="" />
+        <img src={imagemDe(id)} alt="" />
         <span>Como fazer</span>
       </button>
       <dialog
