@@ -40,7 +40,8 @@ Alternativas descartadas: só arquivo no aparelho (PC e celular ficariam diferen
 - Semana, fase e atividade do dia, vindas de `atividadeDoDia`
 - Dia de academia: exercícios na ordem, séries, faixa de repetições, descanso e a última carga usada
 - Registro da série com carga e repetições já preenchidas pela última vez, botões grandes de mais e menos e cronômetro de descanso
-- A carga e as repetições são anotadas em um popup, já preenchido com a última vez. Ao salvar, ele fecha, o descanso começa e a tela vai até a próxima série; na dupla, abre direto a do outro exercício
+- Cada exercício tem uma linha por série. A próxima já vem com a carga e as repetições prováveis: tocar no círculo salva com esses números; tocar neles abre o popup de ajuste. Sem carga conhecida, a linha pede para escolher. Ao salvar, o descanso começa e a tela vai até a próxima série, que na dupla é a do outro exercício. Tocar em uma série feita corrige ou exclui
+- No popup, a carga e as repetições mudam deslizando uma régua (`src/telas/Regua.tsx`), nos botões de mais e menos ou digitando. A meta de repetições aparece em verde na régua. A régua anda de 1 em 1; carga quebrada é digitada e não é arredondada
 - Exercícios do bloco "dupla" aparecem juntos, com descanso só depois dos dois
 - Dia de corda: mostra a sequência (aquecer, pular e descansar, voltar à calma), como fazer e abre o cronômetro. Quando um dia não pode ser marcado, explica o motivo no lugar da caixa. Domingo: mostra descanso
 - Marcar cada exercício como feito; corda e caminhada têm uma marcação só. Tocar de novo desmarca
@@ -169,6 +170,7 @@ Legível a um braço de distância: números grandes, contraste alto, alvos de t
 - **Marca:** um halter branco acima de um rio laranja. Vem do nome: *fluminis* é "do rio" em latim. O boneco pulando fica só no que é da corda e no círculo de salvar
 - **Colunas:** toda tela tem uma coluna centralizada (`--coluna`: 40rem; Calendário e Progresso, 60rem)
 - **Abertura:** a água balança embaixo do halter, acima do nome, e a tela some assim que os dados chegam, sem espera artificial
+- **Marcar:** um círculo só com o contorno até ser feito, e verde com ✓ depois, igual no exercício, na série e na corda. Nada branco no meio do grafite, fora os desenhos
 - **Dias em círculos:** o anel fecha conforme o que foi feito. Um dia perdido fica neutro, e não há contagem de dias seguidos
 - **Cronômetro de corda:** o anel é a corda e encurta com o tempo; a figura pula ou repousa. A cor da tela inteira muda a cada troca
 - **Histórico em Progresso:** os dias com atividade, do mais novo para o mais antigo, por `historico` em `nucleo/regras.mjs`

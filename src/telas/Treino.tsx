@@ -8,6 +8,7 @@ import { planoDe, planoPadrao } from '../plano';
 import type { Exercicio, FaseAcademia, Letra } from '../plano';
 import { prepararSom } from '../sinal';
 import { BotaoComoFazer, imagemDe } from './ComoFazer';
+import { deslize, Regua } from './Regua';
 import { Troca } from './Troca';
 
 interface UltimaVez { data: string; series: Serie[] }
@@ -16,6 +17,12 @@ interface Sugestao { acao: 'aumentar' | 'manter'; deKg: number; ateKg: number; c
 const medida = (s: Serie) => (s.segundos ? `${s.segundos} s` : `${s.reps}`);
 const descrever = (s: Serie) =>
   s.segundos ? `${s.segundos} s` : s.kg === undefined ? `${s.reps} repetições` : `${numero(s.kg)} kg x ${s.reps}`;
+
+/** Os exercícios com o peso do corpo aceitam série sem carga. */
+const semCargaVale = (e: Exercicio) => e.cargaOpcional ?? e.bloco === 'final';
+
+/** Uma gravação por toque: a linha seguinte pode parar embaixo do dedo. */
+const ENTRE_TOQUES_MS = 500;
 
 function resumir({ series }: UltimaVez) {
   const [primeira] = series;
@@ -44,29 +51,41 @@ export function Treino({ aquecimento, dados, data, letra, semana, fase, pode, fe
   useEffect(() => {
     const botao = proximo && document.getElementById(`registrar-${proximo.id}`);
     botao?.focus({ preventScroll: true });
-    botao?.scrollIntoView({ block: 'center' });
+    botao?.scrollIntoView({ block: 'nearest', behavior: deslize() });
   }, [proximo]);
+  /** A série que acabou de entrar, para o círculo dela encher. */
+  const [nova, setNova] = useState('');
+  const salvando = useRef(false);
   const anteriores = treinos.filter((t) => t.data < data);
   const { rascunho } = dados;
   const aberto = pode && rascunho?.data === data ? lista.find((e) => e.id === rascunho.exercicio) : undefined;
 
+  const valoresDe = (id: string, deHoje: Serie[]) =>
+    valoresDaSerie(plano, id, semana, deHoje, ultimaDe(id)) as { kg?: number | null; reps?: number; segundos?: number };
   const abrir = (id: string, deHoje: Serie[]) => {
-    const v = valoresDaSerie(plano, id, semana, deHoje, ultimaDe(id)) as { kg?: number | null; reps?: number; segundos?: number };
+    const v = valoresDe(id, deHoje);
     dados.definirRascunho({ data, exercicio: id, indice: null, kg: numero(v.kg ?? null), valor: `${v.segundos ?? v.reps}` });
   };
+
+  /** Salva a série com o que a linha mostra. */
+  async function confirmar(serie: Serie) {
+    if (salvando.current) return;
+    salvando.current = true;
+    await salvar(serie, null);
+    setTimeout(() => { salvando.current = false; }, ENTRE_TOQUES_MS);
+  }
 
   async function salvar(serie: Serie, indice: number | null) {
     prepararSom();
     if (!(await dados.salvarSerie(data, letra, serie, indice))) return;
     if (indice !== null) { dados.definirRascunho(null); return; }
     const todas = [...series.map((s) => s.serie), serie];
+    setNova(`${serie.exercicio}-${todas.length - 1}`);
     const contagem: Record<string, number> = {};
     for (const s of todas) contagem[s.exercicio] = (contagem[s.exercicio] ?? 0) + 1;
     const passo = proximoPasso(plano, letra, semana, serie.exercicio, contagem, feitos) as { descansoS: number; proximo: string | null };
     // Em outra data é só anotação: não há o que descansar.
     if (data === dados.hoje) dados.definirDescanso(passo.descansoS ? { fim: Date.now() + passo.descansoS * 1000 } : null);
-    // Na dupla não há descanso no meio: a série do outro exercício abre em seguida.
-    if (passo.proximo && !passo.descansoS) return abrir(passo.proximo, todas.filter((s) => s.exercicio === passo.proximo));
     dados.definirRascunho(null);
     setProximo(passo.proximo ? { id: passo.proximo } : null);
   }
@@ -108,6 +127,8 @@ export function Treino({ aquecimento, dados, data, letra, semana, fase, pode, fe
             {lista.filter((e) => e.bloco === bloco).map((e) => {
               const minhas = doExercicio(e.id);
               const alvo = alvoDoExercicio(fase, e).series;
+              // Quem marcou o exercício inteiro não precisa anotar série por série.
+              const faltam = feitos.includes(e.id) ? 0 : Math.max(0, alvo - minhas.length);
               const ultima = ultimaDe(e.id);
               const sugestao = comDor ? null : (sugestaoDeCarga(plano, anteriores, e.id, semana) as Sugestao | null);
               const maisDificil: string | null = comDor ? null : sugestaoSemCarga(plano, anteriores, e.id, semana);
@@ -133,29 +154,32 @@ export function Treino({ aquecimento, dados, data, letra, semana, fase, pode, fe
                   )}
                   {maisDificil && <p className="sugestao">Você chegou ao topo das repetições. Para avançar: {maisDificil}.</p>}
                   {(pode || minhas.length > 0) && (
-                    <ul className="registradas" aria-label={`Séries de ${e.nome}`}>
+                    <ol className="lista-series" aria-label={`Séries de ${e.nome}`}>
                       {minhas.map(({ serie, indice }, i) => (
-                        <li key={indice}>
+                        <li key={indice} className={nova === `${e.id}-${indice}` ? 'feita nova' : 'feita'}>
                           <button
-                            type="button" aria-haspopup="dialog" aria-label={`Corrigir série ${i + 1}: ${descrever(serie)}`}
+                            type="button" className="valores" aria-haspopup="dialog" aria-label={`Corrigir série ${i + 1}: ${descrever(serie)}`}
                             onClick={() => dados.definirRascunho({ data, exercicio: e.id, indice, kg: numero(serie.kg ?? null), valor: `${serie.segundos ?? serie.reps}` })}
                           >
-                            {descrever(serie)}
+                            <Valores n={i + 1} {...serie} />
+                            <i className="completo" aria-hidden="true">✓</i>
                           </button>
                         </li>
                       ))}
-                      {/* Lugares das séries que faltam; a contagem já está no botão de registrar. */}
-                      {!feitos.includes(e.id) && Array.from({ length: Math.max(0, alvo - minhas.length) }, (_, i) => (
-                        <li key={`falta-${i}`} className="falta" aria-hidden="true">{minhas.length + i + 1}</li>
+                      {pode && faltam > 0 && (
+                        <ProximaSerie
+                          n={minhas.length + 1} exercicio={e} valores={valoresDe(e.id, minhas.map((m) => m.serie))} daVez={proximo?.id === e.id}
+                          ajustar={() => abrir(e.id, minhas.map((m) => m.serie))} confirmar={confirmar}
+                        />
+                      )}
+                      {Array.from({ length: Math.max(0, faltam - 1) }, (_, i) => (
+                        <li key={`falta-${i}`} className="falta" aria-hidden="true"><b>{minhas.length + i + 2}</b><i className="vazio" /></li>
                       ))}
-                    </ul>
+                    </ol>
                   )}
-                  {pode && (
-                    <button
-                      type="button" id={`registrar-${e.id}`} aria-haspopup="dialog"
-                      className={`${proximo?.id === e.id ? 'botao' : 'secundario'} registrar`} onClick={() => abrir(e.id, minhas.map((m) => m.serie))}
-                    >
-                      {minhas.length < alvo ? `Registrar série ${minhas.length + 1}` : 'Registrar série extra'}
+                  {pode && !faltam && (
+                    <button type="button" className="texto" aria-haspopup="dialog" aria-label={`Adicionar série de ${e.nome}`} onClick={() => abrir(e.id, minhas.map((m) => m.serie))}>
+                      + Adicionar série
                     </button>
                   )}
                   {opcoes.length > 0 && (
@@ -174,16 +198,58 @@ export function Treino({ aquecimento, dados, data, letra, semana, fase, pode, fe
   );
 }
 
+function Valores({ n, kg, reps, segundos }: { n: number; kg?: number | null; reps?: number; segundos?: number }) {
+  return (
+    <>
+      <b>{n}</b>
+      {segundos ? <span>{segundos} <small>s</small></span> : (
+        <>
+          <span>{kg == null ? <small>sem carga</small> : <>{numero(kg)} <small>kg</small></>}</span>
+          <span>{reps} <small>rep.</small></span>
+        </>
+      )}
+    </>
+  );
+}
+
+/** A linha da próxima série, já com os números prováveis: tocar neles ajusta, tocar no círculo salva. */
+function ProximaSerie({ n, exercicio, valores: { kg, reps, segundos }, daVez, ajustar, confirmar }: {
+  n: number; exercicio: Exercicio; valores: { kg?: number | null; reps?: number; segundos?: number };
+  daVez: boolean; ajustar: () => void; confirmar: (serie: Serie) => void;
+}) {
+  const semCarga = !segundos && kg == null && !semCargaVale(exercicio);
+  const serie: Serie = { exercicio: exercicio.id, ...(segundos ? { segundos } : { ...(kg != null && { kg }), reps }) };
+  return (
+    <li className={daVez ? 'proxima vez' : 'proxima'}>
+      <button type="button" className="valores" aria-haspopup="dialog" aria-label={`Ajustar série ${n} de ${exercicio.nome}`} onClick={ajustar}>
+        {semCarga ? <><b>{n}</b><span className="escolher">Escolher a carga</span></> : <Valores n={n} kg={kg} reps={reps} segundos={segundos} />}
+      </button>
+      <button
+        type="button" id={`registrar-${exercicio.id}`} className="confirmar" aria-haspopup={semCarga ? 'dialog' : undefined}
+        aria-label={semCarga ? `Escolher a carga da série ${n}` : `Salvar série ${n}: ${descrever(serie)}`}
+        onClick={() => (semCarga ? ajustar() : confirmar(serie))}
+      >
+        <i className="vazio" aria-hidden="true" />
+      </button>
+    </li>
+  );
+}
+
 /** Popup para anotar a carga e as repetições de uma série, ou corrigir uma já salva. */
-function PopupSerie({ exercicio, rascunho, fase, ultima, numeros, mudar, salvar, excluir }: {
+function PopupSerie({ exercicio, rascunho: inicial, fase, ultima, numeros, mudar, salvar, excluir }: {
   exercicio: Exercicio; rascunho: Rascunho; fase: FaseAcademia; ultima: UltimaVez | null;
   /** Posição, no registro do dia, das séries já feitas deste exercício. */
   numeros: number[]; mudar: (r: Rascunho | null) => void;
   salvar: (serie: Serie, indice: number | null) => Promise<void>; excluir: (indice: number) => Promise<void>;
 }) {
   const porTempo = exercicio.medida === 'segundos';
-  const cargaOpcional = exercicio.cargaOpcional ?? exercicio.bloco === 'final';
+  const cargaOpcional = semCargaVale(exercicio);
+  // Os números ficam aqui enquanto a régua anda; o aplicativo só guarda o rascunho quando ela para.
+  const [rascunho, setRascunho] = useState(inicial);
+  const guardar = useRef(0);
+  useEffect(() => () => clearTimeout(guardar.current), []);
   const alvo = alvoDoExercicio(fase, exercicio);
+  const meta: [number, number] = porTempo ? [exercicio.segundosMin!, exercicio.segundosMax!] : [alvo.repsMin, alvo.repsMax];
   const nova = numeros.length + 1;
   const vez = rascunho.indice !== null ? `Corrigir série ${numeros.indexOf(rascunho.indice) + 1}`
     : nova > alvo.series ? `Série ${nova} (extra)` : `Série ${nova} de ${alvo.series}`;
@@ -194,7 +260,13 @@ function PopupSerie({ exercicio, rascunho, fase, ultima, numeros, mudar, salvar,
   // O foco vai para o título: em um campo, o teclado do celular abriria por cima.
   useEffect(() => { janela.current?.showModal(); titulo.current?.focus(); }, []);
 
-  const escrever = (campo: 'kg' | 'valor', texto: string) => { setErro(''); mudar({ ...rascunho, [campo]: texto }); };
+  const escrever = (campo: 'kg' | 'valor', texto: string) => {
+    const novo = { ...rascunho, [campo]: texto };
+    setErro('');
+    setRascunho(novo);
+    clearTimeout(guardar.current);
+    guardar.current = window.setTimeout(() => mudar(novo), 400);
+  };
 
   async function enviar() {
     const kg = lerNumero(rascunho.kg);
@@ -206,29 +278,38 @@ function PopupSerie({ exercicio, rascunho, fase, ultima, numeros, mudar, salvar,
       return setErro(`Digite ${porTempo ? 'os segundos' : 'as repetições'}, de ${min} a ${max}.`);
     }
     setOcupado(true);
+    clearTimeout(guardar.current);
     await salvar({ exercicio: exercicio.id, ...(porTempo ? { segundos: valor } : { ...(kg !== null && { kg }), reps: valor }) }, rascunho.indice);
     setOcupado(false);
   }
 
   return (
     // Tocar fora não fecha: quem só quer esconder o teclado perderia o que digitou.
-    <dialog ref={janela} className="popup" aria-labelledby="serie-titulo" onClose={() => mudar(null)}>
+    <dialog ref={janela} className="popup folha" aria-labelledby="serie-titulo" onClose={() => mudar(null)}>
       <form className="serie" noValidate onSubmit={(e) => { e.preventDefault(); if (!ocupado) void enviar(); }}>
         <div className="serie-topo">
           <img src={imagemDe(exercicio.id)} alt="" />
           <div>
             <h2 id="serie-titulo" ref={titulo} tabIndex={-1}>{exercicio.nome}</h2>
-            <p><strong>{vez}</strong></p>
-            <p>Meta: {porTempo ? `${faixa([exercicio.segundosMin!, exercicio.segundosMax!])} segundos` : `${faixa([alvo.repsMin, alvo.repsMax])} repetições`}</p>
+            <p>{vez}</p>
           </div>
+        </div>
+        <div className="serie-etapas" aria-hidden="true">
+          {Array.from({ length: Math.max(alvo.series, nova - (rascunho.indice === null ? 0 : 1)) }, (_, i) => (
+            <i key={i} className={i === (rascunho.indice === null ? numeros.length : numeros.indexOf(rascunho.indice)) ? 'atual' : i < numeros.length ? 'feita' : ''} />
+          ))}
         </div>
         {ultima && <p className="ultima">Última vez, {diaCurtoComMes(ultima.data)}: {resumir(ultima)}</p>}
         {!porTempo && (
-          <Passo nome={cargaOpcional ? 'Carga em kg, se usar' : 'Carga em kg'} unidade="kg" texto={rascunho.kg} passo={1} minimo={0} mudar={(t) => escrever('kg', t)} />
+          <Passo
+            nome={cargaOpcional ? 'Carga em kg, se usar' : 'Carga em kg'} unidade="kg" texto={rascunho.kg} passo={1} minimo={0}
+            regua={{ max: 300, espaco: 12, rotulo: 5 }} mudar={(t) => escrever('kg', t)}
+          />
         )}
         <Passo
           nome={porTempo ? 'Segundos' : 'Repetições'} unidade={porTempo ? 'segundos' : 'repetição'} texto={rascunho.valor}
           passo={porTempo ? 5 : 1} minimo={1} mudar={(t) => escrever('valor', t)}
+          dica={`Meta: ${faixa(meta)}`} regua={porTempo ? { max: 300, espaco: 12, rotulo: 5, meta } : { max: 50, espaco: 44, rotulo: 1, meta }}
         />
         {erro && <p className="erro-campo" role="alert">{erro}</p>}
         <p className="serie-acoes">
@@ -241,16 +322,21 @@ function PopupSerie({ exercicio, rascunho, fase, ultima, numeros, mudar, salvar,
   );
 }
 
-function Passo({ nome, unidade, texto, passo, minimo, mudar }: {
-  nome: string; unidade: string; texto: string; passo: number; minimo: number; mudar: (texto: string) => void;
+function Passo({ nome, unidade, texto, passo, minimo, dica, regua, mudar }: {
+  nome: string; unidade: string; texto: string; passo: number; minimo: number; dica?: string;
+  regua: { max: number; espaco: number; rotulo: number; meta?: [number, number] }; mudar: (texto: string) => void;
 }) {
   const somar = (n: number) => mudar(numero(Math.max(minimo, Math.round(((lerNumero(texto) ?? 0) + n) * 100) / 100)));
   return (
-    <div className="passo" role="group" aria-label={nome}>
-      <span>{nome}</span>
+    <div className="passo medidor" role="group" aria-label={nome}>
+      <span>{nome}{dica && <small>{dica}</small>}</span>
       <button type="button" aria-label={`Menos ${passo} ${unidade}`} onClick={() => somar(-passo)}>−</button>
-      <input inputMode="decimal" autoComplete="off" aria-label={nome} value={texto} onFocus={(e) => e.target.select()} onChange={(e) => mudar(e.target.value)} />
+      <input
+        inputMode="decimal" autoComplete="off" aria-label={nome} placeholder="–" value={texto}
+        onFocus={(e) => e.target.select()} onChange={(e) => mudar(e.target.value)}
+      />
       <button type="button" aria-label={`Mais ${passo} ${unidade}`} onClick={() => somar(passo)}>+</button>
+      <Regua valor={lerNumero(texto)} min={minimo} {...regua} mudar={(n) => mudar(numero(n))} />
     </div>
   );
 }
