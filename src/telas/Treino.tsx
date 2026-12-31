@@ -183,8 +183,9 @@ export function Treino({ aquecimento, dados, data, letra, semana, fase, pode, fe
                     </button>
                   )}
                   {opcoes.length > 0 && (
-                    <button type="button" className="texto" aria-haspopup="dialog" aria-label={`Trocar ${e.nome}`} onClick={() => setTrocando({ de: e, opcoes })}>
-                      Trocar exercício
+                    <button type="button" className="trocar-exercicio" aria-haspopup="dialog" aria-label={`Trocar ${e.nome}`} onClick={() => setTrocando({ de: e, opcoes })}>
+                      <svg className="icone" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h15l-4-4M20 16H5l4 4" /></svg>
+                      Trocar
                     </button>
                   )}
                 </li>

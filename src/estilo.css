@@ -278,6 +278,13 @@ main a:not([class]) { color: var(--acao); font-weight: 700; }
 }
 .miniatura img { width: 100%; height: 5.75rem; padding: .25rem; border: 1px solid var(--linha); border-radius: .75rem; background: #fff; object-fit: contain; }
 
+/* Do lado oposto ao "Como fazer" e com outra cara, para um não ser tocado no lugar do outro. */
+.trocar-exercicio {
+  display: flex; align-items: center; gap: .5rem; min-height: 2.75rem; margin: .75rem 0 0 auto; padding: 0 .875rem;
+  border: 1px solid var(--contorno); border-radius: .75rem; background: none; color: inherit; font: inherit; font-size: 1rem; font-weight: 600; cursor: pointer;
+}
+.trocar-exercicio .icone { width: 1.125rem; }
+
 /* Registro das séries */
 .ultima, .sugestao { margin-top: .5rem; font-size: 1rem; }
 .ultima { color: var(--apoio); }

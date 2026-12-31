@@ -68,6 +68,7 @@ Alternativas descartadas: só arquivo no aparelho (PC e celular ficariam diferen
 - Até 5 mensagens por pessoa em 24 horas
 
 ### Trocar exercício
+- O botão "Trocar" fica no canto direito do cartão, longe de "Como fazer", para um não ser tocado no lugar do outro
 - Em cada exercício ainda não começado, de hoje em diante. Oferece só o mesmo `movimento`, entre os `permitidos` do plano; sem essa lista, o catálogo todo
 - Abre um popup. A troca é gravada no toque da escolha, enquanto um círculo enche por meio segundo. Se o aparelho demorar para gravar, o círculo gira até terminar. Não há "Cancelar": para desfazer, é só trocar de novo
 - "Só hoje" grava o plano trocado no dia e o de antes no dia seguinte. "Daqui em diante" vale naquele treino e nos planos futuros em que couber
