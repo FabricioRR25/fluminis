@@ -3,7 +3,6 @@
   "short_name": "Fluminis",
   "description": "Treino do dia, corda e progresso",
   "lang": "pt-BR",
-  "id": "./",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",

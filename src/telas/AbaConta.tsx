@@ -3,9 +3,11 @@ import type { ReactNode } from 'react';
 import { textoDaSincronizacao } from '../conta';
 import type { Dados } from '../estado';
 import { diaPorExtenso } from '../formato';
+import { abertoComoApp } from '../instalar';
 import { SecaoConta } from './Conta';
 import { Exportar, Importar } from './Copia';
 import { EntradaCorda } from './EntradaCorda';
+import { Instalar } from './Instalar';
 import { CaixaDeMensagens, naoLidas } from './Mensagens';
 import { Montador } from './Montador';
 import { FormularioPerfil } from './Perfil';
@@ -22,6 +24,7 @@ function partesDe(dados: Dados): Parte[] {
     { id: 'perfil', nome: 'Perfil e metas', resumo: 'Altura, peso inicial, data de início e metas', Tela: Perfil },
     ...(conta.configurada ? [{ id: 'acesso', nome: 'Login e sincronização', resumo: conta.email ? textoDaSincronizacao(conta) : 'Entrar na conta', Tela: Acesso }] : []),
     { id: 'copia', nome: 'Cópia de segurança', resumo: ultimaCopia ? `Última: ${diaPorExtenso(ultimaCopia)}` : 'Você ainda não exportou', Tela: Copia },
+    ...(abertoComoApp() ? [] : [{ id: 'instalar', nome: 'Instalar o aplicativo', resumo: 'Fluminis na tela inicial, como um aplicativo', Tela: Instalar }]),
   ];
 }
 

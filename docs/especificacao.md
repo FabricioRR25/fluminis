@@ -68,7 +68,7 @@ Alternativas descartadas: só arquivo no aparelho (PC e celular ficariam diferen
 - Até 5 mensagens por pessoa em 24 horas
 
 ### Trocar exercício
-- O botão "Trocar" fica no canto direito do cartão, longe de "Como fazer", para um não ser tocado no lugar do outro
+- "Como fazer" e "Trocar" são botões iguais no pé do cartão, um em cada ponta, para um não ser tocado no lugar do outro. O desenho também abre "Como fazer"
 - Em cada exercício ainda não começado, de hoje em diante. Oferece só o mesmo `movimento`, entre os `permitidos` do plano; sem essa lista, o catálogo todo
 - Abre um popup. A troca é gravada no toque da escolha, enquanto um círculo enche por meio segundo. Se o aparelho demorar para gravar, o círculo gira até terminar. Não há "Cancelar": para desfazer, é só trocar de novo
 - "Só hoje" grava o plano trocado no dia e o de antes no dia seguinte. "Daqui em diante" vale naquele treino e nos planos futuros em que couber
@@ -112,8 +112,10 @@ Alternativas descartadas: só arquivo no aparelho (PC e celular ficariam diferen
 - Alertas de `resumoDaSemana`
 
 ### Conta
-- Abre em um menu; cada opção tem a sua tela e o seu endereço (`#conta/treino`, `mensagens`, `perfil`, `acesso`, `copia`), e o voltar do celular volta ao menu. Mensagens só aparece para a conta dona
+- Abre em um menu; cada opção tem a sua tela e o seu endereço (`#conta/treino`, `mensagens`, `perfil`, `acesso`, `copia`, `instalar`), e o voltar do celular volta ao menu. Mensagens só aparece para a conta dona
 - Perfil: altura, peso inicial, data de início e metas
+- Instalar o aplicativo: só aparece no navegador, não no aplicativo instalado. Tem o botão, quando o navegador permite, o passo a passo do aparelho e como tirar o "Treino 2027" antigo
+- O manifesto não tem `id`: o navegador o resolve pela raiz do domínio, e o aplicativo antigo e o novo ficavam com a mesma identidade. Sem ele, vale o endereço com a pasta
 - Entrar, sair e estado da sincronização
 - Créditos das ilustrações
 - Exportar e importar o progresso

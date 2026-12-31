@@ -278,12 +278,20 @@ main a:not([class]) { color: var(--acao); font-weight: 700; }
 }
 .miniatura img { width: 100%; height: 5.75rem; padding: .25rem; border: 1px solid var(--linha); border-radius: .75rem; background: #fff; object-fit: contain; }
 
-/* Do lado oposto ao "Como fazer" e com outra cara, para um não ser tocado no lugar do outro. */
-.trocar-exercicio {
-  display: flex; align-items: center; gap: .5rem; min-height: 2.75rem; margin: .75rem 0 0 auto; padding: 0 .875rem;
+/* Um em cada ponta, para não tocar em um no lugar do outro. */
+.acoes-exercicio { display: flex; justify-content: space-between; margin-top: .75rem; }
+.acao-exercicio {
+  display: flex; align-items: center; gap: .5rem; min-height: 2.75rem; padding: 0 .875rem;
   border: 1px solid var(--contorno); border-radius: .75rem; background: none; color: inherit; font: inherit; font-size: 1rem; font-weight: 600; cursor: pointer;
 }
-.trocar-exercicio .icone { width: 1.125rem; }
+.acao-exercicio .icone { width: 1.125rem; }
+
+.instalar { max-width: 40rem; }
+.instalar + .instalar { margin-top: 1rem; }
+.instalar > * + * { margin-top: .75rem; }
+.instalar .botao { width: 100%; justify-content: center; }
+.instalar ol { padding-left: 1.5rem; list-style: decimal; }
+.instalar li + li { margin-top: .5rem; }
 
 /* Registro das séries */
 .ultima, .sugestao { margin-top: .5rem; font-size: 1rem; }
@@ -611,6 +619,7 @@ summary { min-height: 3rem; line-height: 3rem; color: var(--acao); font-weight: 
   .exercicios .miniatura { width: 4.75rem; }
   .exercicios .miniatura img { height: 4.75rem; }
   .exercicios .linha { gap: .625rem; }
+  .acao-exercicio { gap: .375rem; padding: 0 .625rem; }
   .bloco.dupla { padding-left: .5rem; }
   .entrada:has(.montador-topo) { padding-top: max(.75rem, env(safe-area-inset-top)); }
   .entrada:has(.montador-topo) .entrada-marca { display: none; }

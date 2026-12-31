@@ -21,17 +21,21 @@ export const musculosDe = (id: string) => guias[id].musculos;
 export const imagemDe = (id: string) => endereco(guias[id].imagens[0]);
 
 /** Miniatura do exercício; ao tocar, o guia abre por cima da tela. */
-export function BotaoComoFazer({ id, nome }: { id: string; nome: string }) {
+/** `parte`: no cartão do treino, o desenho e o botão ficam em lugares diferentes, e o leitor de tela lê só o botão. */
+export function BotaoComoFazer({ id, nome, parte }: { id: string; nome: string; parte?: 'desenho' | 'botao' }) {
   const janela = useRef<HTMLDialogElement>(null);
   const [aberta, setAberta] = useState(false);
   return (
     <>
       <button
-        type="button" className="miniatura" aria-label={`Como fazer: ${nome}`}
+        type="button" className={parte === 'botao' ? 'acao-exercicio' : 'miniatura'} aria-label={`Como fazer: ${nome}`} aria-haspopup="dialog"
+        {...(parte === 'desenho' && { 'aria-hidden': true, tabIndex: -1 })}
         onClick={() => { setAberta(true); janela.current?.showModal(); }}
       >
-        <img src={imagemDe(id)} alt="" loading="lazy" decoding="async" />
-        <span>Como fazer</span>
+        {parte === 'botao'
+          ? <svg className="icone" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM12 11.5v5M12 7.5v.01" /></svg>
+          : <img src={imagemDe(id)} alt="" loading="lazy" decoding="async" />}
+        {parte !== 'desenho' && <span>Como fazer</span>}
       </button>
       <dialog
         ref={janela} aria-label={`Como fazer: ${nome}`} onClose={() => setAberta(false)}

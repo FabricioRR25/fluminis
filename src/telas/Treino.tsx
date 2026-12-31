@@ -142,7 +142,7 @@ export function Treino({ aquecimento, dados, data, letra, semana, fase, pode, fe
                     {porSeries.includes(e.id)
                       ? <div className="marca-feito"><i className="completo" role="img" aria-label="Feito">✓</i><span>{conteudo}</span></div>
                       : marca(e.id, conteudo, e.id)}
-                    <BotaoComoFazer id={e.id} nome={e.nome} />
+                    <BotaoComoFazer id={e.id} nome={e.nome} parte="desenho" />
                   </div>
                   {ultima && <p className="ultima">Última vez, {diaCurtoComMes(ultima.data)}: {resumir(ultima)}</p>}
                   {sugestao?.acao === 'aumentar' && (
@@ -182,12 +182,15 @@ export function Treino({ aquecimento, dados, data, letra, semana, fase, pode, fe
                       + Adicionar série
                     </button>
                   )}
-                  {opcoes.length > 0 && (
-                    <button type="button" className="trocar-exercicio" aria-haspopup="dialog" aria-label={`Trocar ${e.nome}`} onClick={() => setTrocando({ de: e, opcoes })}>
-                      <svg className="icone" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h15l-4-4M20 16H5l4 4" /></svg>
-                      Trocar
-                    </button>
-                  )}
+                  <div className="acoes-exercicio">
+                    <BotaoComoFazer id={e.id} nome={e.nome} parte="botao" />
+                    {opcoes.length > 0 && (
+                      <button type="button" className="acao-exercicio trocar-exercicio" aria-haspopup="dialog" aria-label={`Trocar ${e.nome}`} onClick={() => setTrocando({ de: e, opcoes })}>
+                        <svg className="icone" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h15l-4-4M20 16H5l4 4" /></svg>
+                        Trocar
+                      </button>
+                    )}
+                  </div>
                 </li>
               );
             })}
