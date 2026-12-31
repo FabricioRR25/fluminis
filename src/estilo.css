@@ -412,9 +412,10 @@ html:has(dialog[open]) { overflow: hidden; }
 .pulador .perna { stroke-width: 14; }
 .pulador .fio { stroke-width: 4; vector-effect: non-scaling-stroke; transform-origin: 100px 104px; }
 .pulador .chao { stroke-width: 4; opacity: .25; }
-.descansando .fio { transform: scaleY(-1); }
+.descansando .folego { transform-origin: 100px 120px; animation: respirar 3.6s ease-in-out infinite; }
 .pulando .fio { animation: girar .56s infinite; }
 .pulando .corpo { animation: saltar .56s infinite; }
+@keyframes respirar { 45%, 55% { transform: scale(1.035, 1.03); } }
 @keyframes saltar {
   0%, 22%, 78%, 100% { transform: none; }
   22% { animation-timing-function: cubic-bezier(.2, .6, .4, 1); }
@@ -423,10 +424,10 @@ html:has(dialog[open]) { overflow: hidden; }
 .mostrador { position: relative; container-type: inline-size; width: max(11rem, min(88vw, 100dvh - 26.5rem, 26rem)); margin: .75rem auto; aspect-ratio: 1; }
 .anel { position: absolute; inset: 0; width: 100%; height: 100%; transform: rotate(-90deg); fill: none; }
 .trilho { stroke: currentColor; stroke-width: 4; opacity: .25; }
-.resta { stroke: #fff; stroke-width: 20; stroke-dasharray: 1 1; transition: stroke-dashoffset .2s linear; }
 .corda-base { stroke: var(--fio); stroke-width: 15; }
-.corda-trama { stroke: var(--trama); stroke-width: 15; stroke-dasharray: 2.5 7; }
-.mostrador .pulador { position: absolute; top: 11%; left: 50%; width: 28%; translate: -50%; }
+.corda-trama { stroke: var(--trama); stroke-width: 15; }
+/* Em camada própria, o boneco se mexe sem redesenhar o anel nem o tempo. */
+.mostrador .pulador { will-change: transform; position: absolute; top: 11%; left: 50%; width: 28%; translate: -50%; }
 .mostrador .tempo { position: absolute; inset: auto 0 16%; font-size: 29cqi; }
 .contas { display: flex; flex-wrap: wrap; justify-content: center; gap: .5rem; margin-top: .5rem; }
 .contas i { width: 1rem; height: 1rem; border: 2px solid currentColor; border-radius: 50%; }
@@ -579,7 +580,7 @@ summary { min-height: 3rem; line-height: 3rem; color: var(--acao); font-weight: 
 @media (prefers-reduced-motion: reduce) {
   .montador .slide, .folha[open], .folha::backdrop, .feita.nova .completo { animation: none; }
   .marca-feito input, .marca-feito input::before { transition: none; }
-  .pulando .fio, .pulando .corpo, #abertura .rio { animation: none; }
+  .pulando .fio, .pulando .corpo, .descansando .folego, #abertura .rio { animation: none; }
   #abertura.saindo, .abas::before, .andamento ::-webkit-progress-value { transition: none; }
 }
 

@@ -43,19 +43,24 @@ const TONS: Record<Tipo, [number, number, number][]> = {
 };
 
 let agenda: { inicio: number; desvio: number; sons: OscillatorNode[] } | null = null;
+let visto = -1;
 
 export function calar() {
-  agenda?.sons.forEach((som) => som.disconnect());
+  // Só desligar não basta: o som marcado continuaria existindo até a hora dele.
+  agenda?.sons.forEach((som) => { som.stop(); som.disconnect(); });
   agenda = null;
 }
 
 /**
  * Deixa todos os sinais marcados no relógio do áudio, que não atrasa com a aba escondida.
- * Chamar sempre: só remarca se o início mudar ou se o áudio tiver parado no meio.
+ * Chamar sempre: só remarca se o início mudar ou se o áudio tiver parado no meio. Com o relógio do áudio preso, como
+ * ao abrir um fone Bluetooth, espera: remarcar a cada chamada juntaria centenas de sons e pesaria no aparelho.
  */
 export function agendarSinais(inicio: number, sinais: Sinal[]) {
   if (audio?.state !== 'running') return;
   const contexto = audio;
+  if (contexto.currentTime === visto) return;
+  visto = contexto.currentTime;
   const desvio = Date.now() / 1000 - contexto.currentTime;
   if (agenda?.inicio === inicio && Math.abs(agenda.desvio - desvio) < 0.25) return;
   calar();

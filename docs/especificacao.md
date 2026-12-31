@@ -176,4 +176,5 @@ Legível a um braço de distância: números grandes, contraste alto, alvos de t
 - **Cronômetro de corda:** o anel é a corda e encurta com o tempo; a figura pula ou repousa. A cor da tela inteira muda a cada troca
 - **Histórico em Progresso:** os dias com atividade, do mais novo para o mais antigo, por `historico` em `nucleo/regras.mjs`
 - **Trocar de tela:** pelo menu ou arrastando para os lados (`src/arraste.ts`); a tela vizinha acompanha o dedo. Não vale na borda, no gráfico nem em campos
+- **Cronômetro de corda:** o boneco pula em "Pule" e, em "Descanse" ou na pausa, fica em pé com a corda na mão, respirando. O anel anda em passos, sem máscara nem transição, para não pesar no celular
 - **Menos movimento:** com essa opção ligada no aparelho, as animações param
