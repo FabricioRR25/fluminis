@@ -789,6 +789,26 @@ export function sinaisDaCorda({ repeticoes, pularS, descansarS }) {
   return [...sinais, { s: repeticoes * ciclo, tipo: 'fim' }];
 }
 
+/** Contagem antes de segurar: dá para largar o celular e tomar a posição. Vale também para trocar de lado. */
+export const POSICAO_S = 10;
+
+/** Em que ponto está um exercício de tempo, como a prancha; negativo é a contagem para começar. Termina no máximo do plano. */
+export function momentoDoTempo({ segundosMin, segundosMax }, decorridoS) {
+  if (decorridoS < 0) return { etapa: 'preparar', faltaS: Math.ceil(-decorridoS), feitoS: 0 };
+  const feitoS = Math.min(segundosMax, Math.floor(decorridoS));
+  return { etapa: feitoS === segundosMax ? 'fim' : feitoS >= segundosMin ? 'cumprida' : 'segurar', faltaS: segundosMax - feitoS, feitoS };
+}
+
+/** Quando tocar cada sinal do exercício de tempo, em segundos a partir do começo. */
+export function sinaisDoTempo({ segundosMin, segundosMax }) {
+  return [
+    ...[3, 2, 1].map((n) => ({ s: -n, tipo: 'contagem' })),
+    { s: 0, tipo: 'comecar' },
+    ...(segundosMin < segundosMax ? [{ s: segundosMin, tipo: 'meta' }] : []),
+    { s: segundosMax, tipo: 'fim' },
+  ];
+}
+
 /** O que foi feito em cada dia, do mais novo para o mais antigo. Dias sem nada não aparecem. */
 export function historico(progresso, hoje) {
   const colecoes = ['treinos', 'feitos', 'cordas', 'caminhadas'];

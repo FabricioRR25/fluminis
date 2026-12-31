@@ -9,6 +9,7 @@ import type { Exercicio, FaseAcademia, Letra } from '../plano';
 import { prepararSom } from '../sinal';
 import { BotaoComoFazer, imagemDe } from './ComoFazer';
 import { deslize, Regua } from './Regua';
+import { Tempo } from './Tempo';
 import { Troca } from './Troca';
 
 interface UltimaVez { data: string; series: Serie[] }
@@ -33,7 +34,7 @@ function resumir({ series }: UltimaVez) {
 
 export function Treino({ aquecimento, dados, data, letra, semana, fase, pode, feitos, porSeries, marca }: {
   dados: Dados; data: string; letra: Letra; semana: number; fase: FaseAcademia; pode: boolean;
-  aquecimento: string; feitos: string[]; porSeries: string[]; marca: (chave: string, conteudo: ReactNode, exercicio?: string) => ReactNode;
+  aquecimento: string[]; feitos: string[]; porSeries: string[]; marca: (chave: string, conteudo: ReactNode, exercicio?: string) => ReactNode;
 }) {
   const plano = planoDe(dados.progresso, data);
   const lista = plano.academia.treinos[letra];
@@ -46,6 +47,7 @@ export function Treino({ aquecimento, dados, data, letra, semana, fase, pode, fe
   const comDor = dorRecente(dados.progresso, data) !== null;
   const [trocando, setTrocando] = useState<{ de: Exercicio; opcoes: Exercicio[] } | null>(null);
   const [trocado, setTrocado] = useState('');
+  const [medindo, setMedindo] = useState<{ exercicio: Exercicio; serie: string } | null>(null);
   /** De quem é a próxima série, depois de salvar uma. Objeto novo a cada vez, para a tela ir até o botão de novo. */
   const [proximo, setProximo] = useState<{ id: string } | null>(null);
   useEffect(() => {
@@ -65,6 +67,12 @@ export function Treino({ aquecimento, dados, data, letra, semana, fase, pode, fe
   const abrir = (id: string, deHoje: Serie[]) => {
     const v = valoresDe(id, deHoje);
     dados.definirRascunho({ data, exercicio: id, indice: null, kg: numero(v.kg ?? null), valor: `${v.segundos ?? v.reps}` });
+  };
+
+  /** O cronômetro só mede: quem confere e grava é o popup da série. */
+  const terminarTempo = (medidos: number[]) => {
+    setMedindo(null);
+    dados.definirRascunho({ data, exercicio: medindo!.exercicio.id, indice: null, kg: '', valor: `${Math.min(...medidos)}`, medidos });
   };
 
   /** Salva a série com o que a linha mostra. */
@@ -101,7 +109,7 @@ export function Treino({ aquecimento, dados, data, letra, semana, fase, pode, fe
     <>
       <section className="bloco">
         <h3>Aquecimento</h3>
-        <p>{aquecimento}.</p>
+        <ol className="etapas">{aquecimento.map((etapa) => <li key={etapa}>{etapa}</li>)}</ol>
       </section>
       <p className="troca-feita" role="status">{trocado}</p>
       {/* Fora da lista, porque o exercício trocado sai dela antes de o popup fechar. */}
@@ -111,6 +119,7 @@ export function Treino({ aquecimento, dados, data, letra, semana, fase, pode, fe
           trocar={(para, soNoDia) => trocar(trocando.de, para, soNoDia)} fechar={() => setTrocando(null)}
         />
       )}
+      {medindo && <Tempo {...medindo} terminar={terminarTempo} cancelar={() => setMedindo(null)} />}
       {aberto && (
         <PopupSerie
           key={`${aberto.id}-${rascunho!.indice}`}
@@ -176,6 +185,21 @@ export function Treino({ aquecimento, dados, data, letra, semana, fase, pode, fe
                         <li key={`falta-${i}`} className="falta" aria-hidden="true"><b>{minhas.length + i + 2}</b><i className="vazio" /></li>
                       ))}
                     </ol>
+                  )}
+                  {/* Em outra data é só anotação: não há o que cronometrar. */}
+                  {pode && faltam > 0 && e.medida === 'segundos' && data === dados.hoje && (
+                    <button
+                      type="button" className="secundario registrar" aria-haspopup="dialog" aria-label={`Cronometrar série ${minhas.length + 1} de ${e.nome}`}
+                      onClick={() => {
+                        prepararSom();
+                        // O aviso do descanso tocaria no meio.
+                        dados.definirDescanso(null);
+                        setMedindo({ exercicio: e, serie: `Série ${minhas.length + 1} de ${alvo}` });
+                      }}
+                    >
+                      <svg className="icone" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6a7.5 7.5 0 1 0 0 15 7.5 7.5 0 0 0 0-15zM12 10v3.5M9.5 2.5h5" /></svg>
+                      Cronometrar série {minhas.length + 1}
+                    </button>
                   )}
                   {pode && !faltam && (
                     <button type="button" className="texto" aria-haspopup="dialog" aria-label={`Adicionar série de ${e.nome}`} onClick={() => abrir(e.id, minhas.map((m) => m.serie))}>
@@ -304,6 +328,9 @@ function PopupSerie({ exercicio, rascunho: inicial, fase, ultima, numeros, mudar
           ))}
         </div>
         {ultima && <p className="ultima">Última vez, {diaCurtoComMes(ultima.data)}: {resumir(ultima)}</p>}
+        {rascunho.medidos && (
+          <p className="ultima">No cronômetro: {rascunho.medidos.join(' s e ')} s.{exercicio.porLado && (rascunho.medidos.length > 1 ? ' Vale o lado mais curto.' : ' Só um lado.')}</p>
+        )}
         {!porTempo && (
           <Passo
             nome={cargaOpcional ? 'Carga em kg, se usar' : 'Carga em kg'} unidade="kg" texto={rascunho.kg} passo={1} minimo={0}

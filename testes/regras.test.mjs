@@ -805,3 +805,26 @@ test('o peso atual é a última pesagem até hoje, ou o do perfil', () => {
   assert.equal(R.pesoAtual(p(), '2027-02-01'), 80);
   assert.equal(R.pesoAtual(p(pesagem('2027-01-20', 78), pesagem('2027-01-11', 79), pesagem('2027-03-01', 75), pesagem('2027-01-25', 70, { excluido: true })), '2027-02-01'), 78);
 });
+
+test('exercício de tempo: conta para tomar a posição, avisa na meta e termina no máximo do plano', () => {
+  const alvo = { segundosMin: 20, segundosMax: 40 };
+  const em = (s) => { const m = R.momentoDoTempo(alvo, s); return [m.etapa, m.faltaS, m.feitoS]; };
+  assert.deepEqual(em(-R.POSICAO_S), ['preparar', 10, 0]);
+  assert.deepEqual(em(-0.1), ['preparar', 1, 0]);
+  assert.deepEqual(em(0), ['segurar', 40, 0]);
+  assert.deepEqual(em(19.9), ['segurar', 21, 19]);
+  assert.deepEqual(em(20), ['cumprida', 20, 20]);
+  assert.deepEqual(em(39.9), ['cumprida', 1, 39]);
+  // O celular pode ter dormido: nunca registra mais do que o plano pede.
+  assert.deepEqual(em(500), ['fim', 0, 40]);
+  assert.deepEqual(R.sinaisDoTempo(alvo).map((x) => [x.s, x.tipo]),
+    [[-3, 'contagem'], [-2, 'contagem'], [-1, 'contagem'], [0, 'comecar'], [20, 'meta'], [40, 'fim']]);
+  assert.equal(R.sinaisDoTempo({ segundosMin: 30, segundosMax: 30 }).some((x) => x.tipo === 'meta'), false);
+});
+
+test('todo exercício de tempo tem lembrete, e os de um lado só pedem os dois', () => {
+  const guia = ler('exercicios.json').exercicios;
+  const deTempo = R.catalogo(plano).filter((e) => e.medida === 'segundos');
+  for (const e of deTempo) assert.ok(guia[e.id].lembrete, e.id);
+  assert.deepEqual(deTempo.filter((e) => e.porLado).map((e) => e.id).sort(), ['equilibrio', 'prancha-lateral']);
+});

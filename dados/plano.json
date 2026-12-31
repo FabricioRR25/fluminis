@@ -10,8 +10,11 @@
     "domingo": { "tipo": "descanso" }
   },
   "academia": {
-    "aquecimento": "5 min de marcha no lugar e mobilidade e 2 séries leves do primeiro exercício; antes do segundo, mais 1 série leve dele",
-    "aquecimentoComCorda": "2 min de marcha no lugar e mobilidade, com círculos de tornozelo e subidas na ponta dos pés; corda; 2 min de descanso; e 2 séries leves do primeiro exercício. Antes do segundo, mais 1 série leve dele",
+    "aquecimento": ["5 min de marcha no lugar e mobilidade", "2 séries leves do primeiro exercício", "Antes do segundo exercício, mais 1 série leve dele"],
+    "aquecimentoComCorda": [
+      "2 min de marcha no lugar e mobilidade, com círculos de tornozelo e subidas na ponta dos pés", "Corda", "2 min de descanso",
+      "2 séries leves do primeiro exercício", "Antes do segundo exercício, mais 1 série leve dele"
+    ],
     "fases": [
       {
         "nome": "Adaptação", "daSemana": 1, "ateSemana": 4,
@@ -151,8 +154,8 @@
     { "id": "abdominal-infra", "nome": "Abdominal infra", "movimento": "centro", "casa": [], "cargaOpcional": true },
     { "id": "abdominal-bicicleta", "nome": "Abdominal bicicleta", "movimento": "centro", "casa": [], "cargaOpcional": true },
     { "id": "abdominal-polia", "nome": "Abdominal na polia", "movimento": "centro", "cargaOpcional": false },
-    { "id": "prancha-lateral", "nome": "Prancha lateral", "movimento": "centro", "medida": "segundos", "segundosMin": 15, "segundosMax": 30, "casa": [], "cargaOpcional": true },
-    { "id": "equilibrio", "nome": "Equilíbrio em um pé só", "movimento": "equilibrio", "medida": "segundos", "segundosMin": 10, "segundosMax": 30, "casa": [], "cargaOpcional": true }
+    { "id": "prancha-lateral", "nome": "Prancha lateral", "movimento": "centro", "medida": "segundos", "segundosMin": 15, "segundosMax": 30, "porLado": true, "casa": [], "cargaOpcional": true },
+    { "id": "equilibrio", "nome": "Equilíbrio em um pé só", "movimento": "equilibrio", "medida": "segundos", "segundosMin": 10, "segundosMax": 30, "porLado": true, "casa": [], "cargaOpcional": true }
   ],
   "corda": {
     "aquecimento": "5 min de marcha no lugar e mobilidade, com círculos de tornozelo e subidas na ponta dos pés",

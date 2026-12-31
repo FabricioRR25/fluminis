@@ -293,6 +293,14 @@ main a:not([class]) { color: var(--acao); font-weight: 700; }
 .instalar ol { padding-left: 1.5rem; list-style: decimal; }
 .instalar li + li { margin-top: .5rem; }
 
+.registrar .icone { flex: none; width: 1.375rem; margin-right: .625rem; }
+.etapas { display: grid; gap: .625rem; counter-reset: etapa; }
+.etapas li { display: flex; gap: .75rem; counter-increment: etapa; }
+.etapas li::before {
+  content: counter(etapa); flex: none; width: 1.75rem; height: 1.75rem; border-radius: 50%; background: var(--acao-claro); color: var(--acao);
+  font-size: 1rem; font-weight: 700; line-height: 1.75rem; text-align: center;
+}
+
 /* Registro das séries */
 .ultima, .sugestao { margin-top: .5rem; font-size: 1rem; }
 .ultima { color: var(--apoio); }
@@ -488,6 +496,18 @@ html:has(dialog[open]) { overflow: hidden; }
 .cronometro .aviso { text-align: left; }
 .pular .aviso { border-color: currentColor; }
 .cronometro .passo { width: 100%; max-width: 24rem; }
+/* Exercício de tempo: laranja para segurar, verde da meta em diante, para ver do chão. */
+.cronometro.segurar { background: var(--corda); color: var(--sobre-corda); }
+.cronometro.cumprida, .tempo-de-segurar.fim { background: var(--verde); color: var(--sobre-verde); }
+.tempo-de-segurar .vez { font-size: 1.125rem; font-weight: 400; }
+.tempo-de-segurar .palco p:last-child { font-weight: 700; white-space: pre-line; }
+/* Fica dentro do dia, que afasta os blocos. */
+.detalhe > .tempo-de-segurar { margin: 0; }
+.tempo-de-segurar .mostrador .tempo { inset: 0; display: grid; place-items: center; font-size: 50cqi; }
+.tempo-de-segurar .cheio { fill: none; stroke: currentColor; stroke-width: 14; }
+.tempo-de-segurar .marco { stroke: currentColor; stroke-width: 6; }
+.segurar .forte { border-color: var(--sobre-corda); background: var(--sobre-corda); color: var(--corda); }
+.cumprida .forte, .tempo-de-segurar.fim .forte { border-color: var(--sobre-verde); background: var(--sobre-verde); color: var(--verde); }
 /* Celular deitado: tempo de um lado, botões do outro. */
 @media (max-height: 30rem) and (orientation: landscape) {
   .cronometro { padding-block: .75rem; }
@@ -495,6 +515,8 @@ html:has(dialog[open]) { overflow: hidden; }
   .cronometro .contagem { grid-column: 1 / -1; }
   .cronometro h2 { font-size: 2rem; }
   .mostrador { width: min(40vw, 52dvh); margin-block: .25rem; }
+  .tempo-de-segurar .contagem { display: flex; align-items: baseline; gap: .75rem; }
+  .tempo-de-segurar .mostrador { width: min(40vw, 42dvh); }
   .cronometro.fim .comandos { grid-column: 2; grid-row: 1 / span 2; }
 }
 .passo output { font-size: 2.5rem; font-weight: 800; line-height: 3.5rem; }

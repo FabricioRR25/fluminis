@@ -3,6 +3,8 @@ import dados from '../../dados/exercicios.json';
 
 interface Guia {
   musculos: string;
+  /** O que lembrar enquanto o cronômetro do exercício corre. */
+  lembrete?: string;
   passos: string[];
   erros: string[];
   imagens: string[];
@@ -16,6 +18,7 @@ const LICENCA = 'CC BY-SA 4.0';
 const endereco = (imagem: string) => import.meta.env.BASE_URL + imagem;
 
 export const musculosDe = (id: string) => guias[id].musculos;
+export const lembreteDe = (id: string) => guias[id].lembrete;
 
 /** O primeiro desenho do exercício. */
 export const imagemDe = (id: string) => endereco(guias[id].imagens[0]);

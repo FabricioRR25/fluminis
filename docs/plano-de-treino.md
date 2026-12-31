@@ -30,6 +30,7 @@ Os números usados pelo código estão em `dados/plano.json`. Como executar cada
 | Final | 2 x 12 a 15, ou prancha de 20 a 40 s; elevação lateral, 2 x 10 a 15 | igual |
 
 - Aquecimento, sem esteira nem bicicleta: 5 min de marcha no lugar e mobilidade (na segunda e na quarta, 2 min e a corda) e 2 séries leves do primeiro exercício. Antes do segundo, mais 1 série leve dele.
+- Exercícios de tempo (prancha): parar quando a postura cair e respirar o tempo todo. O cronômetro termina no máximo da faixa. Prender o ar no esforço pode elevar muito a pressão ([Harvard Health](https://www.health.harvard.edu/heart-health/the-best-strength-building-exercise-to-lower-blood-pressure)), e a orientação é respirar devagar e sem parar ([Mayo Clinic](https://www.mayoclinichealthsystem.org/hometown-health/speaking-of-health/isometric-exercise-and-blood-pressure)). Terminar no máximo é prudência: a duração ideal ainda é discutida.
 - Termine cada série sentindo que faria mais 2 repetições.
 - Ao completar todas as séries no topo da faixa com boa técnica, aumente de 2 a 5%.
 - Nos exercícios de perna, exceto terra romeno e panturrilha, o aumento pode chegar a 10%.

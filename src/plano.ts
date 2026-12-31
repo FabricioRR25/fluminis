@@ -13,6 +13,8 @@ export interface Exercicio {
   medida?: 'segundos';
   segundosMin?: number;
   segundosMax?: number;
+  /** O tempo é de cada lado: uma série são os dois. */
+  porLado?: true;
   perna?: true;
   /** Muda o alvo do bloco: exercícios de uma articulação só ficam em faixas mais altas, com menos peso. */
   alvo?: Partial<AlvoDoBloco>;
@@ -61,7 +63,7 @@ export type Atividade =
 export type Escolha = { tipo: 'academia'; treino: Letra } | { tipo: 'corda' | 'caminhada' | 'descanso' };
 
 export interface Plano {
-  academia: { aquecimento: string; aquecimentoComCorda: string; fases: FaseAcademia[]; treinos: Record<string, Exercicio[]> };
+  academia: { aquecimento: string[]; aquecimentoComCorda: string[]; fases: FaseAcademia[]; treinos: Record<string, Exercicio[]> };
   semana: PlanoProprio['semana'];
   corda: { aquecimento: string; final: string; diasParaAvancar: number; fases: FaseCorda[]; desde?: string };
   /** Sem `fases`, a meta acompanha a fase da corda. */

@@ -147,7 +147,7 @@ function Fim({ dados, sessao, feitos, aoVoltar }: { dados: Dados; sessao: Sessao
 }
 
 /** O navegador solta a tela quando a aba some; por isso o pedido se repete na volta. */
-function useTelaLigada(ligada: boolean) {
+export function useTelaLigada(ligada: boolean) {
   useEffect(() => {
     if (!ligada || !navigator.wakeLock) return;
     let trava: WakeLockSentinel | null = null;

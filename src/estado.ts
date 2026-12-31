@@ -46,7 +46,11 @@ export function useLocal<T>(chave: string, inicial: T) {
 }
 
 /** Série aberta na tela, ainda não salva. Com `indice`, é a correção de uma série existente. */
-export interface Rascunho { data: string; exercicio: string; indice: number | null; kg: string; valor: string }
+export interface Rascunho {
+  data: string; exercicio: string; indice: number | null; kg: string; valor: string;
+  /** Segundos medidos no cronômetro, um por lado. */
+  medidos?: number[];
+}
 
 /** Sessão no cronômetro. `inicio` é o instante do primeiro pulo; ao continuar de uma pausa, ele anda para a frente. */
 export interface SessaoCorda extends Intervalos { id: string; data: string; inicio: number; pausadoEm: number | null; encerrada: boolean }

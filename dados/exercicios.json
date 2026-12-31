@@ -91,6 +91,7 @@
     },
     "prancha": {
       "musculos": "Abdômen e lombar",
+      "lembrete": "Respire sem prender o ar.\nSe o quadril cair, pare.",
       "passos": [
         "Apoie os antebraços com os cotovelos embaixo dos ombros.",
         "Contraia abdômen e glúteos e deixe o corpo reto da cabeça aos pés.",
@@ -533,6 +534,7 @@
     },
     "equilibrio": {
       "musculos": "Tornozelos, pernas e quadril",
+      "lembrete": "Fique perto do apoio.\nSe sentir tontura, pare.",
       "passos": [
         "Fique em pé ao lado de uma cadeira firme ou da parede, com a mão no apoio.",
         "Tire um pé do chão e fique ereto, olhando para a frente. Quando estiver seguro, solte a mão, mas deixe-a perto do apoio.",
@@ -1555,6 +1557,7 @@
     },
     "prancha-lateral": {
       "musculos": "Lateral da cintura e abdômen",
+      "lembrete": "Respire sem prender o ar.\nSe o quadril cair, pare.",
       "passos": [
         "Deite de lado e apoie o antebraço, com o cotovelo embaixo do ombro.",
         "Suba o quadril até o corpo ficar em linha reta.",

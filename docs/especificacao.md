@@ -101,6 +101,13 @@ Alternativas descartadas: só arquivo no aparelho (PC e celular ficariam diferen
 - A sessão em andamento fica só no aparelho e continua se a página recarregar. O último descanso conta no tempo total
 - Em dia que ainda não chegou, abre como teste e não salva
 
+### Cronômetro de exercício de tempo
+- Prancha, prancha lateral e equilíbrio têm "Cronometrar série", só no dia de hoje. Os tempos vêm do plano e o lembrete, de `dados/exercicios.json`
+- 10 s para tomar a posição, com bipe nos 3 últimos; depois conta para cima. Laranja até a meta mínima, verde dela em diante, para ver do chão
+- Termina sozinho no máximo do plano. Sustentar mais não é incentivado: o que se pede é postura firme, sem prender o ar. Ver `docs/plano-de-treino.md`
+- Com `porLado`, mede os dois lados, com 10 s para trocar, e vale o mais curto
+- Só mede: ao parar, abre o popup da série já preenchido, e é ele que confere e grava. Começar apaga o descanso, para o aviso não tocar no meio
+
 ### Progresso
 - Peso: pontos, linha de tendência das últimas 4 semanas e faixa da próxima meta do perfil. O número em destaque é a tendência, não a última pesagem
 - Cintura por mês: vale a última medida de cada mês

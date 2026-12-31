@@ -31,7 +31,7 @@ export function avisar() {
   for (const atraso of [0, 0.25]) tom(audio, audio.currentTime + atraso, 880, 0.15);
 }
 
-type Tipo = 'contagem' | 'pular' | 'descansar' | 'fim';
+type Tipo = 'contagem' | 'pular' | 'descansar' | 'fim' | 'comecar' | 'meta';
 export interface Sinal { s: number; tipo: Tipo }
 
 // Atraso, frequência e duração. Agudo e longo para pular, dois graves para descansar.
@@ -39,6 +39,8 @@ const TONS: Record<Tipo, [number, number, number][]> = {
   contagem: [[0, 660, 0.08]],
   pular: [[0, 1040, 0.5]],
   descansar: [[0, 520, 0.18], [0.25, 520, 0.18]],
+  comecar: [[0, 1040, 0.5]],
+  meta: [[0, 880, 0.12], [0.18, 1175, 0.2]],
   fim: [[0, 1040, 0.2], [0.3, 1040, 0.2], [0.6, 1040, 0.5]],
 };
 
@@ -71,5 +73,5 @@ export function agendarSinais(inicio: number, sinais: Sinal[]) {
   agenda = { inicio, desvio, sons };
 }
 
-const VIBRACOES: Partial<Record<string, number[]>> = { pular: [500], descansar: [150, 100, 150], fim: [200, 100, 200, 100, 500] };
+const VIBRACOES: Partial<Record<string, number[]>> = { pular: [500], segurar: [500], cumprida: [150, 100, 150], descansar: [150, 100, 150], fim: [200, 100, 200, 100, 500] };
 export const vibrar = (etapa: string) => { navigator.vibrate?.(VIBRACOES[etapa] ?? []); };
