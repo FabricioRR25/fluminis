@@ -8,8 +8,19 @@ Perguntas com botões que terminam em um plano próprio. Usa regras fixas, sem I
 1. **Pode montar?** Menor de 18, gravidez ou parto nos últimos 6 meses: não monta. Sintoma, doença ou dor com sinal de alerta: só depois de avaliação médica.
 2. **Ritmo.** 65 anos ou mais, dor ou liberação médica: início leve por 8 semanas e depois ritmo moderado, sem a fase de força. Quem está começando faz 4 semanas de adaptação. Os demais vão direto ao objetivo.
 3. **Exercícios.** Cada treino pede movimentos (joelho, quadril, empurrar, puxar, centro do corpo). Entra o exercício permitido menos usado na semana; o evitado é trocado por outro do mesmo movimento.
-4. **Aeróbico.** Corda só sem dor, sem restrição, antes dos 65 e com IMC abaixo de 30, pelo topo da faixa de peso. Com IMC de 30 a menos de 40, a pessoa pode escolher a entrada gradual, abaixo. Nos outros casos, caminhada.
+4. **Aeróbico.** Corda só sem dor, sem restrição, antes dos 65 e com IMC abaixo de 30. Com IMC de 30 a menos de 40, a pessoa pode escolher a entrada gradual, abaixo. Nos outros casos, caminhada.
 5. **"Quero corda".** Quem não teria corda no começo pode pedir. O site mostra por que não recomenda, com os motivos daquela pessoa, e só monta com corda se ela confirmar; o plano traz o aviso de novo. É uma escolha da pessoa, não uma recomendação. Os bloqueios do item 1 continuam valendo, e a dor registrada segue fazendo a corda voltar uma fase.
+
+## Quantos dias por semana
+| Dias | Divisão |
+|---|---|
+| 2 e 3 | Corpo inteiro, nunca em dias seguidos |
+| 4 | Cima, baixo, cima, baixo |
+| 5 | Cima com mais empurrar, baixo, cima com mais puxar, folga, baixo, cima com mais centro do corpo |
+
+- Mais dias não querem dizer mais séries: em todos, cada movimento fica entre 4 e 12 séries por semana, em 2 dias ou mais, sem se repetir em dias seguidos, e há um dia inteiro de descanso. `testes/montador.test.mjs` confere isso em todas as combinações.
+- Quem está começando pode escolher 4 ou 5, mas vê que 2 ou 3 já funcionam bem. Em casa, 4 e 5 pedem halteres: sem eles faltam exercícios para dividir.
+- Nos planos de 5 dias, a corda fica nos dias de cima e no dia sem musculação, nunca nos dias de perna.
 
 ## Entrada gradual na corda
 | Etapa | O que faz | Para passar |
@@ -32,6 +43,8 @@ Pesquisa de dezembro de 2026. **T**: trechos do texto completo consultados. **R*
 | Regra | Base | Certeza |
 |---|---|---|
 | Cada movimento em 2 ou mais dias por semana; 2 a 3 séries por exercício | [ACSM 2026](https://pmc.ncbi.nlm.nih.gov/articles/PMC12965823), 137 revisões (T) | Boa em adultos saudáveis. A revisão **não incluiu** pessoas com obesidade ou doença |
+| De 2 a 5 dias, com o mesmo limite de séries | [Pelland 2026](https://doi.org/10.1007/s40279-025-02344-w) (R): para músculo, o número de dias não mostrou efeito próprio claro; para força, mais dias ajudaram. [Revisão de 2018](https://pubmed.ncbi.nlm.nih.gov/29470825/) (R): com séries iguais, sem diferença clara na força | Boa para músculo, incerta para força. Quase nada sobre iniciantes em 4 ou 5 dias |
+| Sugerir 2 ou 3 dias a quem começa | [ACSM 2009](https://www.researchgate.net/publication/235653976_Progression_models_in_resistance_training_for_healthy_adults_ACSM_position_stand) (R): 2 a 3 dias para iniciantes, 4 a 5 para avançados | Consenso |
 | Escolher por empurrar e puxar, parte de cima e de baixo | ACSM 2026 (T) | Opinião dos autores |
 | Parar com 2 a 3 repetições de sobra | ACSM 2026 (T): ir até a falha não traz ganho | Boa; o número exato é incerto |
 | 4 a 12 séries por movimento na semana | [Pelland 2026](https://doi.org/10.1007/s40279-025-02344-w) (R): mais séries ajudam cada vez menos | Boa para a direção; os limites são escolha nossa |
@@ -57,8 +70,8 @@ Pesquisa de dezembro de 2026. **T**: trechos do texto completo consultados. **R*
 
 ## Escolhas prudentes, sem estudo direto
 - **Quais exercícios tirar em cada dor.** As pesquisas não mostram que eles fazem mal; alguns até entram na reabilitação. Saem porque aqui ninguém está vendo a pessoa treinar. Vale também para tirar o abdominal aos 65 ou mais, a flexão no chão e o avanço de quem começa.
-- As durações de 4 e 8 semanas, o prazo de 6 meses para cirurgia e parto, e 4 dias só para quem já treina e não tem dor.
-- Usar o topo da faixa de peso no IMC. Quem fica abaixo de 18,5 e pede para emagrecer recebe um plano de saúde e a sugestão de procurar orientação.
+- As durações de 4 e 8 semanas, o prazo de 6 meses para cirurgia e parto, e até 3 dias para quem tem dor ou só treina com liberação médica; aos 65 ou mais, 3 dias fixos.
+- O IMC usa a altura do perfil e o peso mais recente registrado; o montador não pergunta o peso. Quem fica abaixo de 18,5 e pede para emagrecer recebe um plano de saúde e a sugestão de procurar orientação.
 - O IMC não separa músculo de gordura. Aqui ele só decide impacto, nunca vira diagnóstico na tela.
 
 ## Para mudar uma regra

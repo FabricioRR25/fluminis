@@ -6,11 +6,9 @@ import { entradaNaCorda, proprioDoDia, segundaDaSemana, somarDias } from './regr
 const DIAS = ['segunda', 'terca', 'quarta', 'quinta', 'sexta', 'sabado', 'domingo'];
 
 /** O que as respostas querem dizer para o treino. Resposta que falta conta como o caso mais cuidadoso. */
-function situacao(m, r, alturaCm) {
+function situacao(m, r, { alturaCm, pesoKg }) {
   const dores = r.dor ?? [];
-  const faixa = m.perguntas.peso.opcoes.find((o) => o.id === r.peso);
-  // Vale o topo da faixa: na dúvida, menos impacto.
-  const imc = faixa && (faixa.ate === null ? Infinity : faixa.ate / (alturaCm / 100) ** 2);
+  const imc = alturaCm && pesoKg ? pesoKg / (alturaCm / 100) ** 2 : undefined;
   const idoso = r.idade === 'idoso';
   const liberado = r.sintomas === 'sim' || r.condicoes === 'sim';
   const comecando = r.experiencia !== 'treina';
@@ -26,24 +24,27 @@ function situacao(m, r, alturaCm) {
 }
 
 /** As perguntas que cabem para estas respostas, na ordem, cada uma com as opções que valem. */
-function roteiro(m, r, alturaCm) {
-  const s = situacao(m, r, alturaCm);
-  const quatro = !s.leve && !s.comecando && (r.local === 'academia' || s.equipamento?.includes('halteres'));
+function roteiro(m, r, corpo) {
+  const s = situacao(m, r, corpo);
+  // Mais de 3 dias pede treino dividido: exercícios de sobra e ninguém que precise de mais folga entre os treinos.
+  const semHalteres = r.local === 'casa' && !s.equipamento.includes('halteres');
+  const dividir = !s.leve && !semHalteres;
   const ids = [
-    'idade', 'sintomas', 'condicoes', !s.idoso && 'gestacao', s.liberado && 'liberacao', 'objetivo', 'experiencia', 'peso',
+    'idade', 'sintomas', 'condicoes', !s.idoso && 'gestacao', s.liberado && 'liberacao', 'objetivo', 'experiencia',
     'dor', s.dores.length && 'alerta', s.dores.length && r.alerta === 'sim' && 'avaliacaoDor',
     'local', r.local === 'casa' && 'equipamento', !s.idoso && 'dias', 'corda', r.corda === 'quero' && 'avisoCorda',
   ].filter(Boolean);
   return ids.map((id) => {
-    const { motivos, ...p } = m.perguntas[id];
+    const { motivos, dicas, ...p } = m.perguntas[id];
     const vale = {
-      dias: (o) => o !== '4' || quatro,
+      dias: (o) => o <= '3' || dividir,
       // O caminho recomendado e, para quem não teria corda no começo, a escolha de pular mesmo assim.
       corda: (o) => o === 'nao' || o === (s.podeCorda ? 'sim' : 'quero') || (o === 'gradual' && s.podeEntrar),
     }[id] ?? (() => true);
     const itens = motivos && [s.dores.length && 'dor', s.liberado && 'liberado', s.idoso && 'idoso', s.semImpacto && 'semImpacto']
       .filter(Boolean).map((motivo) => motivos[motivo]);
-    return { id, ...p, ...(itens && { itens }), opcoes: p.opcoes.filter((o) => vale(o.id)) };
+    const dica = dicas?.[s.leve ? 'leve' : semHalteres ? 'semHalteres' : s.comecando ? 'comecando' : ''];
+    return { id, ...p, ...(itens && { itens }), ...(dica && { dica }), opcoes: p.opcoes.filter((o) => vale(o.id)) };
   });
 }
 
@@ -55,10 +56,10 @@ function bloqueioDe(r, id) {
   return null;
 }
 
-/** A conversa até aqui: o que já foi respondido e a próxima pergunta, ou o motivo de parar. Sem os dois, dá para montar. */
-export function conversa(m, respostas, alturaCm) {
+/** A conversa até aqui, para o corpo do perfil (`alturaCm` e `pesoKg`): o que já foi respondido e a próxima pergunta, ou o motivo de parar. Sem os dois, dá para montar. */
+export function conversa(m, respostas, corpo) {
   const passos = [];
-  for (const pergunta of roteiro(m, respostas, alturaCm)) {
+  for (const pergunta of roteiro(m, respostas, corpo)) {
     const resposta = respostas[pergunta.id];
     const existe = (id) => pergunta.opcoes.some((o) => o.id === id);
     const valida = pergunta.varias ? Array.isArray(resposta) && resposta.every(existe) : existe(resposta);
@@ -110,7 +111,7 @@ function montarTreinos(m, permitidos, r, s, dias) {
       return true;
     };
     const faltou = m.modelos[modelo].filter(({ padrao, bloco }) => !por(padrao, bloco)).map((v) => v.padrao);
-    if (faltou.includes('puxar') || faltou.includes('centro')) por('panturrilha', 'final');
+    if (faltou.includes('puxar') || faltou.includes('centro') || treino.length < 4) por('panturrilha', 'final');
     if (s.idoso) por('equilibrio', 'final');
     return ['ABCDE'[i], treino];
   }));
@@ -139,9 +140,9 @@ export function proximaEtapa(m, padrao, progresso, hoje) {
  * O plano próprio para as respostas de uma conversa terminada, no formato da lista `planos`, e os avisos para a pessoa.
  * `data` é o dia em que o plano começa e `semana`, a semana do programa nesse dia.
  */
-export function montar(m, catalogo, respostas, { alturaCm, semana, data }) {
+export function montar(m, catalogo, respostas, { alturaCm, pesoKg, semana, data }) {
   const r = respostas;
-  const s = situacao(m, r, alturaCm);
+  const s = situacao(m, r, { alturaCm, pesoKg });
   const conhecidos = new Map(catalogo.map((e) => [e.id, e]));
   const inicio = Math.max(1, semana);
   const dias = s.idoso ? '3' : r.dias;

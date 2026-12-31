@@ -1,9 +1,9 @@
 import { useEffect, useRef, useState } from 'react';
 import montador from '../../dados/montador.json';
 import { conversa, montar } from '../../nucleo/montador.mjs';
-import { ativos, catalogo, historico, segundaDaSemana, semanaDoPrograma, somarDias } from '../../nucleo/regras.mjs';
+import { ativos, catalogo, historico, pesoAtual, segundaDaSemana, semanaDoPrograma, somarDias } from '../../nucleo/regras.mjs';
 import type { Dados } from '../estado';
-import { diaPorExtenso } from '../formato';
+import { diaPorExtenso, numero } from '../formato';
 import { padraoComoProprio, planoPadrao } from '../plano';
 import type { Exercicio, PlanoProprio } from '../plano';
 import { usePopupDeSalvar } from './Andamento';
@@ -20,6 +20,9 @@ interface Conversa {
 
 const NOMES = new Map((catalogo(planoPadrao) as Exercicio[]).map((e) => [e.id, e.nome]));
 const DIAS = { segunda: 'segunda', terca: 'terça', quarta: 'quarta', quinta: 'quinta', sexta: 'sexta', sabado: 'sábado', domingo: 'domingo' };
+
+/** Altura e peso já estão no perfil e nas pesagens; o montador não pergunta de novo. */
+const corpoDe = ({ progresso, hoje }: Dados) => ({ alturaCm: progresso.perfil.alturaCm!, pesoKg: pesoAtual(progresso, hoje) as number });
 
 /** A posição entra no histórico do navegador, para o botão ou o gesto de voltar do celular voltar uma pergunta. */
 function useSlides() {
@@ -52,7 +55,7 @@ function useSlides() {
 export function Montador({ dados, aoTerminar, aoCancelar }: { dados: Dados; aoTerminar?: (data: string) => void; aoCancelar?: () => void }) {
   const [respostas, setRespostas] = useState<Respostas>({});
   const { posicao, sentido, avancar, voltar, encerrar } = useSlides();
-  const { passos, proxima, bloqueio } = conversa(montador, respostas, dados.progresso.perfil.alturaCm!) as Conversa;
+  const { passos, proxima, bloqueio } = conversa(montador, respostas, corpoDe(dados)) as Conversa;
   // O slide 0 é a apresentação; depois das perguntas vem o plano ou a orientação.
   const indice = Math.min(posicao - 1, passos.length);
   const pergunta = passos[indice]?.pergunta ?? (indice >= 0 ? proxima : null);
@@ -72,6 +75,7 @@ export function Montador({ dados, aoTerminar, aoCancelar }: { dados: Dados; aoTe
       <div className="montador">
         <div className={`slide ${sentido}`}>
           <p>São perguntas rápidas, uma por vez, e dá para voltar quando quiser. O treino sai de regras baseadas em pesquisas, sem inteligência artificial, e não substitui a avaliação de um profissional.</p>
+          <p>A altura e o peso vêm do que você já informou: {numero(corpoDe(dados).alturaCm)} cm e {numero(corpoDe(dados).pesoKg)} kg.{aoCancelar && ' Se o peso mudou, registre em Progresso antes de começar.'}</p>
           <p>Suas respostas não são guardadas nem enviadas. Só o treino pronto é salvo.</p>
           <button type="button" className="botao" onClick={avancar}>{passos.length ? 'Continuar as perguntas' : 'Começar as perguntas'}</button>
           {dados.conta.planoOriginal && <Original dados={dados} aoTerminar={aoTerminar} />}
@@ -86,7 +90,7 @@ export function Montador({ dados, aoTerminar, aoCancelar }: { dados: Dados; aoTe
         <button type="button" className="texto" onClick={voltar}>‹ Voltar</button>
         {pergunta && <span>Pergunta {indice + 1}</span>}
         {/* A quantidade muda com as respostas; a barra conta com as perguntas mais comuns. */}
-        <progress max={1} value={pergunta ? Math.min(.95, indice / 12) : 1} aria-label="Andamento das perguntas" />
+        <progress max={1} value={pergunta ? Math.min(.95, indice / 11) : 1} aria-label="Andamento das perguntas" />
       </div>
       {pergunta ? (
         <Slide
@@ -162,12 +166,12 @@ function useSalvarTreino(dados: Dados, aoTerminar?: (data: string) => void) {
 function Proposta({ dados, respostas, titulo, sentido, aoTerminar, emAjustes }: {
   dados: Dados; respostas: Respostas; titulo: Titulo; sentido: string; aoTerminar: (data: string) => void; emAjustes: boolean;
 }) {
-  const { alturaCm, dataInicio } = dados.progresso.perfil;
+  const { dataInicio } = dados.progresso.perfil;
   const datas = inicios(dados);
   const [escolhida, setEscolhida] = useState(datas[0]);
   const data = datas.includes(escolhida) ? escolhida : datas[0];
   const { plano, avisos } = montar(montador, catalogo(planoPadrao), respostas, {
-    alturaCm, semana: semanaDoPrograma(dataInicio, data), data,
+    ...corpoDe(dados), semana: semanaDoPrograma(dataInicio, data), data,
   }) as unknown as { plano: PlanoProprio; avisos: string[] };
   const fases = plano.fases!;
   const semanaInicial = Math.max(1, semanaDoPrograma(dataInicio, data));

@@ -442,6 +442,10 @@ export function retaDoPeso(pesos, hoje, dias = 28) {
   return { kgPorSemana, de: ponta(0), ate: ponta(-1) };
 }
 
+/** O peso mais recente até hoje: a última pesagem ou, sem nenhuma, o do perfil. */
+export const pesoAtual = (progresso, hoje) =>
+  noPeriodo(progresso.pesos, '0000-01-01', hoje).sort(porData).at(-1)?.kg ?? progresso.perfil.pesoInicialKg;
+
 /** Tendência em kg por semana. */
 export const tendenciaDePeso = (pesos, hoje, dias) => retaDoPeso(pesos, hoje, dias)?.kgPorSemana ?? null;
 

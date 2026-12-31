@@ -798,3 +798,10 @@ test('a troca de vez não mexe em um plano futuro que não permite o exercício,
   assert.equal(treinoNoDia(p, '2027-02-08', 'A')[0], 'leg-press');
   assert.deepEqual(R.trocarExercicio(plano, comInicio(), '2027-02-01', 'A', 'leg-press', 'prancha', false, em), []);
 });
+
+test('o peso atual é a última pesagem até hoje, ou o do perfil', () => {
+  const pesagem = (data, kg, extra) => ({ id: `p-${data}`, data, kg, atualizadoEm: '2027-01-04T10:00:00Z', ...extra });
+  const p = (...pesos) => ({ perfil: { pesoInicialKg: 80 }, pesos });
+  assert.equal(R.pesoAtual(p(), '2027-02-01'), 80);
+  assert.equal(R.pesoAtual(p(pesagem('2027-01-20', 78), pesagem('2027-01-11', 79), pesagem('2027-03-01', 75), pesagem('2027-01-25', 70, { excluido: true })), '2027-02-01'), 78);
+});

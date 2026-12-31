@@ -17,11 +17,6 @@
       { "id": "emagrecer", "texto": "Emagrecer" }, { "id": "forca", "texto": "Ganhar força" }, { "id": "saude", "texto": "Cuidar da saúde" } ] },
     "experiencia": { "texto": "Você já faz musculação?", "opcoes": [
       { "id": "comecando", "texto": "Não, ou parei há mais de 3 meses" }, { "id": "treina", "texto": "Sim, há 3 meses ou mais" } ] },
-    "peso": { "texto": "Em que faixa está o seu peso hoje?", "opcoes": [
-      { "id": "60", "texto": "Até 60 kg", "ate": 60 }, { "id": "70", "texto": "60 a 70 kg", "ate": 70 },
-      { "id": "80", "texto": "70 a 80 kg", "ate": 80 }, { "id": "90", "texto": "80 a 90 kg", "ate": 90 },
-      { "id": "100", "texto": "90 a 100 kg", "ate": 100 }, { "id": "110", "texto": "100 a 110 kg", "ate": 110 },
-      { "id": "120", "texto": "110 a 120 kg", "ate": 120 }, { "id": "mais", "texto": "Mais de 120 kg", "ate": null } ] },
     "dor": { "texto": "Você tem dor em algum destes lugares?", "varias": true, "nenhuma": "Sem dor", "opcoes": [
       { "id": "joelho", "texto": "Joelho, canela ou tornozelo" }, { "id": "ombro", "texto": "Ombro" }, { "id": "lombar", "texto": "Parte de baixo das costas" } ] },
     "alerta": { "texto": "Essa dor tem algo desta lista?",
@@ -34,7 +29,13 @@
     "equipamento": { "texto": "O que você tem em casa?", "varias": true, "nenhuma": "Nada", "opcoes": [
       { "id": "halteres", "texto": "Halteres" }, { "id": "elastico", "texto": "Elástico" } ] },
     "dias": { "texto": "Quantos dias de musculação por semana?", "opcoes": [
-      { "id": "2", "texto": "2 dias" }, { "id": "3", "texto": "3 dias" }, { "id": "4", "texto": "4 dias" } ] },
+      { "id": "2", "texto": "2 dias" }, { "id": "3", "texto": "3 dias" },
+      { "id": "4", "texto": "4 dias" }, { "id": "5", "texto": "5 dias" } ],
+      "dicas": {
+        "leve": "Pelo que você respondeu, são até 3 dias, sempre com folga entre os treinos.",
+        "semHalteres": "Sem halteres faltam exercícios para dividir em mais dias. Com um par deles, dá para chegar a 5.",
+        "comecando": "Para quem está começando, 2 ou 3 dias já funcionam bem. Com 4 ou 5, cada dia treina só uma parte do corpo, para as outras descansarem."
+      } },
     "corda": { "texto": "Além da musculação, o que prefere?", "opcoes": [
       { "id": "sim", "texto": "Pular corda e caminhar" },
       { "id": "gradual", "texto": "Caminhar e entrar na corda aos poucos" },
@@ -62,7 +63,8 @@
   "treinos": {
     "2": ["corpo", "corpo"],
     "3": ["corpo", "corpo", "corpo"],
-    "4": ["cima", "baixo", "cima", "baixo"]
+    "4": ["cima", "baixo", "cima", "baixo"],
+    "5": ["cimaEmpurrar", "baixo", "cimaPuxar", "baixo", "cimaCentro"]
   },
   "modelos": {
     "corpo": [
@@ -71,6 +73,15 @@
     "cima": [
       { "padrao": "empurrar", "bloco": "principal" }, { "padrao": "puxar", "bloco": "principal" },
       { "padrao": "empurrar2", "bloco": "dupla" }, { "padrao": "puxar2", "bloco": "dupla" }, { "padrao": "centro", "bloco": "final" } ],
+    "cimaEmpurrar": [
+      { "padrao": "empurrar", "bloco": "principal" }, { "padrao": "puxar", "bloco": "principal" },
+      { "padrao": "empurrar2", "bloco": "dupla" }, { "padrao": "centro", "bloco": "final" } ],
+    "cimaPuxar": [
+      { "padrao": "empurrar", "bloco": "principal" }, { "padrao": "puxar", "bloco": "principal" },
+      { "padrao": "puxar2", "bloco": "dupla" }, { "padrao": "centro", "bloco": "final" } ],
+    "cimaCentro": [
+      { "padrao": "empurrar", "bloco": "principal" }, { "padrao": "puxar", "bloco": "principal" },
+      { "padrao": "centro", "bloco": "final" }, { "padrao": "centro", "bloco": "final" } ],
     "baixo": [
       { "padrao": "joelho", "bloco": "principal" }, { "padrao": "quadril", "bloco": "principal" },
       { "padrao": "joelho2", "bloco": "dupla" }, { "padrao": "quadril2", "bloco": "dupla" }, { "padrao": "panturrilha", "bloco": "final" } ]
@@ -145,17 +156,20 @@
     "comCorda": {
       "2": ["A+", "descanso", "corda", "B+", "descanso", "corda", "descanso"],
       "3": ["A+", "descanso", "B+", "corda", "C", "corda", "descanso"],
-      "4": ["A+", "B", "corda", "C+", "D", "corda", "descanso"]
+      "4": ["A+", "B", "corda", "C+", "D", "corda", "descanso"],
+      "5": ["A+", "B", "C+", "corda", "D", "E+", "descanso"]
     },
     "entrada": {
       "2": ["A", "caminhada", "corda", "B", "descanso", "corda", "descanso"],
       "3": ["A", "caminhada", "B", "corda", "C", "corda", "descanso"],
-      "4": ["A", "B", "corda", "C", "D", "corda", "descanso"]
+      "4": ["A", "B", "corda", "C", "D", "corda", "descanso"],
+      "5": ["A+", "B", "C", "corda", "D", "E", "descanso"]
     },
     "semCorda": {
       "2": ["A", "caminhada", "descanso", "B", "caminhada", "descanso", "descanso"],
       "3": ["A", "caminhada", "B", "descanso", "C", "caminhada", "descanso"],
-      "4": ["A", "B", "caminhada", "C", "D", "caminhada", "descanso"]
+      "4": ["A", "B", "caminhada", "C", "D", "caminhada", "descanso"],
+      "5": ["A", "B", "C", "caminhada", "D", "E", "descanso"]
     }
   },
   "caminhada": {
@@ -166,7 +180,7 @@
   },
   "avisos": {
     "liberado": "Leve este plano para o médico que liberou você e siga os limites que ele deu. O ritmo começa leve.",
-    "pesoBaixo": "Pela faixa de peso e pela altura do seu perfil, emagrecer pode não ser indicado. O treino foi montado para cuidar da saúde. Converse com um médico ou nutricionista.",
+    "pesoBaixo": "Pelo peso e pela altura do seu perfil, emagrecer pode não ser indicado. O treino foi montado para cuidar da saúde. Converse com um médico ou nutricionista.",
     "dor": "Tiramos os exercícios que mais costumam incomodar onde você sente dor e mantivemos os outros, em ritmo leve. Um desconforto leve, que passa até o dia seguinte, pode acontecer. Se a dor aumentar ou não melhorar em algumas semanas, procure um fisioterapeuta ou médico.",
     "idoso": "Todo treino termina com equilíbrio, para ajudar a prevenir quedas. Faça sempre perto de uma parede ou cadeira firme.",
     "entradaCorda": "A corda entra aos poucos: primeiro 8 semanas ou mais só de caminhada, depois pulos curtos em 2 dias por semana. O site avisa quando dá para passar de etapa, e a dor segura o avanço. Os tempos são uma escolha cuidadosa nossa: não achamos estudo que teste corda para o seu peso e altura. Se puder, converse com um profissional antes de começar a pular.",

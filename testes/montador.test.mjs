@@ -15,18 +15,19 @@ const em = '2027-01-04T12:00:00Z';
 const subconjuntos = (lista) => lista.reduce((todos, x) => [...todos, ...todos.map((s) => [...s, x])], [[]]);
 
 /** Anda por todos os caminhos da conversa, até o plano ou o bloqueio. */
-function* caminhos(alturaCm, respostas = {}) {
-  const { proxima, bloqueio } = conversa(m, respostas, alturaCm);
+function* caminhos(corpo, respostas = {}) {
+  const { proxima, bloqueio } = conversa(m, respostas, corpo);
   if (!proxima) { yield { respostas, bloqueio }; return; }
   const ids = proxima.opcoes.map((o) => o.id);
-  for (const valor of proxima.varias ? subconjuntos(ids) : ids) yield* caminhos(alturaCm, { ...respostas, [proxima.id]: valor });
+  for (const valor of proxima.varias ? subconjuntos(ids) : ids) yield* caminhos(corpo, { ...respostas, [proxima.id]: valor });
 }
-const TODOS = [150, 175, 200].flatMap((alturaCm) => [...caminhos(alturaCm)].map((c) => ({ ...c, alturaCm })));
-const PLANOS = TODOS.filter((c) => !c.bloqueio).map((c) => ({ ...c, ...montar(m, catalogo, c.respostas, { alturaCm: c.alturaCm, semana: 1, data: '2027-01-04' }) }));
+// IMC de cerca de 16, 23, 33 e 42: abaixo do indicado, sem limite, com entrada gradual e acima dela.
+const TODOS = [50, 70, 100, 130].map((pesoKg) => ({ alturaCm: 175, pesoKg })).flatMap((corpo) => [...caminhos(corpo)].map((c) => ({ ...c, corpo })));
+const PLANOS = TODOS.filter((c) => !c.bloqueio).map((c) => ({ ...c, ...montar(m, catalogo, c.respostas, { ...c.corpo, semana: 1, data: '2027-01-04' }) }));
 /** Uma falha só, com as respostas que a causaram. */
 const todos = (lista, certo, nome) => {
   const ruim = lista.find((c) => !certo(c));
-  assert.equal(ruim, undefined, ruim && `${nome}: ${JSON.stringify(ruim.respostas)} ${ruim.alturaCm} ${JSON.stringify(ruim.plano?.treinos)}`);
+  assert.equal(ruim, undefined, ruim && `${nome}: ${JSON.stringify(ruim.respostas)} ${ruim.corpo?.pesoKg} ${JSON.stringify(ruim.plano?.treinos)}`);
 };
 const usados = (c) => Object.values(c.plano.treinos).flat().map((e) => e.id);
 const temCorda = (c) => Object.values(c.plano.semana).some((d) => d.tipo === 'corda' || d.aquecerComCorda);
@@ -58,6 +59,21 @@ test('cada movimento é treinado em pelo menos 2 dias por semana', () => {
     const semPuxar = ({ respostas: r }) => nome === 'puxar' && r.local === 'casa' && !r.equipamento.length;
     todos(PLANOS, (c) => (semPuxar(c) ? dias(c) === 0 && c.avisos.includes(m.avisos.semPuxar) : dias(c) >= 2), nome);
   }
+});
+
+test('de 2 a 5 dias, com folga para cada parte do corpo e um dia inteiro de descanso', () => {
+  todos(PLANOS, (c) => {
+    const { pergunta } = conversa(m, c.respostas, c.corpo).passos.find((p) => p.pergunta.id === 'dias') ?? {};
+    if (c.respostas.idade === 'idoso') return !pergunta;
+    const { local, equipamento } = c.respostas;
+    return pergunta.opcoes.map((o) => o.id).join() === (leve(c) || (local === 'casa' && !equipamento.includes('halteres')) ? '2,3' : '2,3,4,5');
+  }, 'opções');
+  todos(PLANOS, (c) => Object.values(c.plano.semana).some((d) => d.tipo === 'descanso'), 'descanso');
+  // Em dias seguidos, nenhum dos quatro movimentos se repete, contando o domingo com a segunda.
+  todos(PLANOS, (c) => {
+    const dias = Object.values(c.plano.semana).map((d) => (d.tipo === 'academia' ? c.plano.treinos[d.treino].map((e) => e.id) : []));
+    return dias.every((hoje, i) => Object.values(MOVIMENTOS).every((ids) => ![hoje, dias[(i + 1) % 7]].every((t) => t.some((id) => ids.includes(id)))));
+  }, 'folga');
 });
 
 test('o volume por movimento fica entre 4 e 12 séries por semana', () => {
@@ -112,14 +128,11 @@ test('nenhuma troca traz de volta o que foi evitado nem quebra o plano', () => {
   assert.ok(trocas > 1000, `${trocas} trocas`);
 });
 
-const imcDe = (c) => {
-  const { ate } = m.perguntas.peso.opcoes.find((o) => o.id === c.respostas.peso);
-  return ate === null ? Infinity : ate / (c.alturaCm / 100) ** 2;
-};
+const imcDe = ({ corpo }) => corpo.pesoKg / (corpo.alturaCm / 100) ** 2;
 
 test('corda no começo só é recomendada sem dor, sem restrição, antes dos 65 e com IMC abaixo de 30', () => {
   todos(PLANOS, (c) => {
-    const { opcoes } = conversa(m, c.respostas, c.alturaCm).passos.find((p) => p.pergunta.id === 'corda').pergunta;
+    const { opcoes } = conversa(m, c.respostas, c.corpo).passos.find((p) => p.pergunta.id === 'corda').pergunta;
     const certas = !leve(c) && imcDe(c) < 30 ? 'sim,nao' : !leve(c) && imcDe(c) < 40 ? 'gradual,nao,quero' : 'nao,quero';
     return opcoes.map((o) => o.id).join() === certas;
   }, 'opções');
@@ -133,7 +146,7 @@ test('quem quer corda sem ser o recomendado vê os motivos e só recebe a corda 
   assert.ok(contra.length);
   const { motivos } = m.perguntas.avisoCorda;
   todos(contra, (c) => {
-    const { pergunta } = conversa(m, c.respostas, c.alturaCm).passos.at(-1);
+    const { pergunta } = conversa(m, c.respostas, c.corpo).passos.at(-1);
     const r = c.respostas;
     const certos = [r.dor.length && 'dor', (r.sintomas === 'sim' || r.condicoes === 'sim') && 'liberado', r.idade === 'idoso' && 'idoso', imcDe(c) >= 30 && 'semImpacto'].filter(Boolean);
     return pergunta.id === 'avisoCorda' && certos.length > 0 && pergunta.itens.join() === certos.map((id) => motivos[id]).join();
@@ -141,7 +154,7 @@ test('quem quer corda sem ser o recomendado vê os motivos e só recebe a corda 
   todos(PLANOS, (c) => temCorda(c) === (c.respostas.corda === 'sim' || (c.respostas.corda === 'quero' && c.respostas.avisoCorda === 'sim')), 'corda');
   todos(PLANOS, (c) => c.avisos.includes(m.avisos.cordaContra) === (c.respostas.corda === 'quero' && c.respostas.avisoCorda === 'sim'), 'aviso');
   // A confirmação que sobrou de antes não vale para outra escolha.
-  const plano = montar(m, catalogo, { ...BASE, dor: ['joelho'], alerta: 'nao', corda: 'nao', avisoCorda: 'sim' }, { alturaCm: 175, semana: 1, data: '2027-01-04' });
+  const plano = montar(m, catalogo, { ...BASE, dor: ['joelho'], alerta: 'nao', corda: 'nao', avisoCorda: 'sim' }, { ...CORPO, semana: 1, data: '2027-01-04' });
   assert.ok(!temCorda(plano));
 });
 
@@ -170,29 +183,30 @@ test('menor de idade, gestação e sinal sem avaliação param a conversa', () =
 });
 
 test('sem indicação de emagrecer, o plano é de saúde', () => {
-  const baixo = PLANOS.filter((c) => c.alturaCm === 200 && c.respostas.peso === '60' && c.respostas.objetivo === 'emagrecer');
+  const baixo = PLANOS.filter((c) => c.corpo.pesoKg === 50 && c.respostas.objetivo === 'emagrecer');
   assert.ok(baixo.length);
   todos(baixo, (c) => c.avisos.includes(m.avisos.pesoBaixo) && !c.avisos.includes(m.avisos.emagrecer) && !c.plano.fases.some((f) => f.nome === 'Emagrecimento'), 'peso baixo');
 });
 
+const CORPO = { alturaCm: 175, pesoKg: 78 };
 const BASE = {
-  idade: 'adulto', sintomas: 'nao', condicoes: 'nao', gestacao: 'nao', objetivo: 'emagrecer', experiencia: 'comecando', peso: '80', dor: [],
+  idade: 'adulto', sintomas: 'nao', condicoes: 'nao', gestacao: 'nao', objetivo: 'emagrecer', experiencia: 'comecando', dor: [],
   local: 'academia', dias: '3', corda: 'nao',
 };
 
 test('trocar uma resposta mantém as outras e volta a perguntar só o que deixou de valer', () => {
-  const quatro = { ...BASE, experiencia: 'treina', dias: '4' };
-  assert.equal(conversa(m, quatro, 175).proxima, null);
-  assert.equal(conversa(m, { ...quatro, experiencia: 'comecando' }, 175).proxima.id, 'dias');
-  assert.equal(conversa(m, { ...quatro, dor: ['joelho'] }, 175).proxima.id, 'alerta');
-  assert.equal(conversa(m, { ...quatro, local: 'casa' }, 175).proxima.id, 'equipamento');
+  const cinco = { ...BASE, experiencia: 'treina', dias: '5' };
+  assert.equal(conversa(m, cinco, CORPO).proxima, null);
+  assert.equal(conversa(m, { ...cinco, dor: ['joelho'], alerta: 'nao' }, CORPO).proxima.id, 'dias');
+  assert.equal(conversa(m, { ...cinco, dor: ['joelho'] }, CORPO).proxima.id, 'alerta');
+  assert.equal(conversa(m, { ...cinco, local: 'casa' }, CORPO).proxima.id, 'equipamento');
   // Uma resposta antiga de uma pergunta que saiu não pesa no plano.
-  const antes = montar(m, catalogo, BASE, { alturaCm: 175, semana: 1 });
-  assert.deepEqual(montar(m, catalogo, { ...BASE, equipamento: ['halteres'], alerta: 'sim', avaliacaoDor: 'sim', liberacao: 'sim' }, { alturaCm: 175, semana: 1 }), antes);
+  const antes = montar(m, catalogo, BASE, { ...CORPO, semana: 1 });
+  assert.deepEqual(montar(m, catalogo, { ...BASE, equipamento: ['halteres'], alerta: 'sim', avaliacaoDor: 'sim', liberacao: 'sim' }, { ...CORPO, semana: 1 }), antes);
 });
 
 test('refeito no meio do ano, a adaptação e a caminhada começam na semana do plano', () => {
-  const { plano } = montar(m, catalogo, BASE, { alturaCm: 175, semana: 20 });
+  const { plano } = montar(m, catalogo, BASE, { ...CORPO, semana: 20 });
   assert.deepEqual(plano.fases.map((f) => [f.daSemana, f.ateSemana]), [[1, 23], [24, null]]);
   assert.deepEqual(plano.caminhada.slice(0, 2).map((f) => [f.daSemana, f.ateSemana, f.minutos]), [[1, 21, 60], [22, 23, 90]]);
 });
@@ -202,7 +216,7 @@ const comPlano = (extra) => ({
 });
 
 test('sem corda, a meta de caminhada vem do plano e não some com o tempo', () => {
-  const { plano } = montar(m, catalogo, BASE, { alturaCm: 175, semana: 1 });
+  const { plano } = montar(m, catalogo, BASE, { ...CORPO, semana: 1 });
   const p = comPlano({ planos: R.trocarPlano([], '2027-01-04', plano, em) });
   assert.equal(R.resumoDaSemana(padrao, p, '2027-01-05').caminhadaMeta, 60);
   assert.equal(R.resumoDaSemana(padrao, p, '2027-12-28').caminhadaMeta, 200);
@@ -225,7 +239,7 @@ test('um plano novo retira os que começariam depois e mantém os de antes', () 
 });
 
 test('sem peso, o topo da faixa em todas as séries sugere uma forma mais difícil', () => {
-  const { plano } = montar(m, catalogo, { ...BASE, local: 'casa', equipamento: [] }, { alturaCm: 175, semana: 1 });
+  const { plano } = montar(m, catalogo, { ...BASE, local: 'casa', equipamento: [] }, { ...CORPO, semana: 1 });
   const dia = R.planoDoDia(padrao, comPlano({ planos: R.trocarPlano([], '2027-01-04', plano, em) }), '2027-01-06');
   const feito = (reps, extra) => [{ id: 't', data: '2027-01-04', treino: 'A', atualizadoEm: em, series: reps.map((r) => ({ exercicio: 'flexao-apoio', reps: r })), ...extra }];
   const dica = (treinos) => R.sugestaoSemCarga(dia, treinos, 'flexao-apoio', 1);
@@ -243,9 +257,9 @@ test('a entrada gradual só aparece sem cuidado especial, com IMC de 30 a menos 
   todos(PLANOS.filter((c) => c.respostas.corda === 'gradual'), (c) => c.plano.corda, 'gradual');
 });
 
-const GRADUAL = { ...BASE, peso: '100', corda: 'gradual' };
+const GRADUAL = { ...BASE, corda: 'gradual' };
 const comecar = (dias = '3') => {
-  const { plano } = montar(m, catalogo, { ...GRADUAL, dias, experiencia: dias === '4' ? 'treina' : 'comecando' }, { alturaCm: 175, semana: 1, data: '2027-01-04' });
+  const { plano } = montar(m, catalogo, { ...GRADUAL, dias, experiencia: dias >= '4' ? 'treina' : 'comecando' }, { alturaCm: 175, pesoKg: 98, semana: 1, data: '2027-01-04' });
   return comPlano({ planos: R.trocarPlano([], '2027-01-04', plano, em) });
 };
 const andar = (semanas, minutos = 120, de = '2027-01-04') => Array.from({ length: semanas }, (_, i) => {
@@ -276,7 +290,7 @@ test('do preparo para a corda: 8 semanas, caminhada mantida e sem dor', () => {
 });
 
 test('a entrada pula 2 dias, sobe devagar, volta com dor e termina no plano com corda completo', () => {
-  for (const dias of ['2', '3', '4']) {
+  for (const dias of ['2', '3', '4', '5']) {
     const base = { ...comecar(dias), caminhadas: andar(30) };
     const p = passar(base, '2027-03-01');
     assert.deepEqual(R.validar(padrao, p), []);
@@ -284,7 +298,7 @@ test('a entrada pula 2 dias, sobe devagar, volta com dor e termina no plano com 
     assert.equal(proximaEtapa(m, padrao, p, '2027-03-01'), null);
     const plano = R.planoDoDia(padrao, p, '2027-03-08');
     assert.deepEqual(plano.academia.treinos, R.planoDoDia(padrao, p, '2027-03-01').academia.treinos);
-    assert.equal(Object.values(plano.semana).filter((d) => d.tipo === 'corda').length, 2);
+    assert.equal(Object.values(plano.semana).filter((d) => d.tipo === 'corda' || d.aquecerComCorda).length, 2);
     assert.equal(R.faseCorda(plano, R.semanaDaCorda(plano, p, '2027-03-10')).pularS, 10);
     assert.ok(R.resumoDaSemana(padrao, p, '2027-03-10').caminhadaMeta >= 150);
     // Pulos de antes da etapa não adiantam a corda.

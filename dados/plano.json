@@ -81,11 +81,11 @@
       "caminhadaMinima": 100,
       "semanasParaCompletar": 10,
       "fases": [
-        {"daSemana": 1, "ateSemana": 2, "diasPorSemana": 2, "pularS": 10, "descansarS": 50, "repeticoes": [4, 4], "antesDoTreino": 0},
-        {"daSemana": 3, "ateSemana": 4, "diasPorSemana": 2, "pularS": 10, "descansarS": 50, "repeticoes": [6, 6], "antesDoTreino": 0},
-        {"daSemana": 5, "ateSemana": 6, "diasPorSemana": 2, "pularS": 15, "descansarS": 45, "repeticoes": [6, 6], "antesDoTreino": 0},
-        {"daSemana": 7, "ateSemana": 8, "diasPorSemana": 2, "pularS": 20, "descansarS": 40, "repeticoes": [5, 5], "antesDoTreino": 0},
-        {"daSemana": 9, "ateSemana": null, "diasPorSemana": 2, "pularS": 20, "descansarS": 40, "repeticoes": [6, 6], "antesDoTreino": 0}
+        {"daSemana": 1, "ateSemana": 2, "diasPorSemana": 2, "pularS": 10, "descansarS": 50, "repeticoes": [4, 4], "antesDoTreino": 4},
+        {"daSemana": 3, "ateSemana": 4, "diasPorSemana": 2, "pularS": 10, "descansarS": 50, "repeticoes": [6, 6], "antesDoTreino": 6},
+        {"daSemana": 5, "ateSemana": 6, "diasPorSemana": 2, "pularS": 15, "descansarS": 45, "repeticoes": [6, 6], "antesDoTreino": 6},
+        {"daSemana": 7, "ateSemana": 8, "diasPorSemana": 2, "pularS": 20, "descansarS": 40, "repeticoes": [5, 5], "antesDoTreino": 5},
+        {"daSemana": 9, "ateSemana": null, "diasPorSemana": 2, "pularS": 20, "descansarS": 40, "repeticoes": [6, 6], "antesDoTreino": 6}
       ]
     },
     "fases": [

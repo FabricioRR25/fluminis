@@ -51,6 +51,7 @@ Alternativas descartadas: só arquivo no aparelho (PC e celular ficariam diferen
 - Quem não tem a corda como recomendação pode tocar em "Quero corda": vê os motivos e escolhe entre o recomendado e seguir mesmo assim
 - "Usar o meu plano original" só aparece na conta marcada com `plano_original` em `app_metadata` (`supabase/plano-original.sql`). É uma opção de tela, não um segredo: o plano está no código público
 - Salvar um treino (montador, plano original ou próxima etapa da corda) usa o mesmo popup da troca de exercício, com o boneco pulando no círculo
+- Altura e peso vêm do perfil e da última pesagem, sem perguntar de novo
 - As respostas ficam só na tela; o plano entra na lista `planos` e vale a partir de hoje ou da próxima segunda
 - Exercício sem carga: ao chegar ao topo das repetições em todas as séries, sem dor, a tela sugere a forma mais difícil (`maisDificil`)
 
