@@ -1,8 +1,8 @@
 import {
   acharTreino, alternarFeito, COLECOES, definirDor, idFeito, juntar, novidades, novoTreino, podeMarcar, removerSerie, salvarMedida, salvarSerie, somarCaminhada, validar,
 } from '../nucleo/regras.mjs';
-import { plano } from './plano';
-import type { Atividade, Letra } from './plano';
+import { planoDe, planoPadrao } from './plano';
+import type { Atividade, Letra, PlanoProprio } from './plano';
 
 export interface Dor { local: string; nivel: number }
 export interface Serie { exercicio: string; kg?: number; reps?: number; segundos?: number }
@@ -27,6 +27,8 @@ export interface Feito extends Registro {
   exercicios?: string[];
 }
 
+export interface RegistroDePlano extends Registro, PlanoProprio {}
+
 export interface Meta { mes: number; minKg: number; maxKg: number }
 
 export interface Perfil {
@@ -45,6 +47,7 @@ export interface Progresso {
   pesos: Medida[];
   cinturas: Medida[];
   feitos: Feito[];
+  planos: RegistroDePlano[];
   [colecao: string]: unknown;
 }
 
@@ -139,7 +142,7 @@ export async function importar(arquivo: Progresso): Promise<string[]> {
       const local = montar(pedido.result);
       const junto = juntar(local, arquivo) as unknown as Progresso;
       // O arquivo já foi validado; aqui aparece um id que pertence a outra lista neste aparelho.
-      problemas = validar(plano, junto);
+      problemas = validar(planoPadrao, junto);
       if (problemas.length) return;
       if (junto.perfil !== local.perfil) linhas.put({ id: 'perfil', colecao: 'perfil', dados: junto.perfil });
       for (const colecao of COLECOES) {
@@ -182,7 +185,7 @@ export async function unirComConta(daConta: Linha[]) {
     const local = montar(linhas);
     const conta = montar(daConta);
     const junto = juntar(local, conta) as unknown as Progresso;
-    const problemas: string[] = validar(plano, junto);
+    const problemas: string[] = validar(planoPadrao, junto);
     const receber = problemas.length ? [] : novidades(junto, local);
     for (const { colecao, dados } of receber) {
       const id = colecao === 'perfil' ? 'perfil' : dados.id;
@@ -221,7 +224,7 @@ export async function apagarTudo() {
 
 export const alternar = (data: string, hoje: string, atividade: Atividade, exercicio: string | null) =>
   alterar((p, agora) => {
-    if (!podeMarcar(plano, p.perfil.dataInicio, data, hoje, atividade)) return null;
+    if (!podeMarcar(planoDe(p, data), p.perfil.dataInicio, data, hoje, atividade)) return null;
     const atual = p.feitos.find((f) => f.id === idFeito(data, atividade.tipo));
     return { colecao: 'feitos', dados: alternarFeito(atual, data, atividade, exercicio, agora) };
   });

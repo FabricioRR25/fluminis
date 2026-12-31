@@ -3,7 +3,10 @@
 
 const DIA_MS = 86_400_000;
 const DIAS = ['domingo', 'segunda', 'terca', 'quarta', 'quinta', 'sexta', 'sabado'];
-export const COLECOES = ['pesos', 'cinturas', 'treinos', 'cordas', 'caminhadas', 'feitos'];
+export const COLECOES = ['pesos', 'cinturas', 'treinos', 'cordas', 'caminhadas', 'feitos', 'planos'];
+/** Listas criadas depois das primeiras cópias de segurança: podem faltar no arquivo. */
+const OPCIONAIS = ['feitos', 'planos'];
+export const LETRAS = ['A', 'B', 'C', 'D', 'E'];
 
 const emMs = (data) => Date.parse(`${data}T00:00:00Z`);
 const emTexto = (ms) => new Date(ms).toISOString().slice(0, 10);
@@ -40,13 +43,27 @@ export function atividadeDoDia(plano, dataInicio, data) {
   return { semana, ...plano.semana[DIAS[new Date(emMs(data)).getUTCDay()]] };
 }
 
+/** Os exercícios do plano, uma vez cada, mesmo que apareçam em mais de um treino. */
 export function exercicios(plano) {
-  return Object.values(plano.academia.treinos).flat();
+  return [...new Map(Object.values(plano.academia.treinos).flat().map((e) => [e.id, e])).values()];
 }
 
 export const ativos = (lista) => lista.filter((r) => !r.excluido);
 const porData = (a, b) => a.data.localeCompare(b.data);
 const noPeriodo = (lista, de, ate) => ativos(lista).filter((r) => r.data >= de && r.data <= ate);
+
+/**
+ * O plano que vale no dia: o próprio mais recente até ele ou, sem nenhum, o padrão. Trocar de plano não muda os dias
+ * anteriores. O próprio guarda só o que difere; nomes, corda e textos vêm do padrão.
+ */
+export function planoDoDia(padrao, progresso, data) {
+  const proprio = ativos(progresso.planos ?? []).filter((p) => p.data <= data).sort(porData).at(-1);
+  if (!proprio) return padrao;
+  const catalogo = new Map(exercicios(padrao).map((e) => [e.id, e]));
+  const treinos = Object.fromEntries(Object.entries(proprio.treinos)
+    .map(([letra, lista]) => [letra, lista.map(({ id, bloco }) => ({ ...catalogo.get(id), bloco }))]));
+  return { ...padrao, semana: proprio.semana, academia: { ...padrao.academia, fases: proprio.fases ?? padrao.academia.fases, treinos } };
+}
 
 const comDor = (progresso) => ['treinos', 'cordas', 'feitos'].flatMap((nome) => ativos(progresso[nome] ?? [])).filter((r) => r.dor);
 
@@ -113,7 +130,9 @@ function atividadeEfetiva(plano, progresso, data, escolha) {
   if (!prevista) return null;
   const { semana } = prevista;
   const igual = (a) => a.tipo === prevista.tipo && a.treino === prevista.treino;
-  if (escolha) return igual(escolha) ? prevista : { semana, ...escolha };
+  // Registro feito com outro plano pode citar um treino que este não tem.
+  const existe = (a) => a.tipo !== 'academia' || Object.hasOwn(plano.academia.treinos, a.treino);
+  if (escolha && existe(escolha)) return igual(escolha) ? prevista : { semana, ...escolha };
   const doDia = (nome) => noPeriodo(progresso[nome] ?? [], data, data);
   const marcas = doDia('feitos');
   const feitas = [
@@ -121,7 +140,7 @@ function atividadeEfetiva(plano, progresso, data, escolha) {
     ...[...doDia('cordas'), ...marcas.filter((f) => f.tipo === 'corda')].map(() => ({ tipo: 'corda' })),
     // Minutos de caminhada somam à semana e convivem com o treino; só a marcação diz que houve troca.
     ...marcas.filter((f) => f.tipo === 'caminhada').map(() => ({ tipo: 'caminhada' })),
-  ];
+  ].filter(existe);
   // A corda de aquecimento não quer dizer que o treino foi trocado.
   const outra = feitas.find((f) => !(prevista.aquecerComCorda && f.tipo === 'corda'));
   return !outra || feitas.some(igual) ? prevista : { semana, ...outra };
@@ -379,7 +398,8 @@ export function minutosDeCaminhada(progresso, data) {
   };
 }
 
-export function resumoDaSemana(plano, progresso, hoje) {
+export function resumoDaSemana(padrao, progresso, hoje) {
+  const plano = planoDoDia(padrao, progresso, hoje);
   const { dataInicio } = progresso.perfil;
   const semana = semanaDoPrograma(dataInicio, hoje);
   if (semana === 0) return { semana, alertas: [] };
@@ -389,6 +409,7 @@ export function resumoDaSemana(plano, progresso, hoje) {
   const cordas = noPeriodo(progresso.cordas, de, hoje);
   const caminhadas = noPeriodo(progresso.caminhadas, de, hoje);
   const marcados = (tipo) => noPeriodo(progresso.feitos ?? [], de, hoje).filter((f) => f.tipo === tipo);
+  const diasCom = (vale) => Object.values(plano.semana).filter(vale).length;
   const semanaCorda = semanaDaCorda(plano, progresso, hoje);
   const corda = faseCorda(plano, semanaCorda);
   const pesos = noPeriodo(progresso.pesos, '0000-01-01', hoje).sort(porData);
@@ -413,8 +434,8 @@ export function resumoDaSemana(plano, progresso, hoje) {
   return {
     semana, de, ate: hoje,
     fase: faseAcademia(plano, semana).nome,
-    academia: { feitos: diasDistintos([...treinos.filter((t) => t.series.length), ...marcados('academia')]), meta: 3 },
-    corda: { feitos: diasDistintos([...cordas, ...marcados('corda')]), meta: corda.diasPorSemana, fase: corda, semana: semanaCorda },
+    academia: { feitos: diasDistintos([...treinos.filter((t) => t.series.length), ...marcados('academia')]), meta: diasCom((d) => d.tipo === 'academia') },
+    corda: { feitos: diasDistintos([...cordas, ...marcados('corda')]), meta: Math.min(corda.diasPorSemana, diasCom((d) => d.tipo === 'corda' || d.aquecerComCorda)), fase: corda, semana: semanaCorda },
     caminhadaMin: caminhadas.reduce((n, c) => n + c.minutos, 0),
     caminhadaMeta: corda.caminhadaMin,
     caminhadasSemTempo: marcados('caminhada').filter((f) => !caminhadas.some((c) => c.data === f.data)).length,
@@ -497,6 +518,35 @@ export function novidades(junto, base) {
   return saida;
 }
 
+const BLOCOS = ['principal', 'dupla', 'final'];
+
+/** O problema de um plano próprio, ou `true`. */
+function conferirPlano({ semana, treinos, fases }, conhecidos) {
+  const letras = Object.keys(treinos ?? {});
+  if (!letras.length || !letras.every((l) => LETRAS.includes(l))) return 'treinos precisam ser de A a E';
+  const blocoDe = new Map();
+  for (const lista of Object.values(treinos)) {
+    if (!Array.isArray(lista) || !lista.length) return 'treino sem exercícios';
+    for (const e of lista) {
+      if (!conhecidos.has(e?.id)) return `exercício desconhecido: ${e?.id}`;
+      if (!BLOCOS.includes(e.bloco)) return `bloco desconhecido: ${e.bloco}`;
+      // A sugestão de carga é por exercício: dois blocos dariam duas faixas de repetições.
+      if ((blocoDe.get(e.id) ?? e.bloco) !== e.bloco) return `exercício em blocos diferentes: ${e.id}`;
+      blocoDe.set(e.id, e.bloco);
+    }
+  }
+  const diaCerto = (d) => (d?.tipo === 'academia' ? letras.includes(d.treino) : ['corda', 'caminhada', 'descanso'].includes(d?.tipo));
+  if (!DIAS.every((dia) => diaCerto(semana?.[dia]))) return 'semana precisa dos sete dias, com treinos do plano';
+  if (fases === undefined) return true;
+  const positivo = (n) => Number.isInteger(n) && n > 0;
+  const alvoCerto = (a) => positivo(a?.series) && positivo(a.repsMin) && positivo(a.repsMax) && a.repsMin <= a.repsMax
+    && Array.isArray(a.descansoS) && a.descansoS.length === 2 && a.descansoS.every(positivo);
+  // Sem buraco entre as fases e sem fim: toda semana precisa de uma.
+  const seguidas = Array.isArray(fases) && fases.length > 0 && fases.at(-1)?.ateSemana === null
+    && fases.every((f, i) => f?.daSemana === (i ? fases[i - 1].ateSemana + 1 : 1) && (i === fases.length - 1 || f.ateSemana >= f.daSemana));
+  return (seguidas && fases.every((f) => typeof f.nome === 'string' && BLOCOS.every((b) => alvoCerto(f.blocos?.[b])))) || 'fases inválidas';
+}
+
 /** Devolve a lista de problemas; vazia quando o arquivo está correto. */
 export function validar(plano, progresso) {
   const erros = [];
@@ -517,7 +567,8 @@ export function validar(plano, progresso) {
 
   const conhecidos = new Set(exercicios(plano).map((e) => e.id));
   const ids = new Set();
-  const treinoExiste = (letra) => Object.hasOwn(plano.academia.treinos, letra);
+  // O treino pode ser de um plano que já mudou: recusar travaria a sincronização inteira.
+  const treinoExiste = (letra) => LETRAS.includes(letra);
   const conferir = {
     pesos: (r) => numero(r.kg, ...LIMITES.pesoKg) || 'kg fora do esperado',
     cinturas: (r) => numero(r.cm, ...LIMITES.cinturaCm) || 'cm fora do esperado',
@@ -526,12 +577,12 @@ export function validar(plano, progresso) {
     feitos: (r) => {
       if (r.tipo === 'corda' || r.tipo === 'caminhada') return true;
       if (r.tipo !== 'academia') return 'tipo precisa ser academia, corda ou caminhada';
-      if (!treinoExiste(r.treino)) return 'treino precisa ser A, B ou C';
-      const doTreino = plano.academia.treinos[r.treino].map((e) => e.id);
-      return (Array.isArray(r.exercicios) && r.exercicios.every((e) => doTreino.includes(e))) || 'exercicios precisam ser do treino';
+      if (!treinoExiste(r.treino)) return 'treino precisa ser de A a E';
+      return (Array.isArray(r.exercicios) && r.exercicios.every((e) => conhecidos.has(e))) || 'exercicios precisam ser do plano';
     },
+    planos: (r) => conferirPlano(r, conhecidos),
     treinos: (r) => {
-      if (!treinoExiste(r.treino)) return 'treino precisa ser A, B ou C';
+      if (!treinoExiste(r.treino)) return 'treino precisa ser de A a E';
       if (!Array.isArray(r.series) || !(r.series.length || r.dor || r.excluido)) return 'faltam as séries';
       for (const s of r.series) {
         if (!conhecidos.has(s?.exercicio)) return `exercício desconhecido: ${s?.exercicio}`;
@@ -543,8 +594,7 @@ export function validar(plano, progresso) {
     },
   };
   for (const nome of COLECOES) {
-    // Arquivos anteriores ao calendário não têm marcações.
-    if (nome === 'feitos' && progresso[nome] === undefined) continue;
+    if (OPCIONAIS.includes(nome) && progresso[nome] === undefined) continue;
     if (!Array.isArray(progresso[nome])) { erros.push(`falta a lista ${nome}`); continue; }
     progresso[nome].forEach((r, i) => {
       const onde = `${nome}[${i}]`;

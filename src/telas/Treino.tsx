@@ -4,7 +4,7 @@ import { acharTreino, alvoDoExercicio, dorRecente, LIMITES, proximoPasso, sugest
 import type { Serie, Treino as RegistroDeTreino } from '../banco';
 import type { Dados, Rascunho } from '../estado';
 import { diaCurtoComMes, faixa, lerNumero, numero } from '../formato';
-import { plano } from '../plano';
+import { planoDe } from '../plano';
 import type { Exercicio, FaseAcademia, Letra } from '../plano';
 import { prepararSom } from '../sinal';
 import { BotaoComoFazer } from './ComoFazer';
@@ -27,6 +27,7 @@ export function Treino({ aquecimento, dados, data, letra, semana, fase, pode, fe
   dados: Dados; data: string; letra: Letra; semana: number; fase: FaseAcademia; pode: boolean;
   aquecimento: string; feitos: string[]; porSeries: string[]; marca: (chave: string, conteudo: ReactNode, exercicio?: string) => ReactNode;
 }) {
+  const plano = planoDe(dados.progresso, data);
   const lista = plano.academia.treinos[letra];
   const blocos = [...new Set(lista.map((e) => e.bloco))];
   const { treinos } = dados.progresso;

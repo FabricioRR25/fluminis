@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { diasEntre, faseAcademia, segundaDaSemana, somarDias } from '../../nucleo/regras.mjs';
-import { plano } from '../plano';
+import { planoDe } from '../plano';
 import type { FaseAcademia } from '../plano';
 import type { Dados } from '../estado';
 import { diaPorExtenso } from '../formato';
@@ -18,6 +18,7 @@ export function Hoje({ dados }: { dados: Dados }) {
   const data = escolha.em === hoje && dias.includes(escolha.data) ? escolha.data : base;
   const atividade = atividadeDe(dados, data);
   const faltam = diasEntre(hoje, inicio);
+  const plano = planoDe(progresso, data);
 
   return (
     <>

@@ -1,7 +1,9 @@
 import dados from '../dados/plano.json';
+import { planoDoDia } from '../nucleo/regras.mjs';
+import type { Progresso } from './banco';
 
 export type Bloco = 'principal' | 'dupla' | 'final';
-export type Letra = 'A' | 'B' | 'C';
+export type Letra = 'A' | 'B' | 'C' | 'D' | 'E';
 
 export interface Exercicio {
   id: string;
@@ -47,11 +49,21 @@ export type Atividade =
 
 export type Escolha = { tipo: 'academia'; treino: Letra } | { tipo: 'corda' | 'caminhada' | 'descanso' };
 
-interface Plano {
-  academia: { aquecimento: string; aquecimentoComCorda: string; fases: FaseAcademia[]; treinos: Record<Letra, Exercicio[]> };
+export interface Plano {
+  academia: { aquecimento: string; aquecimentoComCorda: string; fases: FaseAcademia[]; treinos: Record<string, Exercicio[]> };
   corda: { aquecimento: string; final: string; diasParaAvancar: number; fases: FaseCorda[] };
   caminhada: { blocoMin: number };
 }
 
 // O JSON é inferido com textos e listas genéricos; aqui ele ganha os tipos exatos.
-export const plano = dados as unknown as Plano;
+export const planoPadrao = dados as unknown as Plano;
+
+/** O plano da pessoa naquele dia. As telas usam este; o padrão vale para quem não tem plano próprio. */
+export const planoDe = (progresso: Progresso, data: string) => planoDoDia(planoPadrao, progresso, data) as Plano;
+
+/** Plano próprio, como é guardado: só o que muda em relação ao padrão. */
+export interface PlanoProprio {
+  semana: Record<string, Escolha & { aquecerComCorda?: true }>;
+  treinos: Partial<Record<Letra, { id: string; bloco: Bloco }[]>>;
+  fases?: FaseAcademia[];
+}

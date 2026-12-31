@@ -2,11 +2,11 @@ import { useRef, useState } from 'react';
 import { mudancas, validar } from '../../nucleo/regras.mjs';
 import type { Progresso } from '../banco';
 import type { Dados } from '../estado';
-import { plano } from '../plano';
+import { planoPadrao } from '../plano';
 
 const NOMES: Record<string, [string, string]> = {
   pesos: ['peso', 'pesos'], cinturas: ['cintura', 'cinturas'], treinos: ['treino', 'treinos'],
-  cordas: ['corda', 'cordas'], caminhadas: ['caminhada', 'caminhadas'], feitos: ['marcação', 'marcações'],
+  cordas: ['corda', 'cordas'], caminhadas: ['caminhada', 'caminhadas'], feitos: ['marcação', 'marcações'], planos: ['plano', 'planos'],
 };
 
 interface Mudancas {
@@ -41,7 +41,7 @@ export function Importar({ dados }: { dados: Dados }) {
     if (!arquivo) return;
     try {
       const lido = JSON.parse(await arquivo.text());
-      const problemas: string[] = validar(plano, lido);
+      const problemas: string[] = validar(planoPadrao, lido);
       if (problemas.length) setErros(problemas);
       else setVindo(lido);
     } catch {

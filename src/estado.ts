@@ -55,8 +55,9 @@ export interface SessaoCorda extends Intervalos { id: string; data: string; inic
 const ULTIMA_COPIA = 'treino-2027:ultima-copia';
 
 function baixar(progresso: Progresso, hoje: string) {
-  const { feitos, ...resto } = progresso;
-  const conteudo = feitos.length ? progresso : resto;
+  // Listas opcionais só entram quando têm algo, para o arquivo abrir também em versões anteriores do site.
+  const { feitos, planos, ...resto } = progresso;
+  const conteudo = { ...resto, ...(feitos.length && { feitos }), ...(planos.length && { planos }) };
   const endereco = URL.createObjectURL(new Blob([JSON.stringify(conteudo, null, 1)], { type: 'application/json' }));
   const link = document.createElement('a');
   link.href = endereco;

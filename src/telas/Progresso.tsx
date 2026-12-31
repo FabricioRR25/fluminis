@@ -1,9 +1,10 @@
 import { useState } from 'react';
-import { ativos, cinturaPorMes, dorRecente, evolucaoDoExercicio, proximaMeta, resumoDaSemana, retaDoPeso } from '../../nucleo/regras.mjs';
+import { ativos, cinturaPorMes, dorRecente, evolucaoDoExercicio, exercicios, proximaMeta, resumoDaSemana, retaDoPeso } from '../../nucleo/regras.mjs';
 import type { Medida as RegistroDeMedida, Meta } from '../banco';
 import type { Dados } from '../estado';
 import { casas, diaCurtoComMes, diaPorExtenso, mesPorExtenso, numero } from '../formato';
-import { plano } from '../plano';
+import { planoDe, planoPadrao } from '../plano';
+import type { Exercicio } from '../plano';
 import { Grafico } from './Grafico';
 import type { Ponto } from './Grafico';
 import { Historico } from './Historico';
@@ -20,7 +21,7 @@ interface Resumo {
 export function Progresso({ dados }: { dados: Dados }) {
   const { progresso, hoje } = dados;
   const inicio = progresso.perfil.dataInicio;
-  const resumo = inicio ? resumoDaSemana(plano, progresso, hoje) as unknown as Resumo : null;
+  const resumo = inicio ? resumoDaSemana(planoPadrao, progresso, hoje) as unknown as Resumo : null;
   const comecou = resumo !== null && resumo.semana > 0;
   return (
     <>
@@ -51,7 +52,7 @@ function Semana({ resumo: r }: { resumo: Resumo }) {
     <section className="bloco painel">
       <h2>Esta semana</h2>
       <dl className="cumprimento">
-        {([['Academia', r.academia], ['Corda', r.corda]] as const).map(([nome, { feitos, meta }]) => (
+        {([['Academia', r.academia], ['Corda', r.corda]] as const).filter(([, { feitos, meta }]) => feitos || meta).map(([nome, { feitos, meta }]) => (
           <div key={nome}>
             <dt>{nome}</dt>
             <dd>{feitos} de {meta}</dd>
@@ -111,10 +112,14 @@ function Cintura({ dados }: { dados: Dados }) {
 
 function Cargas({ dados, cargas }: { dados: Dados; cargas: Carga[] }) {
   const { progresso, hoje } = dados;
+  const plano = planoDe(progresso, hoje);
   const treinos = Object.entries(plano.academia.treinos);
   const evolucao = (id: string) => evolucaoDoExercicio(progresso.treinos, id, hoje) as { unidade: string; pontos: Ponto[] };
   const [escolhido, setEscolhido] = useState<string | null>(null);
-  const todos = treinos.flatMap(([, lista]) => lista);
+  const doPlano = exercicios(plano) as Exercicio[];
+  // O que foi registrado com um plano anterior continua à vista.
+  const anteriores = (exercicios(planoPadrao) as Exercicio[]).filter((e) => !doPlano.some((d) => d.id === e.id) && evolucao(e.id).pontos.length);
+  const todos = [...doPlano, ...anteriores];
   const id = escolhido ?? todos.find((e) => evolucao(e.id).pontos.length)?.id;
   if (!id) {
     return (
@@ -135,6 +140,7 @@ function Cargas({ dados, cargas }: { dados: Dados; cargas: Carga[] }) {
           {treinos.map(([letra, lista]) => (
             <optgroup key={letra} label={`Treino ${letra}`}>{lista.map((e) => <option key={e.id} value={e.id}>{e.nome}</option>)}</optgroup>
           ))}
+          {anteriores.length > 0 && <optgroup label="De planos anteriores">{anteriores.map((e) => <option key={e.id} value={e.id}>{e.nome}</option>)}</optgroup>}
         </select>
       </div>
       {primeiro && ultimo && pontos.length > 1 && (

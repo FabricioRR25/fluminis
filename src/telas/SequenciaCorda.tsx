@@ -1,6 +1,5 @@
 import type { ReactNode } from 'react';
-import { plano } from '../plano';
-import type { FaseCorda } from '../plano';
+import type { FaseCorda, Plano } from '../plano';
 import { faixa } from '../formato';
 import { Pulador } from './Pulador';
 
@@ -26,7 +25,7 @@ export function CartaoCorda({ titulo, fase, comDor = false, children }: {
 }
 
 /** A sessão inteira, na ordem em que se faz. */
-export function SequenciaCorda({ fase }: { fase: FaseCorda }) {
+export function SequenciaCorda({ plano, fase }: { plano: Plano; fase: FaseCorda }) {
   return (
     <ol className="sequencia">
       <li>

@@ -1,6 +1,6 @@
 import type { CSSProperties, ReactNode } from 'react';
 import { atividadeDoDia, dorRecente, faseAcademia, faseCorda, podeMarcar, semanaDaCorda, situacaoDoDia } from '../../nucleo/regras.mjs';
-import { plano } from '../plano';
+import { planoDe } from '../plano';
 import type { Atividade, Escolha, FaseAcademia, FaseCorda, Letra } from '../plano';
 import type { Dados } from '../estado';
 import { registroDaDor } from '../banco';
@@ -23,7 +23,7 @@ interface Situacao {
   porSeries: string[];
   total: number;
 }
-const situacaoDe = (dados: Dados, data: string) => situacaoDoDia(plano, dados.progresso, data, dados.trocas[data]) as Situacao;
+const situacaoDe = (dados: Dados, data: string) => situacaoDoDia(planoDe(dados.progresso, data), dados.progresso, data, dados.trocas[data]) as Situacao;
 
 /** A atividade do dia, já com a troca feita na tela. */
 export const atividadeDe = (dados: Dados, data: string) => situacaoDe(dados, data).atividade;
@@ -65,6 +65,7 @@ export function DiaDetalhe({ dados, data }: { dados: Dados; data: string }) {
   const troca = data <= dados.hoje && <Trocar dados={dados} data={data} atual={atividade} />;
   if (atividade.tipo === 'descanso') return <div className="detalhe"><p>Dia sem treino. O descanso faz parte do plano.</p><Caminhada dados={dados} data={data} />{troca}</div>;
 
+  const plano = planoDe(dados.progresso, data);
   const pode = podeMarcar(plano, inicio, data, dados.hoje, atividade);
   // A sessão registrada já marca o dia; a caixa não conseguiria desmarcá-la.
   const comSessao = atividade.tipo === 'corda' && dados.progresso.cordas.some((c) => c.data === data && !c.excluido);
@@ -118,7 +119,7 @@ export function DiaDetalhe({ dados, data }: { dados: Dados; data: string }) {
           <RegistroCorda key={data} titulo="Sessão de corda" dados={dados} data={data} fase={corda} pode={pode} comDor={recente !== null}>
             {pode && !comSessao && marca('corda', <b>Fiz a sequência da corda</b>)}
           </RegistroCorda>
-          <SequenciaCorda fase={corda} />
+          <SequenciaCorda plano={plano} fase={corda} />
         </>
       )}
       {cordaAntes && !recente && <CordaAntes dados={dados} data={data} semana={atividade.semana} fase={corda} pode={pode} ritmo={ritmoDaCorda} />}
@@ -174,6 +175,7 @@ const chaveDe = (e: Escolha) => (e.tipo === 'academia' ? `academia:${e.treino}` 
 
 /** Para quando o dia não sai como no plano. */
 function Trocar({ dados, data, atual }: { dados: Dados; data: string; atual: Atividade }) {
+  const plano = planoDe(dados.progresso, data);
   const prevista = atividadeDoDia(plano, dados.progresso.perfil.dataInicio, data) as Atividade;
   const opcoes: Escolha[] = [
     ...(Object.keys(plano.academia.treinos) as Letra[]).map((treino) => ({ tipo: 'academia' as const, treino })),

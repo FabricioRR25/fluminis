@@ -20,7 +20,8 @@ Faça uma por vez, com `/proxima-etapa`. Marque a caixa só depois de conferir o
   *Pronto quando:* o mesmo registro aparece no PC e no celular, o site abre em modo avião com as imagens, e a versão nova não apaga os dados.
 - [ ] **8. Login e cadastro** (pedido do usuário). Conta e perfil antes dos treinos, com cadastro aberto. Construído e conferido com um Supabase simulado; falta conferir no projeto real.
   *Pronto quando:* uma pessoa nova cria a conta, confirma pelo e-mail, preenche o perfil e só então vê os treinos; a senha pode ser recuperada; quem já entrou abre o site sem internet.
-- [ ] **9. Um plano por pessoa.** O plano atual continua sendo o do usuário.
+- [ ] **9. Um plano por pessoa.** Cada plano vale a partir de uma data; quem não tem um próprio usa o atual. Construído; falta rodar `supabase/esquema.sql` de novo no projeto real.
+  *Pronto quando:* com um plano próprio, os dias a partir da data dele mudam e os anteriores não; o plano sincroniza; quem não tem plano próprio não percebe diferença.
 - [ ] **10. Exercícios para casa.** Flexão, remada com halter ou elástico e outros, com guia e ilustração.
 - [ ] **11. Montador de treino.** Perguntas com botões, por regras, sem IA paga. Só depois dele o site deve ser divulgado.
 

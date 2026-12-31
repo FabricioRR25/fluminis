@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { atividadeDoDia, momentoDaCorda, podeMarcar, PREPARO_S, sinaisDaCorda } from '../../nucleo/regras.mjs';
-import { plano } from '../plano';
+import { planoDe } from '../plano';
 import type { Atividade } from '../plano';
 import type { Dados, SessaoCorda } from '../estado';
 import { diaPorExtenso, minutosESegundos } from '../formato';
@@ -110,6 +110,7 @@ function Fim({ dados, sessao, feitos, aoVoltar }: { dados: Dados; sessao: Sessao
   const [quantos, setQuantos] = useState(feitos);
   const [falhou, setFalhou] = useState(false);
   const { data, repeticoes } = sessao;
+  const plano = planoDe(dados.progresso, data);
   const podeSalvar = podeMarcar(plano, dados.progresso.perfil.dataInicio, data, dados.hoje, { tipo: 'corda' });
   const prevista = atividadeDoDia(plano, dados.progresso.perfil.dataInicio, data) as Atividade | null;
   const antesDoTreino = prevista?.tipo === 'academia' && prevista.aquecerComCorda;

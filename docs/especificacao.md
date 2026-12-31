@@ -111,6 +111,8 @@ Alternativas descartadas: só arquivo no aparelho (PC e celular ficariam diferen
 
 - `id` único em todo o arquivo (`crypto.randomUUID()`); `data` no dia local; `atualizadoEm` em UTC
 - `feitos` guarda as marcações, sem carga nem tempo. O `id` é `feito-<data>-<tipo>`, para dois aparelhos não duplicarem o dia. A lista pode faltar em arquivos antigos
+- `planos` guarda os planos próprios da pessoa e pode faltar. Cada um vale a partir de `data`, até o seguinte; sem nenhum, vale `dados/plano.json`. Formato: `{ "id": "plano-<data>", "data", "semana", "treinos": { "A": [{ "id", "bloco" }] }, "fases" (opcional), "atualizadoEm" }`, com treinos de A a E. O dia usa sempre `planoDoDia`
+- Um registro com treino ou exercício que não está no plano do dia continua válido: foi feito com outro plano
 - `dor` e `observacao` são opcionais; `dor` também vale em `cordas` e em `feitos`. Um treino pode ter só `dor`, sem séries; nesse caso não conta como treino feito
 - Um exercício fica feito com a marcação ou com todas as séries da fase. O `id` de treino criado no site é `treino-<data>-<letra>`
 - Cada sessão do cronômetro é um registro em `cordas`, com `id` `corda-<data>-<instante em que foi aberta>`; pode haver mais de uma no dia, que conta uma vez só no resumo. A dor do dia de corda é gravada em `feitos`, para não sumir com a exclusão da sessão

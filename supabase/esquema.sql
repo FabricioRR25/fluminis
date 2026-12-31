@@ -13,7 +13,7 @@ create table if not exists public.registros (
 -- Fora do "create table" para também atualizar um banco criado antes de uma lista nova.
 alter table public.registros drop constraint if exists registros_colecao_check;
 alter table public.registros add constraint registros_colecao_check
-  check (colecao in ('perfil', 'pesos', 'cinturas', 'treinos', 'cordas', 'caminhadas', 'feitos'));
+  check (colecao in ('perfil', 'pesos', 'cinturas', 'treinos', 'cordas', 'caminhadas', 'feitos', 'planos'));
 
 -- Cada pessoa só enxerga e altera as próprias linhas.
 alter table public.registros enable row level security;

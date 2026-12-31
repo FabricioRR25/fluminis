@@ -308,7 +308,7 @@ test('validação e junção aceitam arquivos com e sem marcações', () => {
   assert.deepEqual(R.validar(plano, p), []);
   assert.equal(R.juntar(exemplo, p).feitos.length, 2);
   assert.equal(R.juntar(p, exemplo).feitos.length, 2);
-  p.feitos[0].exercicios = ['agachamento'];
+  p.feitos[0].exercicios = ['supino-magico'];
   p.feitos[1].tipo = 'natacao';
   assert.equal(R.validar(plano, p).length, 2);
 });
@@ -651,4 +651,79 @@ test('a porta de entrada só abre os treinos com conta e perfil', () => {
   // Desenvolvimento sem Supabase: não há onde entrar.
   assert.equal(porta({ perfil, configurada: false, entrou: false }), 'perfil');
   assert.equal(porta({ configurada: false, entrou: false }), 'treinos');
+});
+
+const DESCANSO = { tipo: 'descanso' };
+const comInicio = () => ({ ...semNada(), perfil: { ...semNada().perfil, dataInicio: INICIO } });
+const planoProprio = (data, extra = {}) => ({
+  id: `plano-${data}`, data, atualizadoEm: em,
+  semana: {
+    segunda: { tipo: 'academia', treino: 'A' }, terca: DESCANSO, quarta: { tipo: 'caminhada' }, quinta: { tipo: 'academia', treino: 'D' },
+    sexta: DESCANSO, sabado: DESCANSO, domingo: DESCANSO,
+  },
+  treinos: { A: [{ id: 'agachamento', bloco: 'principal' }, { id: 'prancha', bloco: 'final' }], D: [{ id: 'abdominal', bloco: 'final' }] },
+  ...extra,
+});
+
+test('cada dia usa o plano que valia nele; sem plano próprio, o padrão', () => {
+  const p = { ...comInicio(), planos: [planoProprio('2027-03-01'), planoProprio('2027-02-01', { excluido: true })] };
+  assert.equal(R.planoDoDia(plano, semNada(), '2027-03-01'), plano);
+  assert.equal(R.planoDoDia(plano, p, '2027-02-28'), plano);
+  const novo = R.planoDoDia(plano, p, '2027-03-04');
+  assert.deepEqual(R.atividadeDoDia(novo, INICIO, '2027-03-04'), { semana: 9, tipo: 'academia', treino: 'D' });
+  // Nome e medida vêm do catálogo; o bloco, do plano.
+  assert.deepEqual(novo.academia.treinos.A[1], { ...R.exercicios(plano).find((e) => e.id === 'prancha'), bloco: 'final' });
+  assert.equal(novo.corda, plano.corda);
+  assert.equal(novo.academia.fases, plano.academia.fases);
+  const fases = [{ ...plano.academia.fases[0], ateSemana: null }];
+  assert.equal(R.planoDoDia(plano, { ...p, planos: [planoProprio('2027-03-01', { fases })] }, '2027-03-01').academia.fases, fases);
+});
+
+test('registro feito com o plano antigo não quebra o dia nem a validação', () => {
+  // Treino B em outro aparelho, que ainda não tinha recebido o plano novo, sem B.
+  const p = {
+    ...comInicio(), planos: [planoProprio('2027-03-01')],
+    treinos: [{ ...treino('2027-03-01', 'leg-press', 80, [12]), treino: 'B' }],
+    feitos: [{ id: 'feito-2027-03-01-academia', data: '2027-03-01', tipo: 'academia', treino: 'B', exercicios: ['leg-press'], atualizadoEm: em }],
+  };
+  assert.deepEqual(R.validar(plano, p), []);
+  const novo = R.planoDoDia(plano, p, '2027-03-01');
+  const dia = R.situacaoDoDia(novo, p, '2027-03-01');
+  assert.equal(dia.atividade.treino, 'A');
+  assert.deepEqual(dia.feitos, []);
+  // Uma troca de dia guardada no aparelho também pode citar um treino que não existe mais.
+  assert.equal(R.situacaoDoDia(novo, p, '2027-03-01', { tipo: 'academia', treino: 'B' }).atividade.treino, 'A');
+  // E o contrário: registro do plano novo em um dia do padrão.
+  const d = { ...p.treinos[0], id: 'd', data: '2027-02-01', treino: 'D' };
+  assert.equal(R.situacaoDoDia(plano, { ...p, treinos: [d] }, '2027-02-01').atividade.treino, 'A');
+});
+
+test('as metas de academia e corda seguem os dias do plano', () => {
+  const p = { ...comInicio(), planos: [planoProprio('2027-03-01')] };
+  assert.equal(R.resumoDaSemana(plano, p, '2027-02-14').academia.meta, 3);
+  assert.equal(R.resumoDaSemana(plano, p, '2027-03-04').academia.meta, 2);
+  assert.equal(R.resumoDaSemana(plano, p, '2027-02-14').corda.meta, 4);
+  assert.equal(R.resumoDaSemana(plano, p, '2027-03-04').corda.meta, 0);
+});
+
+test('exercício em dois treinos aparece uma vez nas sugestões', () => {
+  const treinos = { A: [{ id: 'leg-press', bloco: 'principal' }], D: [{ id: 'leg-press', bloco: 'principal' }] };
+  const p = { ...comInicio(), planos: [planoProprio('2027-01-04', { treinos })], treinos: [treino('2027-01-04', 'leg-press', 80, [12, 12, 12])] };
+  assert.deepEqual(R.resumoDaSemana(plano, p, '2027-01-05').cargas.map((c) => c.exercicio), ['leg-press']);
+});
+
+test('plano próprio entra e sai com as outras listas; o malfeito é recusado', () => {
+  const p = { ...comInicio(), planos: [planoProprio('2027-03-01')] };
+  assert.deepEqual(R.validar(plano, p), []);
+  assert.deepEqual(R.juntar(semNada(), p).planos, p.planos);
+  assert.deepEqual(R.novidades(p, semNada()).map((n) => n.colecao).filter((c) => c === 'planos'), ['planos']);
+  const base = planoProprio('2027-03-01');
+  const fase = plano.academia.fases[0];
+  for (const ruim of [
+    { semana: undefined }, { semana: { ...base.semana, terca: undefined } }, { semana: { ...base.semana, terca: { tipo: 'academia', treino: 'B' } } },
+    { treinos: {} }, { treinos: { ...base.treinos, A: [] } }, { treinos: { ...base.treinos, F: base.treinos.A } },
+    { treinos: { ...base.treinos, A: [{ id: 'nao-existe', bloco: 'final' }] } }, { treinos: { ...base.treinos, A: [{ id: 'prancha', bloco: 'outro' }] } },
+    { treinos: { ...base.treinos, D: [{ id: 'prancha', bloco: 'dupla' }] } },
+    { fases: [] }, { fases: [fase] }, { fases: [{ ...fase, daSemana: 2, ateSemana: null }] }, { fases: [{ ...fase, ateSemana: null, blocos: {} }] },
+  ]) assert.equal(R.validar(plano, { ...p, planos: [{ ...base, ...ruim }] }).length, 1, JSON.stringify(ruim));
 });
