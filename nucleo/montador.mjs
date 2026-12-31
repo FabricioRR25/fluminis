@@ -110,7 +110,9 @@ function montarTreinos(m, permitidos, r, s, dias) {
       blocoDe.set(id, bloco);
       return true;
     };
-    const faltou = m.modelos[modelo].filter(({ padrao, bloco }) => !por(padrao, bloco)).map((v) => v.padrao);
+    // Aos 65 ou mais, um exercício de braço por treino, alternado: o equilíbrio já ocupa um lugar.
+    const pula = s.idoso && (i % 2 ? 'biceps' : 'triceps');
+    const faltou = m.modelos[modelo].filter(({ padrao }) => padrao !== pula).filter(({ padrao, bloco }) => !por(padrao, bloco)).map((v) => v.padrao);
     if (faltou.includes('puxar') || faltou.includes('centro') || treino.length < 4) por('panturrilha', 'final');
     if (s.idoso) por('equilibrio', 'final');
     return ['ABCDE'[i], treino];

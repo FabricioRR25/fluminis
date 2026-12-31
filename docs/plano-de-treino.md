@@ -37,6 +37,8 @@ Os números usados pelo código estão em `dados/plano.json`. Como executar cada
 - Sem evolução em 3 semanas: confira sono, faltas e dores. Se a maioria dos exercícios parados for de perna, tire a corda de um dos dias de academia. Se continuar, faça uma semana leve, com 2 séries e cerca de 10% menos carga.
 - Solte o ar ao fazer força; não prenda a respiração.
 
+O catálogo de trocas tem outros exercícios comuns de academia, inclusive de bíceps e tríceps. Este plano não tem exercício só de braço; os planos do montador têm.
+
 ## Corda
 
 Quatro dias por semana: uma dose curta como aquecimento na segunda e na quarta, e sessões na quinta e no sábado. Terça, sexta e domingo ficam sem corda, para nunca juntar três dias seguidos de impacto.

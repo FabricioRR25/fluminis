@@ -261,8 +261,12 @@ main a:not([class]) { color: var(--acao); font-weight: 700; }
 }
 .registradas [aria-pressed='true'] { border-color: var(--acao); }
 .registrar { width: 100%; margin-top: .75rem; justify-content: center; }
-.serie { display: grid; gap: .75rem; margin-top: .75rem; padding: .75rem; border: 2px solid var(--acao); border-radius: .75rem; scroll-margin: 1rem 0 12rem; }
-.serie h4 { margin: 0; font-size: 1.125rem; }
+.serie { display: grid; gap: .75rem; padding: 1.25rem 1.25rem 0; }
+.serie-topo { display: flex; align-items: center; gap: .875rem; }
+.serie-topo > div { flex: 1; min-width: 0; }
+.serie-topo img { width: 5rem; height: 5rem; padding: .375rem; border-radius: .75rem; background: #fff; object-fit: contain; }
+.serie-acoes { position: sticky; bottom: 0; display: grid; gap: .25rem; padding: .5rem 0 .5rem; background: var(--superficie); }
+.serie-acoes > * { justify-content: center; }
 .passo { display: grid; grid-template-columns: 3.5rem minmax(0, 1fr) 3.5rem; gap: .5rem; }
 .passo span { grid-column: 1 / -1; font-weight: 600; }
 .passo button { min-height: 3.5rem; border: 1px solid var(--linha); border-radius: .75rem; background: var(--fundo); color: inherit; font: inherit; font-size: 1.75rem; font-weight: 700; line-height: 1; cursor: pointer; }
@@ -562,6 +566,7 @@ dialog.popup[open] { margin: auto; }
 .popup h2 { outline: none; font-size: 1.5rem; }
 .troca { display: grid; gap: .75rem; padding: 1.25rem 1.25rem 0; }
 .troca .opcoes button[aria-pressed] { flex: 1; min-width: 0; min-height: 4.75rem; }
+.troca .opcoes small { display: block; font-size: 1rem; font-weight: 400; }
 .troca .opcoes .miniatura { width: 4.75rem; min-height: 0; padding: 0; border: 0; color: var(--acao); font-size: .8125rem; text-align: center; }
 .troca .opcoes .miniatura img { height: 4.75rem; }
 .troca .linha { align-items: flex-start; }

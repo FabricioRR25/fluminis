@@ -7,12 +7,15 @@ interface Guia {
   erros: string[];
   imagens: string[];
   creditoImagem: string;
-  video: { titulo: string; url: string };
+  /** Sem um vídeo escolhido, fica só a busca. */
+  video?: { titulo: string; url: string };
   buscaDeVideo: string;
 }
 const guias = dados.exercicios as Record<string, Guia>;
 const LICENCA = 'CC BY-SA 4.0';
 const endereco = (imagem: string) => import.meta.env.BASE_URL + imagem;
+
+export const musculosDe = (id: string) => guias[id].musculos;
 
 /** O primeiro desenho do exercício. */
 export const imagemDe = (id: string) => endereco(guias[id].imagens[0]);
@@ -61,8 +64,8 @@ export function ComoFazer({ id, nome }: { id: string; nome: string }) {
       <h3>Erros comuns</h3>
       <ul className="erros-comuns">{guia.erros.map((e) => <li key={e}>{e}</li>)}</ul>
       <p className="videos">
-        <a className="botao" href={guia.video.url} target="_blank" rel="noreferrer">Ver vídeo</a>
-        <a className="secundario" href={guia.buscaDeVideo} target="_blank" rel="noreferrer">Procurar outro vídeo</a>
+        {guia.video && <a className="botao" href={guia.video.url} target="_blank" rel="noreferrer">Ver vídeo</a>}
+        <a className={guia.video ? 'secundario' : 'botao'} href={guia.buscaDeVideo} target="_blank" rel="noreferrer">{guia.video ? 'Procurar outro vídeo' : 'Procurar vídeo'}</a>
       </p>
       <p className="credito">Imagens: {guia.creditoImagem.replace(LICENCA, '').replace(/, $/, '')}
         {guia.creditoImagem.includes(LICENCA) && <>, <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.pt-br" target="_blank" rel="noreferrer">{LICENCA}</a></>}

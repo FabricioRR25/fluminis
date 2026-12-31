@@ -39,6 +39,7 @@ Alternativas descartadas: só arquivo no aparelho (PC e celular ficariam diferen
 - Semana, fase e atividade do dia, vindas de `atividadeDoDia`
 - Dia de academia: exercícios na ordem, séries, faixa de repetições, descanso e a última carga usada
 - Registro da série com carga e repetições já preenchidas pela última vez, botões grandes de mais e menos e cronômetro de descanso
+- A carga e as repetições são anotadas em um popup, já preenchido com a última vez. Ao salvar, ele fecha, o descanso começa e a tela vai até a próxima série; na dupla, abre direto a do outro exercício
 - Exercícios do bloco "dupla" aparecem juntos, com descanso só depois dos dois
 - Dia de corda: mostra a sequência (aquecer, pular e descansar, voltar à calma), como fazer e abre o cronômetro. Quando um dia não pode ser marcado, explica o motivo no lugar da caixa. Domingo: mostra descanso
 - Marcar cada exercício como feito; corda e caminhada têm uma marcação só. Tocar de novo desmarca
@@ -69,7 +70,7 @@ Alternativas descartadas: só arquivo no aparelho (PC e celular ficariam diferen
 
 ### Como fazer
 - Botão em cada exercício, no dia de treino e na corda. Abre por cima da tela sem perder o que foi digitado
-- Mostra as imagens de início e fim, músculos, passos e erros comuns de `dados/exercicios.json`
+- Mostra as imagens de início e fim, músculos, passos e erros comuns de `dados/exercicios.json`. Sem vídeo escolhido, o botão abre a busca
 - Botão "Ver vídeo" abre o YouTube em outra aba, só quando tocado. "Procurar outro vídeo" usa `buscaDeVideo`, para o caso de o vídeo sair do ar
 - As imagens são guardadas para uso sem internet; o vídeo precisa de conexão
 - Imagens sempre sobre fundo claro, porque o traço é preto, com texto alternativo

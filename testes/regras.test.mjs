@@ -236,7 +236,7 @@ test('juntar mantém o perfil mais novo', () => {
   assert.equal(R.juntar(b, a).perfil.alturaCm, 176);
 });
 
-test('todo exercício do catálogo e a corda têm guia, imagens e vídeo', () => {
+test('todo exercício do catálogo e a corda têm guia, imagens e vídeo ou busca', () => {
   const guia = ler('exercicios.json').exercicios;
   const ids = [...R.catalogo(plano).map((e) => e.id), 'corda'];
   assert.deepEqual(Object.keys(guia).sort(), ids.sort());
@@ -244,7 +244,7 @@ test('todo exercício do catálogo e a corda têm guia, imagens e vídeo', () =>
     const g = guia[id];
     assert.ok(g.passos.length && g.erros.length && g.imagens.length, id);
     for (const i of g.imagens) assert.ok(existsSync(new URL(`../public/${i}`, import.meta.url)), i);
-    assert.match(g.video.url, /^https:\/\/www\.youtube\.com\/watch\?v=[\w-]{11}$/);
+    if (g.video) assert.match(g.video.url, /^https:\/\/www\.youtube\.com\/watch\?v=[\w-]{11}$/);
     assert.match(g.buscaDeVideo, /^https:\/\/www\.youtube\.com\/results\?/);
   }
 });
@@ -745,7 +745,7 @@ test('exercícios de casa entram em um plano próprio e dizem o que pedem', () =
   const semNadaEmCasa = emCasa.filter((e) => !e.casa.length).map((e) => e.id);
   for (const id of ['flexao', 'flexao-apoio', 'agachamento-cadeira', 'avanco', 'ponte', 'prancha', 'abdominal']) assert.ok(semNadaEmCasa.includes(id), id);
   // Sem peso nas mãos, a série precisa poder ser salva só com as repetições.
-  assert.ok(plano.catalogo.every((e) => Boolean(e.cargaOpcional) === !e.casa.includes('halteres')));
+  assert.ok(plano.catalogo.filter((e) => e.casa).every((e) => Boolean(e.cargaOpcional) === !e.casa.includes('halteres')));
   assert.deepEqual(todos.find((e) => e.id === 'remada-halter').casa, ['halteres']);
   assert.deepEqual(todos.find((e) => e.id === 'remada-elastico').casa, ['elastico']);
   const p = { ...comInicio(), planos: [planoProprio('2027-03-01', { treinos: { A: [{ id: 'flexao', bloco: 'principal' }], D: [{ id: 'ponte', bloco: 'final' }] } })] };

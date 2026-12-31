@@ -13,8 +13,10 @@ export interface Exercicio {
   segundosMin?: number;
   segundosMax?: number;
   perna?: true;
-  /** Feito com o peso do corpo ou elástico: a série pode ser salva sem carga. */
-  cargaOpcional?: true;
+  /** Muda o alvo do bloco: exercícios de uma articulação só ficam em faixas mais altas, com menos peso. */
+  alvo?: Partial<AlvoDoBloco>;
+  /** Feito com o peso do corpo ou elástico: a série pode ser salva sem carga. Sem dizer, só o bloco final pode. */
+  cargaOpcional?: boolean;
   /** Como avançar quando não há peso para aumentar. */
   maisDificil?: string;
   /** O que é preciso para fazer em casa; vazio é nada, ausente é só na academia. */

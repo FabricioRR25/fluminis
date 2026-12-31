@@ -84,8 +84,19 @@ test('o volume por movimento fica entre 4 e 12 séries por semana', () => {
   }
 });
 
-test('treinos têm de 4 a 6 exercícios, sem repetir, com guia', () => {
-  todos(PLANOS, (c) => Object.values(c.plano.treinos).every((t) => t.length >= 4 && t.length <= 6 && new Set(t.map((e) => e.id)).size === t.length), 'tamanho');
+test('bíceps e tríceps têm exercício próprio em 2 dias por semana, depois dos principais', () => {
+  const doMovimento = (nome) => (e) => porId.get(e.id).movimento === nome;
+  for (const nome of ['biceps', 'triceps']) {
+    todos(PLANOS.filter((c) => c.respostas.local === 'academia'), (c) => {
+      const treinos = Object.values(c.plano.treinos);
+      const dias = treinos.filter((t) => t.some(doMovimento(nome))).length;
+      return dias >= (c.respostas.idade === 'idoso' ? 1 : 2) && treinos.flat().filter(doMovimento(nome)).every((e) => e.bloco === 'final');
+    }, nome);
+  }
+});
+
+test('treinos têm de 4 a 7 exercícios, sem repetir, com guia', () => {
+  todos(PLANOS, (c) => Object.values(c.plano.treinos).every((t) => t.length >= 4 && t.length <= 7 && new Set(t.map((e) => e.id)).size === t.length), 'tamanho');
   for (const id of new Set(PLANOS.flatMap(usados))) assert.ok(guias[id]?.passos.length && guias[id].imagens.length, id);
 });
 

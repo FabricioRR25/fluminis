@@ -16,11 +16,20 @@ Perguntas com botões que terminam em um plano próprio. Usa regras fixas, sem I
 |---|---|
 | 2 e 3 | Corpo inteiro, nunca em dias seguidos |
 | 4 | Cima, baixo, cima, baixo |
-| 5 | Cima com mais empurrar, baixo, cima com mais puxar, folga, baixo, cima com mais centro do corpo |
+| 5 | Cima com mais empurrar, baixo, cima com mais puxar, folga, baixo, cima com mais braço |
 
 - Mais dias não querem dizer mais séries: em todos, cada movimento fica entre 4 e 12 séries por semana, em 2 dias ou mais, sem se repetir em dias seguidos, e há um dia inteiro de descanso. `testes/montador.test.mjs` confere isso em todas as combinações.
+- Os exercícios só de braço e só de ombro ficam fora dessa conta: 2 séries cada, no bloco final, depois dos principais.
 - Quem está começando pode escolher 4 ou 5, mas vê que 2 ou 3 já funcionam bem. Em casa, 4 e 5 pedem halteres: sem eles faltam exercícios para dividir.
 - Nos planos de 5 dias, a corda fica nos dias de cima e no dia sem musculação, nunca nos dias de perna.
+
+## Braços
+- Bíceps e tríceps têm exercício próprio, de 2 séries de 12 a 15. Na academia, cada um aparece em pelo menos 2 dias por semana. Aos 65 ou mais, um por treino, alternado, porque o equilíbrio já ocupa um lugar.
+- Vêm depois das puxadas e dos supinos, que já trabalham os braços. Por isso são poucas séries.
+- Em casa sem halteres nem elástico não há bíceps; o plano avisa.
+
+## Catálogo e trocas
+São os exercícios comuns de academia, em `dados/plano.json`. O montador começa pelos mais simples; os outros entram pelo botão de trocar, entre os do mesmo movimento. Os que mexem uma articulação só (crucifixo, elevação lateral, cadeira abdutora) usam 10 a 15 repetições em qualquer bloco, pelo campo `alvo`.
 
 ## Entrada gradual na corda
 | Etapa | O que faz | Para passar |
@@ -46,6 +55,7 @@ Pesquisa de dezembro de 2026. **T**: trechos do texto completo consultados. **R*
 | De 2 a 5 dias, com o mesmo limite de séries | [Pelland 2026](https://doi.org/10.1007/s40279-025-02344-w) (R): para músculo, o número de dias não mostrou efeito próprio claro; para força, mais dias ajudaram. [Revisão de 2018](https://pubmed.ncbi.nlm.nih.gov/29470825/) (R): com séries iguais, sem diferença clara na força | Boa para músculo, incerta para força. Quase nada sobre iniciantes em 4 ou 5 dias |
 | Sugerir 2 ou 3 dias a quem começa | [ACSM 2009](https://www.researchgate.net/publication/235653976_Progression_models_in_resistance_training_for_healthy_adults_ACSM_position_stand) (R): 2 a 3 dias para iniciantes, 4 a 5 para avançados | Consenso |
 | Escolher por empurrar e puxar, parte de cima e de baixo | ACSM 2026 (T) | Opinião dos autores |
+| Exercício próprio para bíceps e tríceps, com poucas séries | [Rosa 2022](https://www.researchgate.net/publication/359785878_Hypertrophic_Effects_of_Single-_Versus_Multi-Joint_Exercise_of_the_Limb_Muscles_A_Systematic_Review_and_Meta-analysis) (R), 7 estudos: crescimento parecido com exercícios de uma ou de várias articulações. [Ensaio com homens treinados](https://www.researchgate.net/publication/275018077_The_effects_of_adding_single-joint_exercises_to_a_multi-joint_exercise_resistance_training_program_on_upper_body_muscle_strength_and_size_in_trained_men) (R): somar os isolados não mudou o resultado em 8 semanas. [Rosca contra remada](https://pubmed.ncbi.nlm.nih.gov/31268995/) (R): o bíceps cresceu mais com a rosca | Baixa: o ganho extra é incerto. Entra por preferência, em dose pequena |
 | Parar com 2 a 3 repetições de sobra | ACSM 2026 (T): ir até a falha não traz ganho | Boa; o número exato é incerto |
 | 4 a 12 séries por movimento na semana | [Pelland 2026](https://doi.org/10.1007/s40279-025-02344-w) (R): mais séries ajudam cada vez menos | Boa para a direção; os limites são escolha nossa |
 | 6 a 8 repetições para força; faixas mais altas também servem para músculo | ACSM 2026 (T); [Lopez 2021](https://doi.org/10.1249/mss.0000000000002585) (R) | Boa |
@@ -70,6 +80,7 @@ Pesquisa de dezembro de 2026. **T**: trechos do texto completo consultados. **R*
 
 ## Escolhas prudentes, sem estudo direto
 - **Quais exercícios tirar em cada dor.** As pesquisas não mostram que eles fazem mal; alguns até entram na reabilitação. Saem porque aqui ninguém está vendo a pessoa treinar. Vale também para tirar o abdominal aos 65 ou mais, a flexão no chão e o avanço de quem começa.
+- **Barra livre, terra, barra fixa e mergulho só para quem já treina.** Pedem técnica ou alguém por perto. Quem começa vê máquinas e halteres; depois de 3 meses, refaz o treino e eles aparecem nas trocas.
 - As durações de 4 e 8 semanas, o prazo de 6 meses para cirurgia e parto, e até 3 dias para quem tem dor ou só treina com liberação médica; aos 65 ou mais, 3 dias fixos.
 - O IMC usa a altura do perfil e o peso mais recente registrado; o montador não pergunta o peso. Quem fica abaixo de 18,5 e pede para emagrecer recebe um plano de saúde e a sugestão de procurar orientação.
 - O IMC não separa músculo de gordura. Aqui ele só decide impacto, nunca vira diagnóstico na tela.

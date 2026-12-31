@@ -552,6 +552,1023 @@
         "url": "https://www.youtube.com/watch?v=Fhes8CJMKJo"
       },
       "buscaDeVideo": "https://www.youtube.com/results?search_query=equil%C3%ADbrio%20em%20um%20p%C3%A9%20s%C3%B3%20com%20cadeira"
+    },
+    "rosca-halteres": {
+      "musculos": "Bíceps e antebraços",
+      "passos": [
+        "Em pé, segure os halteres ao lado do corpo, com as palmas para a frente e os cotovelos perto do tronco.",
+        "Dobre os cotovelos e suba os halteres até perto dos ombros, sem mover a parte de cima dos braços.",
+        "Desça devagar até quase esticar os braços."
+      ],
+      "erros": [
+        "Balançar o tronco para subir o peso",
+        "Levar os cotovelos para a frente"
+      ],
+      "imagens": [
+        "exercicios/rosca-halteres-1.svg",
+        "exercicios/rosca-halteres-2.svg"
+      ],
+      "creditoImagem": "Everkinetic, CC BY-SA 4.0",
+      "video": {
+        "titulo": "Como Fazer Rosca Direta Com Halteres",
+        "url": "https://www.youtube.com/watch?v=CoM9_wotATA"
+      },
+      "buscaDeVideo": "https://www.youtube.com/results?search_query=rosca%20direta%20com%20halteres%20execu%C3%A7%C3%A3o%20correta"
+    },
+    "rosca-martelo": {
+      "musculos": "Bíceps e antebraços",
+      "passos": [
+        "Em pé, segure os halteres ao lado do corpo, com as palmas viradas uma para a outra.",
+        "Dobre os cotovelos e suba os halteres sem girar os punhos.",
+        "Desça devagar até quase esticar os braços."
+      ],
+      "erros": [
+        "Balançar o tronco para subir o peso",
+        "Dobrar os punhos"
+      ],
+      "imagens": [
+        "exercicios/rosca-martelo-1.svg",
+        "exercicios/rosca-martelo-2.svg"
+      ],
+      "creditoImagem": "Everkinetic, CC BY-SA 4.0",
+      "video": {
+        "titulo": "Rosca Martelo com Halteres - Exercício para Bíceps",
+        "url": "https://www.youtube.com/watch?v=UZCzZJ0_2jg"
+      },
+      "buscaDeVideo": "https://www.youtube.com/results?search_query=rosca%20martelo%20com%20halteres%20execu%C3%A7%C3%A3o%20correta"
+    },
+    "rosca-elastico": {
+      "musculos": "Bíceps e antebraços",
+      "passos": [
+        "Veja se o elástico não tem cortes. Pise no meio dele com os dois pés, bem preso, e segure uma ponta em cada mão.",
+        "Com os cotovelos perto do tronco, suba as mãos até perto dos ombros, juntas ou uma de cada vez.",
+        "Desça devagar, sem deixar o elástico puxar você."
+      ],
+      "erros": [
+        "Pisar só com a ponta do pé, de onde o elástico escapa",
+        "Balançar o tronco para subir"
+      ],
+      "imagens": [
+        "exercicios/rosca-elastico-1.svg",
+        "exercicios/rosca-elastico-2.svg"
+      ],
+      "creditoImagem": "Everkinetic, CC BY-SA 4.0",
+      "video": {
+        "titulo": "Rosca direta com elástico",
+        "url": "https://www.youtube.com/watch?v=i1_9DbrtAxM"
+      },
+      "buscaDeVideo": "https://www.youtube.com/results?search_query=rosca%20direta%20com%20el%C3%A1stico%20em%20p%C3%A9"
+    },
+    "triceps-polia": {
+      "musculos": "Tríceps",
+      "passos": [
+        "De frente para a polia alta, segure a barra com os cotovelos dobrados e perto do tronco.",
+        "Empurre a barra para baixo até esticar os braços, sem mover os cotovelos do lugar.",
+        "Volte devagar até os antebraços passarem um pouco da linha do chão."
+      ],
+      "erros": [
+        "Abrir os cotovelos ou levá-los para a frente",
+        "Jogar o peso do corpo sobre a barra"
+      ],
+      "imagens": [
+        "exercicios/triceps-polia-1.svg",
+        "exercicios/triceps-polia-2.svg"
+      ],
+      "creditoImagem": "Everkinetic, CC BY-SA 4.0",
+      "video": {
+        "titulo": "Tríceps na Polia Alta (Tríceps Pulley)",
+        "url": "https://www.youtube.com/watch?v=gPJo1ZDGiS4"
+      },
+      "buscaDeVideo": "https://www.youtube.com/results?search_query=tr%C3%ADceps%20na%20polia%20execu%C3%A7%C3%A3o%20correta"
+    },
+    "triceps-testa": {
+      "musculos": "Tríceps",
+      "passos": [
+        "Deite no banco ou no chão, com os braços esticados para cima e as palmas viradas uma para a outra.",
+        "Dobre só os cotovelos e desça os halteres devagar, ao lado da cabeça.",
+        "Estique os braços de novo. Comece leve: o peso passa perto do rosto."
+      ],
+      "erros": [
+        "Abrir os cotovelos",
+        "Descer rápido, com o peso sobre o rosto"
+      ],
+      "imagens": [
+        "exercicios/triceps-testa-1.svg",
+        "exercicios/triceps-testa-2.svg"
+      ],
+      "creditoImagem": "Everkinetic, CC BY-SA 4.0",
+      "video": {
+        "titulo": "Como fazer o Tríceps Testa com Halteres",
+        "url": "https://www.youtube.com/watch?v=VakpIeaaeXA"
+      },
+      "buscaDeVideo": "https://www.youtube.com/results?search_query=tr%C3%ADceps%20testa%20com%20halteres%20execu%C3%A7%C3%A3o%20correta"
+    },
+    "triceps-coice": {
+      "musculos": "Tríceps",
+      "passos": [
+        "Incline o tronco com a coluna reta, apoie a mão livre em um banco ou na coxa e deixe o cotovelo do outro braço dobrado, junto ao corpo.",
+        "Estique o braço para trás, sem mover o cotovelo do lugar.",
+        "Volte devagar. Faça todas as repetições e troque de lado."
+      ],
+      "erros": [
+        "Balançar o braço inteiro para subir o peso",
+        "Arredondar as costas"
+      ],
+      "imagens": [
+        "exercicios/triceps-coice-1.svg",
+        "exercicios/triceps-coice-2.svg"
+      ],
+      "creditoImagem": "Everkinetic, CC BY-SA 4.0",
+      "video": {
+        "titulo": "Tríceps Coice com Halter",
+        "url": "https://www.youtube.com/watch?v=STfMbHxrA40"
+      },
+      "buscaDeVideo": "https://www.youtube.com/results?search_query=tr%C3%ADceps%20coice%20com%20halter%20execu%C3%A7%C3%A3o%20correta"
+    },
+    "triceps-elastico": {
+      "musculos": "Tríceps",
+      "passos": [
+        "Veja se o elástico não tem cortes. Com uma mão, segure-o firme junto ao ombro do outro lado.",
+        "Com a outra mão, segure o elástico logo abaixo e estique esse braço para baixo, com o cotovelo parado ao lado do corpo.",
+        "Volte devagar. Faça todas as repetições e troque de lado."
+      ],
+      "erros": [
+        "Soltar a mão que prende o elástico no ombro",
+        "Afastar o cotovelo do corpo"
+      ],
+      "imagens": [
+        "exercicios/triceps-elastico-1.svg",
+        "exercicios/triceps-elastico-2.svg"
+      ],
+      "creditoImagem": "Desenho do projeto",
+      "video": {
+        "titulo": "Treino de tríceps com elástico em casa",
+        "url": "https://www.youtube.com/watch?v=UhgOzTWyOVM"
+      },
+      "buscaDeVideo": "https://www.youtube.com/results?search_query=tr%C3%ADceps%20com%20el%C3%A1stico%20em%20casa%20sem%20prender%20na%20porta"
+    },
+    "supino-barra": {
+      "musculos": "Peito, ombros e tríceps",
+      "passos": [
+        "Deite com os pés firmes no chão, os ombros para trás e as mãos um pouco mais abertas que os ombros.",
+        "Desça a barra com controle até o meio do peito.",
+        "Empurre até quase esticar os braços. Use as travas do suporte ou peça alguém por perto."
+      ],
+      "erros": [
+        "Bater a barra no peito",
+        "Treinar pesado sem ninguém por perto e sem travas"
+      ],
+      "imagens": [
+        "exercicios/supino-barra-1.svg",
+        "exercicios/supino-barra-2.svg"
+      ],
+      "creditoImagem": "Everkinetic, CC BY-SA 4.0",
+      "buscaDeVideo": "https://www.youtube.com/results?search_query=supino%20com%20barra%20execu%C3%A7%C3%A3o%20correta"
+    },
+    "supino-inclinado-barra": {
+      "musculos": "Peito, parte de cima, ombros e tríceps",
+      "passos": [
+        "No banco inclinado, apoie bem as costas e segure a barra um pouco mais aberta que os ombros.",
+        "Desça com controle até a parte de cima do peito.",
+        "Empurre até quase esticar os braços."
+      ],
+      "erros": [
+        "Levantar o quadril do banco",
+        "Descer a barra rápido"
+      ],
+      "imagens": [
+        "exercicios/supino-inclinado-barra-1.svg",
+        "exercicios/supino-inclinado-barra-2.svg"
+      ],
+      "creditoImagem": "Everkinetic, CC BY-SA 4.0",
+      "buscaDeVideo": "https://www.youtube.com/results?search_query=supino%20inclinado%20com%20barra%20execu%C3%A7%C3%A3o%20correta"
+    },
+    "supino-maquina": {
+      "musculos": "Peito, ombros e tríceps",
+      "passos": [
+        "Ajuste o banco para as pegadas ficarem na altura do meio do peito e apoie as costas.",
+        "Empurre para a frente até quase esticar os braços.",
+        "Volte devagar, sem deixar os pesos baterem."
+      ],
+      "erros": [
+        "Subir os ombros até as orelhas",
+        "Descolar as costas do encosto"
+      ],
+      "imagens": [
+        "exercicios/supino-maquina-1.svg",
+        "exercicios/supino-maquina-2.svg"
+      ],
+      "creditoImagem": "Everkinetic, CC BY-SA 4.0",
+      "buscaDeVideo": "https://www.youtube.com/results?search_query=supino%20na%20m%C3%A1quina%20execu%C3%A7%C3%A3o%20correta"
+    },
+    "crucifixo": {
+      "musculos": "Peito",
+      "passos": [
+        "Deite com os halteres acima do peito, palmas viradas uma para a outra e cotovelos um pouco dobrados.",
+        "Abra os braços devagar até sentir o peito alongar, sem passar da linha dos ombros.",
+        "Feche os braços como em um abraço, sem mudar a dobra dos cotovelos."
+      ],
+      "erros": [
+        "Descer demais, forçando os ombros",
+        "Esticar os cotovelos"
+      ],
+      "imagens": [
+        "exercicios/crucifixo-1.svg",
+        "exercicios/crucifixo-2.svg"
+      ],
+      "creditoImagem": "Everkinetic, CC BY-SA 4.0",
+      "buscaDeVideo": "https://www.youtube.com/results?search_query=crucifixo%20com%20halteres%20execu%C3%A7%C3%A3o%20correta"
+    },
+    "voador": {
+      "musculos": "Peito",
+      "passos": [
+        "Sente com as costas apoiadas e as mãos na altura do peito.",
+        "Feche os braços à frente até as mãos quase se encontrarem.",
+        "Volte devagar, sem deixar os braços irem muito para trás."
+      ],
+      "erros": [
+        "Deixar os pesos puxarem os braços na volta",
+        "Subir os ombros"
+      ],
+      "imagens": [
+        "exercicios/voador-1.svg",
+        "exercicios/voador-2.svg"
+      ],
+      "creditoImagem": "Desenho do projeto",
+      "buscaDeVideo": "https://www.youtube.com/results?search_query=voador%20execu%C3%A7%C3%A3o%20correta"
+    },
+    "crossover": {
+      "musculos": "Peito",
+      "passos": [
+        "Fique entre as polias altas, com um pé à frente, o tronco um pouco inclinado e os cotovelos levemente dobrados.",
+        "Puxe as mãos para baixo e para a frente até se encontrarem.",
+        "Volte devagar até sentir o peito alongar."
+      ],
+      "erros": [
+        "Balançar o tronco",
+        "Dobrar e esticar os cotovelos, como em um supino"
+      ],
+      "imagens": [
+        "exercicios/crossover-1.svg",
+        "exercicios/crossover-2.svg"
+      ],
+      "creditoImagem": "Everkinetic, CC BY-SA 4.0",
+      "buscaDeVideo": "https://www.youtube.com/results?search_query=crossover%20na%20polia%20execu%C3%A7%C3%A3o%20correta"
+    },
+    "desenvolvimento-barra": {
+      "musculos": "Ombros e tríceps",
+      "passos": [
+        "Sente com as costas apoiadas e segure a barra à frente, na altura dos ombros.",
+        "Empurre para cima até quase esticar os braços.",
+        "Desça com controle, sempre pela frente do rosto."
+      ],
+      "erros": [
+        "Descer a barra atrás da nuca",
+        "Arquear a lombar"
+      ],
+      "imagens": [
+        "exercicios/desenvolvimento-barra-1.svg",
+        "exercicios/desenvolvimento-barra-2.svg"
+      ],
+      "creditoImagem": "Everkinetic, CC BY-SA 4.0",
+      "buscaDeVideo": "https://www.youtube.com/results?search_query=desenvolvimento%20com%20barra%20execu%C3%A7%C3%A3o%20correta"
+    },
+    "elevacao-lateral": {
+      "musculos": "Ombros",
+      "passos": [
+        "Em pé, segure os halteres ao lado do corpo, com os cotovelos um pouco dobrados.",
+        "Abra os braços até a altura dos ombros.",
+        "Desça devagar. Use pouco peso."
+      ],
+      "erros": [
+        "Balançar o corpo para subir",
+        "Passar da altura dos ombros"
+      ],
+      "imagens": [
+        "exercicios/elevacao-lateral-1.svg",
+        "exercicios/elevacao-lateral-2.svg"
+      ],
+      "creditoImagem": "Everkinetic, CC BY-SA 4.0",
+      "buscaDeVideo": "https://www.youtube.com/results?search_query=eleva%C3%A7%C3%A3o%20lateral%20execu%C3%A7%C3%A3o%20correta"
+    },
+    "elevacao-frontal": {
+      "musculos": "Ombros, parte da frente",
+      "passos": [
+        "Em pé, segure os halteres à frente das coxas.",
+        "Suba um braço esticado, ou quase, até a altura do ombro.",
+        "Desça devagar e troque de lado."
+      ],
+      "erros": [
+        "Jogar o tronco para trás",
+        "Usar peso demais"
+      ],
+      "imagens": [
+        "exercicios/elevacao-frontal-1.svg",
+        "exercicios/elevacao-frontal-2.svg"
+      ],
+      "creditoImagem": "Everkinetic, CC BY-SA 4.0",
+      "buscaDeVideo": "https://www.youtube.com/results?search_query=eleva%C3%A7%C3%A3o%20frontal%20execu%C3%A7%C3%A3o%20correta"
+    },
+    "puxada-supinada": {
+      "musculos": "Costas e bíceps",
+      "passos": [
+        "Sente com as coxas presas e segure a barra com as palmas viradas para você, na largura dos ombros.",
+        "Puxe a barra até a parte de cima do peito, levando os cotovelos para baixo.",
+        "Volte devagar até esticar os braços."
+      ],
+      "erros": [
+        "Jogar o tronco para trás",
+        "Subir os ombros"
+      ],
+      "imagens": [
+        "exercicios/puxada-supinada-1.svg",
+        "exercicios/puxada-supinada-2.svg"
+      ],
+      "creditoImagem": "Everkinetic, CC BY-SA 4.0",
+      "buscaDeVideo": "https://www.youtube.com/results?search_query=puxada%20com%20as%20palmas%20para%20voc%C3%AA%20execu%C3%A7%C3%A3o%20correta"
+    },
+    "puxada-triangulo": {
+      "musculos": "Costas e bíceps",
+      "passos": [
+        "Sente com as coxas presas e segure o triângulo com as palmas viradas uma para a outra.",
+        "Puxe até a parte de cima do peito, com o peito aberto.",
+        "Volte devagar até esticar os braços."
+      ],
+      "erros": [
+        "Balançar o tronco",
+        "Puxar só com os braços"
+      ],
+      "imagens": [
+        "exercicios/puxada-triangulo-1.svg",
+        "exercicios/puxada-triangulo-2.svg"
+      ],
+      "creditoImagem": "Everkinetic, CC BY-SA 4.0",
+      "buscaDeVideo": "https://www.youtube.com/results?search_query=puxada%20com%20tri%C3%A2ngulo%20execu%C3%A7%C3%A3o%20correta"
+    },
+    "barra-fixa": {
+      "musculos": "Costas e bíceps",
+      "passos": [
+        "Segure a barra com as mãos um pouco mais abertas que os ombros.",
+        "Suba até o queixo chegar à altura da barra, levando os cotovelos para baixo.",
+        "Desça com controle. Se ainda não sobe, use a máquina com ajuda ou a puxada na frente."
+      ],
+      "erros": [
+        "Balançar as pernas para subir",
+        "Despencar na descida"
+      ],
+      "imagens": [
+        "exercicios/barra-fixa-1.svg",
+        "exercicios/barra-fixa-2.svg"
+      ],
+      "creditoImagem": "Everkinetic, CC BY-SA 4.0",
+      "buscaDeVideo": "https://www.youtube.com/results?search_query=barra%20fixa%20execu%C3%A7%C3%A3o%20correta"
+    },
+    "remada-curvada": {
+      "musculos": "Costas e bíceps",
+      "passos": [
+        "Em pé, dobre um pouco os joelhos e incline o tronco com a coluna reta. Segure a barra com as palmas para a frente.",
+        "Puxe a barra até o umbigo, com os cotovelos perto do corpo.",
+        "Desça com controle, sem mexer o tronco."
+      ],
+      "erros": [
+        "Arredondar as costas",
+        "Levantar o tronco para ajudar"
+      ],
+      "imagens": [
+        "exercicios/remada-curvada-1.svg",
+        "exercicios/remada-curvada-2.svg"
+      ],
+      "creditoImagem": "Everkinetic, CC BY-SA 4.0",
+      "buscaDeVideo": "https://www.youtube.com/results?search_query=remada%20curvada%20com%20barra%20execu%C3%A7%C3%A3o%20correta"
+    },
+    "remada-cavalinho": {
+      "musculos": "Costas e bíceps",
+      "passos": [
+        "Com os pés na base, dobre um pouco os joelhos e incline o tronco com a coluna reta.",
+        "Puxe a barra até perto do peito, levando os cotovelos para trás.",
+        "Desça com controle até esticar os braços."
+      ],
+      "erros": [
+        "Arredondar as costas",
+        "Subir o tronco a cada repetição"
+      ],
+      "imagens": [
+        "exercicios/remada-cavalinho-1.svg",
+        "exercicios/remada-cavalinho-2.svg"
+      ],
+      "creditoImagem": "Everkinetic, CC BY-SA 4.0",
+      "buscaDeVideo": "https://www.youtube.com/results?search_query=remada%20cavalinho%20execu%C3%A7%C3%A3o%20correta"
+    },
+    "crucifixo-inverso": {
+      "musculos": "Ombros, parte de trás, e costas",
+      "passos": [
+        "Incline o tronco com a coluna reta e apoie a testa em um banco inclinado, com os halteres pendurados.",
+        "Abra os braços para os lados, com os cotovelos um pouco dobrados, até a altura dos ombros.",
+        "Desça devagar. Use pouco peso."
+      ],
+      "erros": [
+        "Balançar o corpo",
+        "Encolher os ombros"
+      ],
+      "imagens": [
+        "exercicios/crucifixo-inverso-1.svg",
+        "exercicios/crucifixo-inverso-2.svg"
+      ],
+      "creditoImagem": "Everkinetic, CC BY-SA 4.0",
+      "buscaDeVideo": "https://www.youtube.com/results?search_query=crucifixo%20inverso%20execu%C3%A7%C3%A3o%20correta"
+    },
+    "encolhimento": {
+      "musculos": "Trapézio",
+      "passos": [
+        "Em pé, segure os halteres ao lado do corpo, com os braços esticados.",
+        "Suba os ombros em direção às orelhas e segure 1 segundo.",
+        "Desça devagar."
+      ],
+      "erros": [
+        "Girar os ombros",
+        "Dobrar os cotovelos para ajudar"
+      ],
+      "imagens": [
+        "exercicios/encolhimento-1.svg",
+        "exercicios/encolhimento-2.svg"
+      ],
+      "creditoImagem": "Everkinetic, CC BY-SA 4.0",
+      "buscaDeVideo": "https://www.youtube.com/results?search_query=encolhimento%20de%20ombros%20execu%C3%A7%C3%A3o%20correta"
+    },
+    "rosca-barra": {
+      "musculos": "Bíceps e antebraços",
+      "passos": [
+        "Em pé, segure a barra na largura dos ombros, com as palmas para a frente.",
+        "Suba a barra dobrando os cotovelos, sem afastá-los do tronco.",
+        "Desça devagar até quase esticar os braços."
+      ],
+      "erros": [
+        "Jogar o tronco para trás",
+        "Descer rápido"
+      ],
+      "imagens": [
+        "exercicios/rosca-barra-1.svg",
+        "exercicios/rosca-barra-2.svg"
+      ],
+      "creditoImagem": "Everkinetic, CC BY-SA 4.0",
+      "buscaDeVideo": "https://www.youtube.com/results?search_query=rosca%20direta%20com%20barra%20execu%C3%A7%C3%A3o%20correta"
+    },
+    "rosca-alternada": {
+      "musculos": "Bíceps e antebraços",
+      "passos": [
+        "Em pé, segure os halteres ao lado do corpo.",
+        "Suba um halter de cada vez, girando a palma para cima, com o cotovelo parado.",
+        "Desça devagar e troque de braço. Conte as repetições de cada lado."
+      ],
+      "erros": [
+        "Balançar o corpo",
+        "Levar o cotovelo para a frente"
+      ],
+      "imagens": [
+        "exercicios/rosca-alternada-1.svg",
+        "exercicios/rosca-alternada-2.svg"
+      ],
+      "creditoImagem": "Everkinetic, CC BY-SA 4.0",
+      "buscaDeVideo": "https://www.youtube.com/results?search_query=rosca%20alternada%20execu%C3%A7%C3%A3o%20correta"
+    },
+    "rosca-scott": {
+      "musculos": "Bíceps",
+      "passos": [
+        "Ajuste o banco para as axilas ficarem junto à borda e apoie a parte de trás dos braços.",
+        "Suba a barra até os antebraços ficarem quase na vertical.",
+        "Desça devagar até quase esticar os braços, sem dar tranco no fim."
+      ],
+      "erros": [
+        "Soltar o peso no fim da descida",
+        "Levantar os cotovelos do apoio"
+      ],
+      "imagens": [
+        "exercicios/rosca-scott-1.svg",
+        "exercicios/rosca-scott-2.svg"
+      ],
+      "creditoImagem": "Everkinetic, CC BY-SA 4.0",
+      "buscaDeVideo": "https://www.youtube.com/results?search_query=rosca%20scott%20execu%C3%A7%C3%A3o%20correta"
+    },
+    "rosca-concentrada": {
+      "musculos": "Bíceps",
+      "passos": [
+        "Sente com as pernas abertas e apoie o cotovelo na parte de dentro da coxa.",
+        "Suba o halter até perto do ombro, sem mover o braço.",
+        "Desça devagar. Faça todas as repetições e troque de lado."
+      ],
+      "erros": [
+        "Ajudar com o tronco",
+        "Tirar o cotovelo do apoio"
+      ],
+      "imagens": [
+        "exercicios/rosca-concentrada-1.svg",
+        "exercicios/rosca-concentrada-2.svg"
+      ],
+      "creditoImagem": "Everkinetic, CC BY-SA 4.0",
+      "buscaDeVideo": "https://www.youtube.com/results?search_query=rosca%20concentrada%20execu%C3%A7%C3%A3o%20correta"
+    },
+    "rosca-polia": {
+      "musculos": "Bíceps e antebraços",
+      "passos": [
+        "De frente para a polia baixa, segure a barra com as palmas para cima e os cotovelos junto ao tronco.",
+        "Suba a barra até perto dos ombros.",
+        "Desça devagar, sem deixar os pesos baterem."
+      ],
+      "erros": [
+        "Inclinar o tronco para trás",
+        "Mover os cotovelos"
+      ],
+      "imagens": [
+        "exercicios/rosca-polia-1.svg",
+        "exercicios/rosca-polia-2.svg"
+      ],
+      "creditoImagem": "Everkinetic, CC BY-SA 4.0",
+      "buscaDeVideo": "https://www.youtube.com/results?search_query=rosca%20na%20polia%20execu%C3%A7%C3%A3o%20correta"
+    },
+    "rosca-inclinada": {
+      "musculos": "Bíceps",
+      "passos": [
+        "Sente no banco inclinado com as costas apoiadas e os braços pendurados.",
+        "Suba os halteres sem levar os cotovelos para a frente, juntos ou um de cada vez.",
+        "Desça devagar até quase esticar os braços. Use menos peso que na rosca em pé."
+      ],
+      "erros": [
+        "Descolar as costas do banco",
+        "Levar os cotovelos para a frente"
+      ],
+      "imagens": [
+        "exercicios/rosca-inclinada-1.svg",
+        "exercicios/rosca-inclinada-2.svg"
+      ],
+      "creditoImagem": "Everkinetic, CC BY-SA 4.0",
+      "buscaDeVideo": "https://www.youtube.com/results?search_query=rosca%20inclinada%20com%20halteres%20execu%C3%A7%C3%A3o%20correta"
+    },
+    "rosca-inversa": {
+      "musculos": "Antebraços e bíceps",
+      "passos": [
+        "Em pé, segure os halteres com as palmas viradas para trás.",
+        "Suba dobrando os cotovelos, com os punhos retos.",
+        "Desça devagar. Use menos peso que na rosca direta."
+      ],
+      "erros": [
+        "Dobrar os punhos",
+        "Balançar o tronco"
+      ],
+      "imagens": [
+        "exercicios/rosca-inversa-1.svg",
+        "exercicios/rosca-inversa-2.svg"
+      ],
+      "creditoImagem": "Everkinetic, CC BY-SA 4.0",
+      "buscaDeVideo": "https://www.youtube.com/results?search_query=rosca%20inversa%20execu%C3%A7%C3%A3o%20correta"
+    },
+    "rosca-maquina": {
+      "musculos": "Bíceps",
+      "passos": [
+        "Ajuste o banco para os cotovelos ficarem na linha do eixo da máquina.",
+        "Dobre os cotovelos até as mãos chegarem perto dos ombros.",
+        "Volte devagar até quase esticar os braços."
+      ],
+      "erros": [
+        "Levantar os cotovelos do lugar",
+        "Soltar o peso na volta"
+      ],
+      "imagens": [
+        "exercicios/rosca-maquina-1.svg",
+        "exercicios/rosca-maquina-2.svg"
+      ],
+      "creditoImagem": "Everkinetic, CC BY-SA 4.0",
+      "buscaDeVideo": "https://www.youtube.com/results?search_query=rosca%20na%20m%C3%A1quina%20execu%C3%A7%C3%A3o%20correta"
+    },
+    "rosca-corda": {
+      "musculos": "Bíceps e antebraços",
+      "passos": [
+        "De frente para a polia baixa, segure a corda com as palmas viradas uma para a outra.",
+        "Suba as mãos até perto dos ombros, com os cotovelos junto ao tronco.",
+        "Desça devagar, sem deixar os pesos baterem."
+      ],
+      "erros": [
+        "Inclinar o tronco para trás",
+        "Dobrar os punhos"
+      ],
+      "imagens": [
+        "exercicios/rosca-corda-1.svg",
+        "exercicios/rosca-corda-2.svg"
+      ],
+      "creditoImagem": "Everkinetic, CC BY-SA 4.0",
+      "buscaDeVideo": "https://www.youtube.com/results?search_query=rosca%20martelo%20na%20corda%20execu%C3%A7%C3%A3o%20correta"
+    },
+    "triceps-maquina": {
+      "musculos": "Tríceps",
+      "passos": [
+        "Sente com as costas apoiadas e segure as pegadas, com os cotovelos na linha do eixo da máquina.",
+        "Estique os braços até quase o fim.",
+        "Volte devagar até sentir o tríceps alongar."
+      ],
+      "erros": [
+        "Descolar as costas do encosto",
+        "Soltar o peso na volta"
+      ],
+      "imagens": [
+        "exercicios/triceps-maquina-1.svg",
+        "exercicios/triceps-maquina-2.svg"
+      ],
+      "creditoImagem": "Everkinetic, CC BY-SA 4.0",
+      "buscaDeVideo": "https://www.youtube.com/results?search_query=tr%C3%ADceps%20na%20m%C3%A1quina%20execu%C3%A7%C3%A3o%20correta"
+    },
+    "triceps-inverso": {
+      "musculos": "Tríceps",
+      "passos": [
+        "De frente para a polia alta, segure a barra com as palmas para cima e os cotovelos junto ao tronco.",
+        "Empurre a barra para baixo até esticar os braços, com os punhos retos.",
+        "Volte devagar, sem mover os cotovelos."
+      ],
+      "erros": [
+        "Dobrar os punhos",
+        "Afastar os cotovelos do corpo"
+      ],
+      "imagens": [
+        "exercicios/triceps-inverso-1.svg",
+        "exercicios/triceps-inverso-2.svg"
+      ],
+      "creditoImagem": "Everkinetic, CC BY-SA 4.0",
+      "buscaDeVideo": "https://www.youtube.com/results?search_query=tr%C3%ADceps%20na%20polia%2C%20pegada%20inversa%20execu%C3%A7%C3%A3o%20correta"
+    },
+    "triceps-corda": {
+      "musculos": "Tríceps",
+      "passos": [
+        "De frente para a polia alta, segure a corda com os cotovelos dobrados e junto ao tronco.",
+        "Estique os braços para baixo e abra um pouco a corda no fim.",
+        "Volte devagar, sem mover os cotovelos."
+      ],
+      "erros": [
+        "Abrir os cotovelos",
+        "Jogar o peso do corpo sobre a corda"
+      ],
+      "imagens": [
+        "exercicios/triceps-corda-1.svg",
+        "exercicios/triceps-corda-2.svg"
+      ],
+      "creditoImagem": "Everkinetic, CC BY-SA 4.0",
+      "buscaDeVideo": "https://www.youtube.com/results?search_query=tr%C3%ADceps%20na%20polia%20com%20corda%20execu%C3%A7%C3%A3o%20correta"
+    },
+    "triceps-frances": {
+      "musculos": "Tríceps",
+      "passos": [
+        "Sente com as costas retas e segure um halter com as duas mãos, acima da cabeça.",
+        "Dobre os cotovelos e desça o halter devagar por trás da cabeça.",
+        "Estique os braços de novo. Comece leve."
+      ],
+      "erros": [
+        "Arquear a lombar",
+        "Abrir demais os cotovelos"
+      ],
+      "imagens": [
+        "exercicios/triceps-frances-1.svg",
+        "exercicios/triceps-frances-2.svg"
+      ],
+      "creditoImagem": "Everkinetic, CC BY-SA 4.0",
+      "buscaDeVideo": "https://www.youtube.com/results?search_query=tr%C3%ADceps%20franc%C3%AAs%20com%20halter%20execu%C3%A7%C3%A3o%20correta"
+    },
+    "triceps-banco": {
+      "musculos": "Tríceps, peito e ombros",
+      "passos": [
+        "Apoie as mãos na borda de um banco firme, atrás do corpo, com o quadril para fora dele.",
+        "Desça dobrando os cotovelos até um pouco antes de 90 graus.",
+        "Empurre para subir. Dobre os joelhos para facilitar."
+      ],
+      "erros": [
+        "Descer demais, forçando os ombros",
+        "Usar cadeira que escorrega ou tem rodas"
+      ],
+      "imagens": [
+        "exercicios/triceps-banco-1.svg",
+        "exercicios/triceps-banco-2.svg"
+      ],
+      "creditoImagem": "Everkinetic, CC BY-SA 4.0",
+      "buscaDeVideo": "https://www.youtube.com/results?search_query=tr%C3%ADceps%20no%20banco%20execu%C3%A7%C3%A3o%20correta"
+    },
+    "paralelas": {
+      "musculos": "Tríceps, peito e ombros",
+      "passos": [
+        "Segure nas barras com os braços esticados e o corpo firme.",
+        "Desça dobrando os cotovelos até os braços ficarem na linha do chão.",
+        "Empurre para subir. Se for difícil, use a máquina com ajuda."
+      ],
+      "erros": [
+        "Descer além do confortável para os ombros",
+        "Balançar o corpo"
+      ],
+      "imagens": [
+        "exercicios/paralelas-1.svg",
+        "exercicios/paralelas-2.svg"
+      ],
+      "creditoImagem": "Everkinetic, CC BY-SA 4.0",
+      "buscaDeVideo": "https://www.youtube.com/results?search_query=mergulho%20nas%20paralelas%20execu%C3%A7%C3%A3o%20correta"
+    },
+    "supino-fechado": {
+      "musculos": "Tríceps, peito e ombros",
+      "passos": [
+        "Deite e segure a barra com as mãos na largura dos ombros.",
+        "Desça até a parte de baixo do peito, com os cotovelos perto do corpo.",
+        "Empurre até quase esticar os braços. Use as travas do suporte."
+      ],
+      "erros": [
+        "Juntar demais as mãos, forçando os punhos",
+        "Abrir os cotovelos"
+      ],
+      "imagens": [
+        "exercicios/supino-fechado-1.svg",
+        "exercicios/supino-fechado-2.svg"
+      ],
+      "creditoImagem": "Everkinetic, CC BY-SA 4.0",
+      "buscaDeVideo": "https://www.youtube.com/results?search_query=supino%20fechado%20execu%C3%A7%C3%A3o%20correta"
+    },
+    "agachamento-livre": {
+      "musculos": "Coxas e glúteos",
+      "passos": [
+        "Apoie a barra na parte de cima das costas, com os pés na largura dos ombros.",
+        "Desça com a coluna reta e os joelhos na direção dos pés, até onde mantiver a postura.",
+        "Suba empurrando o chão com o pé inteiro. Use as barras de segurança do suporte."
+      ],
+      "erros": [
+        "Arredondar as costas",
+        "Deixar os joelhos caírem para dentro"
+      ],
+      "imagens": [
+        "exercicios/agachamento-livre-1.svg",
+        "exercicios/agachamento-livre-2.svg"
+      ],
+      "creditoImagem": "Everkinetic, CC BY-SA 4.0",
+      "buscaDeVideo": "https://www.youtube.com/results?search_query=agachamento%20livre%20com%20barra%20execu%C3%A7%C3%A3o%20correta"
+    },
+    "agachamento-hack": {
+      "musculos": "Coxas e glúteos",
+      "passos": [
+        "Apoie as costas e os ombros na máquina, com os pés na largura dos ombros.",
+        "Solte a trava e desça até as coxas ficarem perto da linha da plataforma.",
+        "Suba sem travar os joelhos no fim."
+      ],
+      "erros": [
+        "Tirar os calcanhares da plataforma",
+        "Deixar os joelhos caírem para dentro"
+      ],
+      "imagens": [
+        "exercicios/agachamento-hack-1.svg",
+        "exercicios/agachamento-hack-2.svg"
+      ],
+      "creditoImagem": "Everkinetic, CC BY-SA 4.0",
+      "buscaDeVideo": "https://www.youtube.com/results?search_query=agachamento%20no%20hack%20execu%C3%A7%C3%A3o%20correta"
+    },
+    "agachamento-sumo": {
+      "musculos": "Coxas, parte de dentro, e glúteos",
+      "passos": [
+        "Abra bem os pés, com as pontas um pouco para fora, e segure um halter à frente do corpo.",
+        "Desça com o tronco reto e os joelhos na direção dos pés.",
+        "Suba empurrando o chão com o pé inteiro."
+      ],
+      "erros": [
+        "Inclinar o tronco para a frente",
+        "Deixar os joelhos caírem para dentro"
+      ],
+      "imagens": [
+        "exercicios/agachamento-sumo-1.svg",
+        "exercicios/agachamento-sumo-2.svg"
+      ],
+      "creditoImagem": "Everkinetic, CC BY-SA 4.0",
+      "buscaDeVideo": "https://www.youtube.com/results?search_query=agachamento%20sum%C3%B4%20com%20halter%20execu%C3%A7%C3%A3o%20correta"
+    },
+    "agachamento-bulgaro": {
+      "musculos": "Coxas e glúteos",
+      "passos": [
+        "Apoie o peito do pé de trás em um banco firme e dê um passo longo à frente com a outra perna.",
+        "Desça reto até a coxa da frente ficar perto da linha do chão.",
+        "Suba empurrando o chão com o pé da frente. Faça todas as repetições e troque de lado."
+      ],
+      "erros": [
+        "Ficar perto demais do banco",
+        "Deixar o joelho cair para dentro"
+      ],
+      "imagens": [
+        "exercicios/agachamento-bulgaro-1.svg",
+        "exercicios/agachamento-bulgaro-2.svg"
+      ],
+      "creditoImagem": "Desenho do projeto",
+      "buscaDeVideo": "https://www.youtube.com/results?search_query=agachamento%20b%C3%BAlgaro%20execu%C3%A7%C3%A3o%20correta"
+    },
+    "levantamento-terra": {
+      "musculos": "Costas, glúteos e coxas",
+      "passos": [
+        "Com a barra junto às canelas, dobre os joelhos e o quadril e segure-a com a coluna reta.",
+        "Suba empurrando o chão, com a barra sempre perto das pernas.",
+        "Desça com controle, pelo mesmo caminho."
+      ],
+      "erros": [
+        "Arredondar as costas",
+        "Afastar a barra do corpo"
+      ],
+      "imagens": [
+        "exercicios/levantamento-terra-1.svg",
+        "exercicios/levantamento-terra-2.svg"
+      ],
+      "creditoImagem": "Everkinetic, CC BY-SA 4.0",
+      "buscaDeVideo": "https://www.youtube.com/results?search_query=levantamento%20terra%20execu%C3%A7%C3%A3o%20correta"
+    },
+    "mesa-flexora": {
+      "musculos": "Parte de trás das coxas",
+      "passos": [
+        "Deite de bruços com o apoio logo acima dos calcanhares.",
+        "Dobre os joelhos, levando os pés em direção aos glúteos.",
+        "Desça devagar até quase esticar as pernas."
+      ],
+      "erros": [
+        "Levantar o quadril do banco",
+        "Soltar o peso na volta"
+      ],
+      "imagens": [
+        "exercicios/mesa-flexora-1.svg",
+        "exercicios/mesa-flexora-2.svg"
+      ],
+      "creditoImagem": "Everkinetic, CC BY-SA 4.0",
+      "buscaDeVideo": "https://www.youtube.com/results?search_query=mesa%20flexora%20execu%C3%A7%C3%A3o%20correta"
+    },
+    "gluteo-polia": {
+      "musculos": "Glúteos",
+      "passos": [
+        "Prenda a tornozeleira na polia baixa e segure no apoio, com o tronco firme.",
+        "Leve a perna para trás, apertando o glúteo.",
+        "Volte devagar. Faça todas as repetições e troque de lado."
+      ],
+      "erros": [
+        "Arquear a lombar para subir mais",
+        "Balançar a perna"
+      ],
+      "imagens": [
+        "exercicios/gluteo-polia-1.svg",
+        "exercicios/gluteo-polia-2.svg"
+      ],
+      "creditoImagem": "Everkinetic, CC BY-SA 4.0",
+      "buscaDeVideo": "https://www.youtube.com/results?search_query=gl%C3%BAteo%20na%20polia%20execu%C3%A7%C3%A3o%20correta"
+    },
+    "cadeira-abdutora": {
+      "musculos": "Glúteos, parte de fora",
+      "passos": [
+        "Sente com as costas apoiadas e as pernas juntas, com os apoios do lado de fora.",
+        "Abra as pernas até onde for confortável.",
+        "Volte devagar, sem deixar os pesos baterem."
+      ],
+      "erros": [
+        "Voltar rápido",
+        "Descolar as costas do encosto"
+      ],
+      "imagens": [
+        "exercicios/cadeira-abdutora-1.svg",
+        "exercicios/cadeira-abdutora-2.svg"
+      ],
+      "creditoImagem": "Everkinetic, CC BY-SA 4.0",
+      "buscaDeVideo": "https://www.youtube.com/results?search_query=cadeira%20abdutora%20execu%C3%A7%C3%A3o%20correta"
+    },
+    "cadeira-adutora": {
+      "musculos": "Parte de dentro das coxas",
+      "passos": [
+        "Sente com as costas apoiadas e as pernas abertas, em uma abertura confortável.",
+        "Feche as pernas até os apoios se encontrarem.",
+        "Volte devagar, sem deixar os pesos puxarem as pernas."
+      ],
+      "erros": [
+        "Começar aberto demais",
+        "Voltar rápido"
+      ],
+      "imagens": [
+        "exercicios/cadeira-adutora-1.svg",
+        "exercicios/cadeira-adutora-2.svg"
+      ],
+      "creditoImagem": "Everkinetic, CC BY-SA 4.0",
+      "buscaDeVideo": "https://www.youtube.com/results?search_query=cadeira%20adutora%20execu%C3%A7%C3%A3o%20correta"
+    },
+    "panturrilha-maquina": {
+      "musculos": "Panturrilhas",
+      "passos": [
+        "Apoie os ombros na máquina e a ponta dos pés no degrau.",
+        "Suba na ponta dos pés o máximo que conseguir e segure 1 segundo.",
+        "Desça devagar até sentir alongar."
+      ],
+      "erros": [
+        "Fazer rápido e pela metade",
+        "Dobrar os joelhos para ajudar"
+      ],
+      "imagens": [
+        "exercicios/panturrilha-maquina-1.svg",
+        "exercicios/panturrilha-maquina-2.svg"
+      ],
+      "creditoImagem": "Everkinetic, CC BY-SA 4.0",
+      "buscaDeVideo": "https://www.youtube.com/results?search_query=panturrilha%20em%20p%C3%A9%20na%20m%C3%A1quina%20execu%C3%A7%C3%A3o%20correta"
+    },
+    "panturrilha-sentado": {
+      "musculos": "Panturrilhas",
+      "passos": [
+        "Sente com o apoio sobre as coxas e a ponta dos pés no degrau.",
+        "Suba os calcanhares o máximo que conseguir e segure 1 segundo.",
+        "Desça devagar até sentir alongar."
+      ],
+      "erros": [
+        "Balançar o peso",
+        "Descer rápido"
+      ],
+      "imagens": [
+        "exercicios/panturrilha-sentado-1.svg",
+        "exercicios/panturrilha-sentado-2.svg"
+      ],
+      "creditoImagem": "Everkinetic, CC BY-SA 4.0",
+      "buscaDeVideo": "https://www.youtube.com/results?search_query=panturrilha%20sentado%20execu%C3%A7%C3%A3o%20correta"
+    },
+    "panturrilha-leg-press": {
+      "musculos": "Panturrilhas",
+      "passos": [
+        "No leg press, apoie só a ponta dos pés na parte de baixo da plataforma, com os joelhos quase esticados e a trava de segurança no lugar.",
+        "Empurre com a ponta dos pés.",
+        "Volte devagar até sentir alongar."
+      ],
+      "erros": [
+        "Travar os joelhos",
+        "Apoiar tão pouco o pé que ele escorregue"
+      ],
+      "imagens": [
+        "exercicios/panturrilha-leg-press-1.svg",
+        "exercicios/panturrilha-leg-press-2.svg"
+      ],
+      "creditoImagem": "Everkinetic, CC BY-SA 4.0",
+      "buscaDeVideo": "https://www.youtube.com/results?search_query=panturrilha%20no%20leg%20press%20execu%C3%A7%C3%A3o%20correta"
+    },
+    "abdominal-infra": {
+      "musculos": "Abdômen",
+      "passos": [
+        "Deite de costas com os joelhos dobrados e as mãos ao lado do corpo.",
+        "Traga os joelhos em direção ao peito, tirando o quadril do chão.",
+        "Desça devagar, sem arquear a lombar."
+      ],
+      "erros": [
+        "Balançar as pernas",
+        "Deixar a lombar arquear na descida"
+      ],
+      "imagens": [
+        "exercicios/abdominal-infra-1.svg",
+        "exercicios/abdominal-infra-2.svg"
+      ],
+      "creditoImagem": "Everkinetic, CC BY-SA 4.0",
+      "buscaDeVideo": "https://www.youtube.com/results?search_query=abdominal%20infra%20execu%C3%A7%C3%A3o%20correta"
+    },
+    "abdominal-bicicleta": {
+      "musculos": "Abdômen e lateral da cintura",
+      "passos": [
+        "Deite de costas, com as mãos ao lado da cabeça e os joelhos para cima.",
+        "Leve um cotovelo em direção ao joelho do outro lado, esticando a outra perna.",
+        "Troque de lado devagar. Conte as repetições de cada lado."
+      ],
+      "erros": [
+        "Puxar a cabeça com as mãos",
+        "Fazer rápido demais"
+      ],
+      "imagens": [
+        "exercicios/abdominal-bicicleta-1.svg",
+        "exercicios/abdominal-bicicleta-2.svg"
+      ],
+      "creditoImagem": "Everkinetic, CC BY-SA 4.0",
+      "buscaDeVideo": "https://www.youtube.com/results?search_query=abdominal%20bicicleta%20execu%C3%A7%C3%A3o%20correta"
+    },
+    "abdominal-polia": {
+      "musculos": "Abdômen",
+      "passos": [
+        "Sente de costas para a polia alta e segure a corda ao lado da cabeça.",
+        "Dobre o tronco, levando as costelas em direção ao quadril.",
+        "Volte devagar, com o abdômen firme."
+      ],
+      "erros": [
+        "Puxar com os braços",
+        "Dobrar só o quadril, sem mover o tronco"
+      ],
+      "imagens": [
+        "exercicios/abdominal-polia-1.svg",
+        "exercicios/abdominal-polia-2.svg"
+      ],
+      "creditoImagem": "Everkinetic, CC BY-SA 4.0",
+      "buscaDeVideo": "https://www.youtube.com/results?search_query=abdominal%20na%20polia%20execu%C3%A7%C3%A3o%20correta"
+    },
+    "prancha-lateral": {
+      "musculos": "Lateral da cintura e abdômen",
+      "passos": [
+        "Deite de lado e apoie o antebraço, com o cotovelo embaixo do ombro.",
+        "Suba o quadril até o corpo ficar em linha reta.",
+        "Segure pelo tempo indicado e troque de lado. O tempo é de cada lado."
+      ],
+      "erros": [
+        "Deixar o quadril cair",
+        "Prender a respiração"
+      ],
+      "imagens": [
+        "exercicios/prancha-lateral-1.svg"
+      ],
+      "creditoImagem": "Everkinetic, CC BY-SA 4.0",
+      "buscaDeVideo": "https://www.youtube.com/results?search_query=prancha%20lateral%20execu%C3%A7%C3%A3o%20correta"
     }
   }
 }

@@ -64,24 +64,27 @@
     "2": ["corpo", "corpo"],
     "3": ["corpo", "corpo", "corpo"],
     "4": ["cima", "baixo", "cima", "baixo"],
-    "5": ["cimaEmpurrar", "baixo", "cimaPuxar", "baixo", "cimaCentro"]
+    "5": ["cimaEmpurrar", "baixo", "cimaPuxar", "baixo", "cimaBracos"]
   },
   "modelos": {
     "corpo": [
       { "padrao": "joelho", "bloco": "principal" }, { "padrao": "empurrar", "bloco": "principal" },
-      { "padrao": "puxar", "bloco": "dupla" }, { "padrao": "quadril", "bloco": "dupla" }, { "padrao": "centro", "bloco": "final" } ],
+      { "padrao": "puxar", "bloco": "dupla" }, { "padrao": "quadril", "bloco": "dupla" }, { "padrao": "biceps", "bloco": "final" }, { "padrao": "triceps", "bloco": "final" },
+      { "padrao": "centro", "bloco": "final" } ],
     "cima": [
       { "padrao": "empurrar", "bloco": "principal" }, { "padrao": "puxar", "bloco": "principal" },
-      { "padrao": "empurrar2", "bloco": "dupla" }, { "padrao": "puxar2", "bloco": "dupla" }, { "padrao": "centro", "bloco": "final" } ],
+      { "padrao": "empurrar2", "bloco": "dupla" }, { "padrao": "puxar2", "bloco": "dupla" }, { "padrao": "biceps", "bloco": "final" }, { "padrao": "triceps", "bloco": "final" },
+      { "padrao": "centro", "bloco": "final" } ],
     "cimaEmpurrar": [
       { "padrao": "empurrar", "bloco": "principal" }, { "padrao": "puxar", "bloco": "principal" },
-      { "padrao": "empurrar2", "bloco": "dupla" }, { "padrao": "centro", "bloco": "final" } ],
+      { "padrao": "empurrar2", "bloco": "dupla" }, { "padrao": "ombros", "bloco": "final" }, { "padrao": "triceps", "bloco": "final" }, { "padrao": "centro", "bloco": "final" } ],
     "cimaPuxar": [
       { "padrao": "empurrar", "bloco": "principal" }, { "padrao": "puxar", "bloco": "principal" },
-      { "padrao": "puxar2", "bloco": "dupla" }, { "padrao": "centro", "bloco": "final" } ],
-    "cimaCentro": [
+      { "padrao": "puxar2", "bloco": "dupla" }, { "padrao": "ombros", "bloco": "final" }, { "padrao": "biceps", "bloco": "final" }, { "padrao": "centro", "bloco": "final" } ],
+    "cimaBracos": [
       { "padrao": "empurrar", "bloco": "principal" }, { "padrao": "puxar", "bloco": "principal" },
-      { "padrao": "centro", "bloco": "final" }, { "padrao": "centro", "bloco": "final" } ],
+      { "padrao": "biceps", "bloco": "final" }, { "padrao": "triceps", "bloco": "final" },
+      { "padrao": "centro", "bloco": "final" } ],
     "baixo": [
       { "padrao": "joelho", "bloco": "principal" }, { "padrao": "quadril", "bloco": "principal" },
       { "padrao": "joelho2", "bloco": "dupla" }, { "padrao": "quadril2", "bloco": "dupla" }, { "padrao": "panturrilha", "bloco": "final" } ]
@@ -96,6 +99,9 @@
       "empurrar2": [["supino-inclinado"]],
       "puxar": [["puxada-frente"], ["remada-baixa"], ["remada-maquina"]],
       "puxar2": [["remada-maquina"]],
+      "ombros": [["elevacao-lateral"], ["crucifixo-inverso"]],
+      "biceps": [["rosca-halteres"], ["rosca-martelo"]],
+      "triceps": [["triceps-polia"], ["triceps-testa"]],
       "centro": [["prancha"], ["abdominal"]],
       "panturrilha": [["panturrilha"]],
       "equilibrio": [["equilibrio"]]
@@ -109,18 +115,21 @@
       "empurrar2": [["desenvolvimento"]],
       "puxar": [["remada-halter", "remada-elastico"]],
       "puxar2": [["remada-elastico"]],
+      "ombros": [["elevacao-lateral"]],
+      "biceps": [["rosca-halteres", "rosca-elastico"], ["rosca-martelo"]],
+      "triceps": [["triceps-testa", "triceps-coice", "triceps-elastico", "triceps-banco"]],
       "centro": [["prancha"], ["abdominal"]],
       "panturrilha": [["panturrilha"]],
       "equilibrio": [["equilibrio"]]
     }
   },
   "evitar": {
-    "joelho": ["agachamento", "avanco", "cadeira-extensora"],
-    "ombro": ["desenvolvimento", "supino-inclinado", "puxada-frente", "flexao", "prancha"],
-    "lombar": ["agachamento", "terra-romeno", "terra-romeno-halteres", "abdominal"],
-    "comecando": ["flexao", "avanco"],
-    "idoso": ["flexao", "avanco", "abdominal"],
-    "semImpacto": ["flexao", "avanco"]
+    "joelho": ["agachamento", "avanco", "cadeira-extensora", "agachamento-livre", "agachamento-hack", "agachamento-bulgaro", "agachamento-sumo"],
+    "ombro": ["desenvolvimento", "supino-inclinado", "puxada-frente", "flexao", "prancha", "triceps-testa", "supino-barra", "supino-inclinado-barra", "crucifixo", "voador", "crossover", "desenvolvimento-barra", "elevacao-lateral", "elevacao-frontal", "puxada-supinada", "puxada-triangulo", "barra-fixa", "crucifixo-inverso", "triceps-frances", "triceps-banco", "paralelas", "supino-fechado", "prancha-lateral"],
+    "lombar": ["agachamento", "terra-romeno", "terra-romeno-halteres", "abdominal", "triceps-coice", "agachamento-livre", "agachamento-sumo", "levantamento-terra", "remada-curvada", "remada-cavalinho", "encolhimento", "panturrilha-maquina", "abdominal-infra", "abdominal-bicicleta", "abdominal-polia"],
+    "comecando": ["flexao", "avanco", "triceps-testa", "agachamento-livre", "agachamento-hack", "agachamento-bulgaro", "levantamento-terra", "remada-curvada", "remada-cavalinho", "barra-fixa", "paralelas", "triceps-banco", "supino-barra", "supino-inclinado-barra", "desenvolvimento-barra", "supino-fechado", "triceps-frances"],
+    "idoso": ["flexao", "avanco", "abdominal", "triceps-testa", "agachamento-livre", "agachamento-hack", "agachamento-bulgaro", "levantamento-terra", "remada-curvada", "remada-cavalinho", "barra-fixa", "paralelas", "triceps-banco", "supino-barra", "supino-inclinado-barra", "desenvolvimento-barra", "supino-fechado", "triceps-frances", "crucifixo", "abdominal-infra", "abdominal-bicicleta", "abdominal-polia", "prancha-lateral"],
+    "semImpacto": ["flexao", "avanco", "agachamento-bulgaro", "barra-fixa", "paralelas", "triceps-banco"]
   },
   "fases": {
     "adaptacao": { "nome": "Adaptação", "blocos": {
@@ -186,7 +195,7 @@
     "entradaCorda": "A corda entra aos poucos: primeiro 8 semanas ou mais só de caminhada, depois pulos curtos em 2 dias por semana. O site avisa quando dá para passar de etapa, e a dor segura o avanço. Os tempos são uma escolha cuidadosa nossa: não achamos estudo que teste corda para o seu peso e altura. Se puder, converse com um profissional antes de começar a pular.",
     "cordaContra": "Você escolheu a corda mesmo sem ser o recomendado. Comece com pulos baixos, em piso que amorteça e com tênis. Se surgir dor, pare de pular e refaça o treino sem corda. Se puder, converse com um profissional antes.",
     "semImpacto": "Pelo seu peso e altura, começamos com caminhada em vez de corda, para poupar as articulações enquanto o corpo se adapta. Você pode refazer o plano mais adiante.",
-    "semPuxar": "Sem halteres nem elástico, falta um exercício bom para as costas. Um elástico simples já resolve: quando tiver um, refaça o plano.",
+    "semPuxar": "Sem halteres nem elástico, falta um exercício bom para as costas e para o bíceps. Um elástico simples já resolve: quando tiver um, refaça o plano.",
     "forcaSemPeso": "Só com o peso do corpo dá para ganhar força, mas o avanço tende a parar mais cedo. Halteres ou academia ajudam a continuar.",
     "emagrecer": "O exercício ajuda, mas sozinho costuma mudar o peso em poucos quilos. A alimentação pesa mais: um nutricionista pode orientar você.",
     "sempre": "Termine cada série sentindo que ainda faria mais 2 ou 3 repetições. Não precisa ir até a falha."

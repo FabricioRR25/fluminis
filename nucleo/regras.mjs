@@ -34,8 +34,8 @@ const naFase = (fases, semana) =>
 export const faseAcademia = (plano, semana) => naFase(plano.academia.fases, semana);
 export const faseCorda = (plano, semana) => naFase(plano.corda.fases, semana);
 
-/** Séries, repetições e descanso do exercício, com a exceção da fase quando houver. */
-export const alvoDoExercicio = (fase, exercicio) => ({ ...fase.blocos[exercicio.bloco], ...fase.excecoes?.[exercicio.id] });
+/** Séries, repetições e descanso: os do bloco, com o que o catálogo e a exceção da fase mudam no exercício. */
+export const alvoDoExercicio = (fase, exercicio) => ({ ...fase.blocos[exercicio.bloco], ...exercicio.alvo, ...fase.excecoes?.[exercicio.id] });
 
 export function atividadeDoDia(plano, dataInicio, data) {
   const semana = semanaDoPrograma(dataInicio, data);
