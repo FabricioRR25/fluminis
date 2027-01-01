@@ -39,6 +39,8 @@ export function Treino({ aquecimento, dados, data, letra, semana, fase, pode, fe
   const plano = planoDe(dados.progresso, data);
   const lista = plano.academia.treinos[letra];
   const blocos = [...new Set(lista.map((e) => e.bloco))];
+  // Sozinho no bloco, o exercício não faz par com nenhum: sem a faixa nem o aviso de dupla.
+  const emDupla = lista.filter((e) => e.bloco === 'dupla').length > 1;
   const { treinos } = dados.progresso;
   const registro = acharTreino(treinos, data, letra) as RegistroDeTreino | undefined;
   const series = (registro && !registro.excluido ? registro.series : []).map((serie, indice) => ({ serie, indice }));
@@ -130,8 +132,8 @@ export function Treino({ aquecimento, dados, data, letra, semana, fase, pode, fe
         />
       )}
       {blocos.map((bloco) => (
-        <section key={bloco} className={`bloco ${bloco}`}>
-          {bloco === 'dupla' && lista.filter((e) => e.bloco === bloco).length > 1 && <h3>Em dupla: faça uma série de cada e só então descanse</h3>}
+        <section key={bloco} className={`bloco ${bloco === 'dupla' && !emDupla ? '' : bloco}`}>
+          {bloco === 'dupla' && emDupla && <h3>Em dupla: faça uma série de cada e só então descanse</h3>}
           <ul className="exercicios">
             {lista.filter((e) => e.bloco === bloco).map((e) => {
               const minhas = doExercicio(e.id);

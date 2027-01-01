@@ -6,22 +6,22 @@ Os números usados pelo código estão em `dados/plano.json`. Como executar cada
 
 | Dia | Atividade |
 |---|---|
-| Segunda | Corda curta e treino A |
-| Terça | Descanso |
-| Quarta | Corda curta e treino B |
-| Quinta | Corda |
-| Sexta | Treino C |
+| Segunda | Corda curta e treino A, pernas |
+| Terça | Treino B, parte de cima |
+| Quarta | Corda |
+| Quinta | Corda curta e treino C, pernas |
+| Sexta | Treino D, parte de cima |
 | Sábado | Corda |
 | Domingo | Descanso completo |
 
 ## Academia
 
-| | A | B | C |
-|---|---|---|---|
-| Principal 1 | Leg press | Agachamento com halteres, no banco | Levantamento terra romeno |
-| Principal 2 | Supino com halteres | Puxada na frente | Supino inclinado com halteres |
-| Dupla | Remada baixa + cadeira flexora | Desenvolvimento + elevação pélvica | Remada na máquina + cadeira extensora |
-| Final | Rosca inclinada, tríceps francês e panturrilha leve | Elevação lateral e prancha | Rosca scott, tríceps na polia com corda e abdominal |
+| | A, pernas | B, parte de cima | C, pernas | D, parte de cima |
+|---|---|---|---|---|
+| Principal | Leg press e levantamento terra romeno | Puxada na frente e supino inclinado com halteres | Agachamento com halteres, no banco | Supino com halteres |
+| Dupla | Elevação pélvica, sozinha | Remada na máquina, sozinha | Cadeira flexora + cadeira extensora | Desenvolvimento + remada baixa |
+| Final | Panturrilha leve e prancha | Rosca scott e tríceps na polia com corda | Abdominal | Elevação lateral, rosca inclinada e tríceps francês |
+| Séries | 13 | 13 | 11 | 15 |
 
 | Bloco | Semanas 1 a 4 | Semana 5 em diante |
 |---|---|---|
@@ -29,7 +29,7 @@ Os números usados pelo código estão em `dados/plano.json`. Como executar cada
 | Dupla | 3 x 10 a 12, descanso de 60 a 90 s após os dois | 3 x 8 a 10, descanso de 60 a 90 s após os dois |
 | Final | 2 x 12 a 15, ou prancha de 20 a 40 s; elevação lateral, 2 x 10 a 15 | igual |
 
-- Aquecimento, sem esteira nem bicicleta: 5 min de marcha no lugar e mobilidade (na segunda e na quarta, 2 min e a corda) e 2 séries leves do primeiro exercício. Antes do segundo, mais 1 série leve dele.
+- Aquecimento, sem esteira nem bicicleta: 5 min de marcha no lugar e mobilidade (na segunda e na quinta, 2 min e a corda) e 2 séries leves do primeiro exercício. Antes do segundo, mais 1 série leve dele.
 - Exercícios de tempo (prancha): parar quando a postura cair e respirar o tempo todo. O cronômetro termina no máximo da faixa. Prender o ar no esforço pode elevar muito a pressão ([Harvard Health](https://www.health.harvard.edu/heart-health/the-best-strength-building-exercise-to-lower-blood-pressure)), e a orientação é respirar devagar e sem parar ([Mayo Clinic](https://www.mayoclinichealthsystem.org/hometown-health/speaking-of-health/isometric-exercise-and-blood-pressure)). Terminar no máximo é prudência: a duração ideal ainda é discutida.
 - Termine cada série sentindo que faria mais 2 repetições.
 - Ao completar todas as séries no topo da faixa com boa técnica, aumente de 2 a 5%.
@@ -40,19 +40,24 @@ Os números usados pelo código estão em `dados/plano.json`. Como executar cada
 
 O catálogo de trocas tem outros exercícios comuns de academia, inclusive de bíceps e tríceps.
 
-### O que mudou na revisão da musculação
-Vale para quem escolhe o plano original a partir de agora (`academia.refeito`, em `dados/plano.json`). A lista antiga, em `academia.treinos`, segue valendo para quem já a usava sem ter escolhido um plano, para não mudar dias passados: nela, o final é prancha em A, panturrilha em B e abdominal em C. A corda, a caminhada e os dias da semana são os mesmos nas duas.
+### Por que 4 dias assim
+Vale para quem escolhe o plano original a partir de agora (`original`, em `dados/plano.json`). Quem já escolheu antes continua com a versão de 3 dias até escolher de novo. A lista mais antiga (`semana` e `academia.treinos`) segue valendo para quem a usava sem ter escolhido um plano, para não mudar dias passados.
 
-- **Ficam** os principais e as duplas: cada movimento já tinha 9 séries por semana, em 3 dias, e o histórico de carga continua valendo.
-- **Entram** bíceps e tríceps na segunda e na sexta e ombro lateral na quarta, sempre 2 séries e depois dos principais. O ganho extra dos exercícios só de braço é incerto; entram por preferência, em dose pequena.
-- **Panturrilha** passa da quarta para a segunda: na quarta, era véspera da corda. É prudência, sem estudo direto. A prancha vai para a quarta.
-- **Quarta** é o treino mais curto, por ser véspera de corda.
+- **Mesmos exercícios e mesmas séries** da versão de 3 dias: 52 por semana, 9 de cada movimento principal. Os treinos ficam menores, de 16 a 18 séries para 11 a 15. Quatro dias não prometem mais resultado: com as mesmas séries, os estudos acham parecido. O histórico de carga continua valendo.
+- **Cada movimento em 2 dias**, nunca seguidos. Com 4 dias, o corpo inteiro cairia em dias seguidos; por isso, pernas e parte de cima se alternam.
+- **A corda de quarta e de sábado fica a 48 h do treino de pernas.** Na versão anterior, a quinta vinha logo depois do agachamento. A dose é a mesma; só trocaram de lugar a sessão de quinta e a dose curta de quarta.
+- **Corda curta nos dias de perna**, e não nos de cima, para sobrarem 3 dias sem esforço nas pernas: terça, sexta e domingo. Do outro jeito, elas trabalhariam 6 dias seguidos. O custo é chegar à quinta com a corda da véspera; por isso ela é o treino mais curto e com mais máquinas.
+- **Terra romeno na segunda**, depois do descanso, e longe do agachamento, para poupar a lombar. Na terça, a remada tem apoio no peito.
+- **Panturrilha na segunda**: nunca na véspera da sessão de corda.
+- Bíceps e tríceps 2 vezes e ombro lateral 1 vez, sempre 2 séries e depois dos principais. O ganho extra dos exercícios só de braço é incerto; entram por preferência, em dose pequena.
+
+A distribuição pelos dias é escolha prudente: não foi encontrado estudo que teste esta combinação de corda e musculação.
 
 ## Corda
 
-Quatro dias por semana: uma dose curta como aquecimento na segunda e na quarta, e sessões na quinta e no sábado. Terça, sexta e domingo ficam sem corda, para nunca juntar três dias seguidos de impacto.
+Quatro dias por semana: uma dose curta como aquecimento na segunda e na quinta, e sessões na quarta e no sábado. Terça, sexta e domingo ficam sem corda, para nunca juntar três dias seguidos de impacto.
 
-| Semanas | Pular / descansar | Segunda e quarta, antes do treino | Quinta e sábado | Pulando por semana | Caminhada por semana |
+| Semanas | Pular / descansar | Segunda e quinta, antes do treino | Quarta e sábado | Pulando por semana | Caminhada por semana |
 |---|---|---|---|---|---|
 | 1 e 2 | 20 s / 40 s | 3 vezes | 4 vezes | 5 min | 70 min |
 | 3 a 6 | 20 s / 40 s | 3 vezes | 5 vezes | 5 min | 100 min |
@@ -77,9 +82,9 @@ Cuidados embutidos na progressão:
 - A dose antes do treino nunca passa de 6 min, para não cansar as pernas.
 
 Como fazer:
-- **Antes da corda:** marcha no lugar e mobilidade, 5 min na quinta e no sábado e 2 min na segunda e na quarta. Nesses dois dias, descanse 2 min depois da corda e antes das séries leves.
-- **Depois**, na quinta e no sábado: 3 min de marcha leve no lugar.
-- Na segunda e na quarta, a corda pode ficar para depois do treino, mas só uma vez. Nunca no meio.
+- **Antes da corda:** marcha no lugar e mobilidade, 5 min na quarta e no sábado e 2 min na segunda e na quinta. Nesses dois dias, descanse 2 min depois da corda e antes das séries leves.
+- **Depois**, na quarta e no sábado: 3 min de marcha leve no lugar.
+- Na segunda e na quinta, a corda pode ficar para depois do treino, mas só uma vez. Nunca no meio.
 - Saltos baixos com os pés juntos, tênis com amortecimento e piso que absorva impacto.
 
 A progressão segue o que foi feito, não o calendário:
@@ -107,11 +112,14 @@ Revisão feita em dezembro de 2026, a partir dos resumos dos estudos. Não subst
 | Séries, repetições e frequência da musculação | [ACSM, 2026](https://pmc.ncbi.nlm.nih.gov/articles/PMC12965823) |
 | Aeróbico perto de 150 min por semana, somando corda e caminhada | [OMS, 2020](https://doi.org/10.1136/bjsports-2020-102955) e [metanálise de 116 ensaios, 2024](https://doi.org/10.1001/jamanetworkopen.2024.52185) |
 | Corda junto com musculação | [Metanálise, 2022](https://pmc.ncbi.nlm.nih.gov/articles/PMC8891239/), feita com bicicleta e corrida. [Outra, de 2024](https://doi.org/10.1007/s40279-023-01943-9), achou uma perda pequena de força nas pernas em homens |
-| Corpo inteiro em 3 dias, sem dividir por músculo | [Metanálise, 2024](https://doi.org/10.1519/JSC.0000000000004774): com as mesmas séries, dividir ou não dá resultado parecido |
+| Dividir em pernas e parte de cima | [Metanálise, 2024](https://doi.org/10.1519/JSC.0000000000004774): com as mesmas séries, dividir ou não dá resultado parecido. [Ensaio com mulheres iniciantes, 2022](https://doi.org/10.1186/s13102-022-00481-7): mesma conclusão |
+| Cada movimento 2 vezes por semana, e não 3 | [Metanálise, 2019](https://doi.org/10.1080/02640414.2018.1555906): com as mesmas séries, o número de dias não muda o crescimento do músculo |
+| Sessão de corda a 48 h do treino de pernas | [Ensaio, 2019](https://doi.org/10.1186/s40798-019-0195-y): depois de um treino pesado de pernas, correr custou mais esforço e o salto piorou por até 48 h. Evidência pequena e indireta: 10 homens sem costume de musculação, corrida e não corda |
+| Dias sem esforço nas pernas | [Revisão sobre tendões, 2010](https://doi.org/10.1038/nrrheum.2010.43): eles se adaptam à carga nos dias seguintes, e a repetição em excesso machuca. Não diz quantos dias de folga são ideais |
 | Principais primeiro, braço e ombro no fim | [Metanálise, 2021](https://doi.org/10.1080/17461391.2020.1733672): a força cresce mais no que vem antes; para músculo, a ordem não fez diferença |
 | Duplas de músculos que não competem | [Metanálise, 2025](https://doi.org/10.1007/s40279-025-02176-8): poupam tempo e mantêm o volume, mas cansam mais |
 | Descanso acima de 60 s | [Metanálise, 2024](https://doi.org/10.3389/fspor.2024.1429789): vantagem pequena para músculo; acima de 90 s, sem diferença clara |
-| Tríceps com o braço acima da cabeça, na segunda | [Ensaio, 2023](https://doi.org/10.1080/17461391.2022.2100279): cresceu mais que com o braço ao lado do corpo. Foi feito na polia; aqui é com halter |
+| Tríceps com o braço acima da cabeça, na sexta | [Ensaio, 2023](https://doi.org/10.1080/17461391.2022.2100279): cresceu mais que com o braço ao lado do corpo. Foi feito na polia; aqui é com halter |
 | Duas roscas diferentes | [Ensaio, 2026](https://doi.org/10.1080/02640414.2026.2741751): inclinada e scott deram um total parecido, com ênfases diferentes |
 | Cadeira flexora, sentado | [Ensaio, 2021](https://doi.org/10.1249/MSS.0000000000002523): cresceu mais que na mesa, deitado |
 | Panturrilha em pé | [Ensaio, 2023](https://doi.org/10.3389/fphys.2023.1272106): cresceu mais que sentado |

@@ -39,34 +39,6 @@
       "repsAlemDoTopo": 2, "aumentoMaxComSobraPct": 10,
       "semanaLeve": { "series": 2, "reducaoPct": 10 }
     },
-    "refeito": {
-      "A": [
-        { "id": "leg-press", "bloco": "principal" },
-        { "id": "supino-halteres", "bloco": "principal" },
-        { "id": "remada-baixa", "bloco": "dupla" },
-        { "id": "cadeira-flexora", "bloco": "dupla" },
-        { "id": "rosca-inclinada", "bloco": "final" },
-        { "id": "triceps-frances", "bloco": "final" },
-        { "id": "panturrilha", "bloco": "final" }
-      ],
-      "B": [
-        { "id": "agachamento", "bloco": "principal" },
-        { "id": "puxada-frente", "bloco": "principal" },
-        { "id": "desenvolvimento", "bloco": "dupla" },
-        { "id": "elevacao-pelvica", "bloco": "dupla" },
-        { "id": "elevacao-lateral", "bloco": "final" },
-        { "id": "prancha", "bloco": "final" }
-      ],
-      "C": [
-        { "id": "terra-romeno", "bloco": "principal" },
-        { "id": "supino-inclinado", "bloco": "principal" },
-        { "id": "remada-maquina", "bloco": "dupla" },
-        { "id": "cadeira-extensora", "bloco": "dupla" },
-        { "id": "rosca-scott", "bloco": "final" },
-        { "id": "triceps-corda", "bloco": "final" },
-        { "id": "abdominal", "bloco": "final" }
-      ]
-    },
     "treinos": {
       "A": [
         { "id": "leg-press", "nome": "Leg press", "movimento": "joelho", "bloco": "principal", "perna": true, "aumentoMaxPct": 10 },
@@ -88,6 +60,47 @@
         { "id": "remada-maquina", "nome": "Remada na máquina", "movimento": "puxar", "bloco": "dupla" },
         { "id": "cadeira-extensora", "nome": "Cadeira extensora", "movimento": "joelho", "bloco": "dupla", "perna": true, "aumentoMaxPct": 10 },
         { "id": "abdominal", "nome": "Abdominal", "movimento": "centro", "bloco": "final", "casa": [] }
+      ]
+    }
+  },
+  "original": {
+    "semana": {
+      "segunda": { "tipo": "academia", "treino": "A", "aquecerComCorda": true },
+      "terca": { "tipo": "academia", "treino": "B" },
+      "quarta": { "tipo": "corda" },
+      "quinta": { "tipo": "academia", "treino": "C", "aquecerComCorda": true },
+      "sexta": { "tipo": "academia", "treino": "D" },
+      "sabado": { "tipo": "corda" },
+      "domingo": { "tipo": "descanso" }
+    },
+    "treinos": {
+      "A": [
+        { "id": "leg-press", "bloco": "principal" },
+        { "id": "terra-romeno", "bloco": "principal" },
+        { "id": "elevacao-pelvica", "bloco": "dupla" },
+        { "id": "panturrilha", "bloco": "final" },
+        { "id": "prancha", "bloco": "final" }
+      ],
+      "B": [
+        { "id": "puxada-frente", "bloco": "principal" },
+        { "id": "supino-inclinado", "bloco": "principal" },
+        { "id": "remada-maquina", "bloco": "dupla" },
+        { "id": "rosca-scott", "bloco": "final" },
+        { "id": "triceps-corda", "bloco": "final" }
+      ],
+      "C": [
+        { "id": "agachamento", "bloco": "principal" },
+        { "id": "cadeira-flexora", "bloco": "dupla" },
+        { "id": "cadeira-extensora", "bloco": "dupla" },
+        { "id": "abdominal", "bloco": "final" }
+      ],
+      "D": [
+        { "id": "supino-halteres", "bloco": "principal" },
+        { "id": "desenvolvimento", "bloco": "dupla" },
+        { "id": "remada-baixa", "bloco": "dupla" },
+        { "id": "elevacao-lateral", "bloco": "final" },
+        { "id": "rosca-inclinada", "bloco": "final" },
+        { "id": "triceps-frances", "bloco": "final" }
       ]
     }
   },

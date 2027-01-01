@@ -378,32 +378,41 @@ test('uma troca só para hoje, no domingo, não fica presa na etapa seguinte', (
   assert.equal(proximaEtapa(m, padrao, trocado, '2027-03-07').plano.treinos.A[0].id, id);
 });
 
-test('o plano original refeito mantém semana e corda, e cobre braço e ombro', () => {
+test('o plano original tem 4 dias de academia, a mesma dose de corda e folga para as pernas', () => {
   const proprio = R.originalRefeito(padrao);
   const planos = [{ id: 'plano-2027-01-04', data: '2027-01-04', ...proprio, atualizadoEm: '2027-01-01T00:00:00.000Z' }];
   const vazio = Object.fromEntries(['pesos', 'cinturas', 'treinos', 'cordas', 'caminhadas', 'feitos'].map((c) => [c, []]));
   const progresso = { versao: 1, ...vazio, perfil: { alturaCm: 175, pesoInicialKg: 80, dataInicio: '2027-01-04' }, planos };
   assert.deepEqual(R.validar(padrao, progresso), []);
   const plano = R.planoDoDia(padrao, progresso, '2027-01-04');
-  assert.deepEqual([plano.semana, plano.corda, plano.caminhada], [padrao.semana, padrao.corda, padrao.caminhada]);
-  assert.deepEqual(plano.academia.fases, padrao.academia.fases);
-  // O histórico de carga continua: todo exercício principal e das duplas é o mesmo, no mesmo treino e bloco.
-  const base = (t) => t.filter((e) => e.bloco !== 'final').map((e) => [e.id, e.bloco]);
-  for (const letra of ['A', 'B', 'C']) assert.deepEqual(base(proprio.treinos[letra]), base(padrao.academia.treinos[letra]));
+  assert.deepEqual([plano.corda, plano.caminhada, plano.academia.fases], [padrao.corda, padrao.caminhada, padrao.academia.fases]);
 
-  const dias = (movimento) => Object.values(plano.academia.treinos).filter((t) => t.some((e) => e.movimento === movimento)).length;
-  assert.deepEqual(['joelho', 'quadril', 'empurrar', 'puxar', 'biceps', 'triceps', 'centro'].map(dias), [3, 3, 3, 3, 2, 2, 2]);
+  const semana = Object.values(proprio.semana);
+  const dose = (dias) => [dias.filter((d) => d.aquecerComCorda).length, dias.filter((d) => d.tipo === 'corda').length];
+  assert.deepEqual(dose(semana), dose(Object.values(padrao.semana)));
+  assert.deepEqual(semana.filter((d) => d.tipo === 'academia').map((d) => d.treino), ['A', 'B', 'C', 'D']);
+
+  // O histórico de carga continua: os exercícios principais e das duplas são os mesmos, uma vez cada, no mesmo bloco.
+  const base = (treinos) => Object.values(treinos).flat().filter((e) => e.bloco !== 'final').map((e) => `${e.id} ${e.bloco}`).sort();
+  assert.deepEqual(base(proprio.treinos), base(padrao.academia.treinos));
+
+  const noDia = semana.map((d) => (d.treino ? plano.academia.treinos[d.treino] : []));
+  for (const movimento of ['joelho', 'quadril', 'empurrar', 'puxar', 'biceps', 'triceps', 'centro']) {
+    const tem = noDia.map((t) => t.some((e) => e.movimento === movimento));
+    assert.equal(tem.filter(Boolean).length, 2, movimento);
+    assert.ok(tem.every((sim, i) => !sim || !tem[(i + 1) % 7]), `${movimento} em dias seguidos`);
+  }
   for (const fase of plano.academia.fases) {
     for (const movimento of ['joelho', 'quadril', 'empurrar', 'puxar']) {
-      const series = Object.values(plano.academia.treinos).flat().filter((e) => e.movimento === movimento && !e.alvo)
-        .reduce((n, e) => n + R.alvoDoExercicio(fase, e).series, 0);
-      assert.ok(series >= 4 && series <= 12, `${movimento}: ${series}`);
+      const series = noDia.flat().filter((e) => e.movimento === movimento && !e.alvo).reduce((n, e) => n + R.alvoDoExercicio(fase, e).series, 0);
+      assert.equal(series, 9, movimento);
     }
   }
-  // Panturrilha nunca na véspera de um dia só de corda.
-  const nomes = Object.keys(padrao.semana);
-  nomes.forEach((dia, i) => {
-    const { treino } = padrao.semana[dia];
-    if (treino && proprio.treinos[treino].some((e) => e.id.startsWith('panturrilha'))) assert.notEqual(padrao.semana[nomes[(i + 1) % 7]].tipo, 'corda');
+
+  semana.forEach((d, i) => {
+    const amanha = semana[(i + 1) % 7];
+    const pulaEm = (n) => { const x = semana[(i + n) % 7]; return x.tipo === 'corda' || !!x.aquecerComCorda; };
+    if (noDia[i].some((e) => e.perna || e.movimento === 'panturrilha')) assert.notEqual(amanha.tipo, 'corda', 'perna na véspera da sessão de corda');
+    assert.ok(!(pulaEm(0) && pulaEm(1) && pulaEm(2)), 'três dias seguidos de impacto');
   });
 });
