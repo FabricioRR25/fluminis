@@ -5,6 +5,7 @@ import type { Conta } from '../conta';
 import { NOME } from '../nome';
 import { FormularioConta } from './Conta';
 import { Marca } from './Marca';
+import { Aceite, AvisoDePrivacidade, FALTA_ACEITAR } from './Privacidade';
 
 /** Moldura das telas de antes dos treinos, sem o menu. */
 export function Moldura({ titulo, children }: { titulo: string; children: ReactNode }) {
@@ -26,7 +27,7 @@ export function Moldura({ titulo, children }: { titulo: string; children: ReactN
   );
 }
 
-type Tela = 'entrar' | 'criar' | 'recuperar';
+type Tela = 'entrar' | 'criar' | 'recuperar' | 'privacidade';
 
 export function Entrada({ conta, trocandoSenha }: { conta: Conta; trocandoSenha: boolean }) {
   const { retorno } = conta;
@@ -64,6 +65,15 @@ export function Entrada({ conta, trocandoSenha }: { conta: Conta; trocandoSenha:
     );
   }
 
+  if (tela === 'privacidade') {
+    return (
+      <Moldura titulo="Privacidade">
+        <AvisoDePrivacidade />
+        <button type="button" className="texto" onClick={() => ir('entrar')}>Voltar para entrar</button>
+      </Moldura>
+    );
+  }
+
   if (tela === 'recuperar') {
     return (
       <Moldura titulo="Esqueci a senha">
@@ -79,6 +89,7 @@ export function Entrada({ conta, trocandoSenha }: { conta: Conta; trocandoSenha:
   return (
     <Moldura titulo="Entrar">
       {retorno?.tipo === 'confirmado' && <p className="aviso" role="status">E-mail confirmado. Agora entre com a sua senha.</p>}
+      {retorno?.tipo === 'apagada' && <p className="aviso" role="status">Conta apagada, com tudo o que ela guardava.</p>}
       {retorno?.tipo === 'vencido' && <p className="aviso" role="status">Este link venceu ou já foi usado. Tente entrar; se não der, peça outro.</p>}
       {senhaTrocada && <p className="aviso" role="status">Senha trocada. Entre com a nova.</p>}
       {conta.situacao === 'encerrada' && conta.email && <p className="aviso">Seu acesso terminou. Entre de novo; o que você registrou continua neste aparelho.</p>}
@@ -88,6 +99,7 @@ export function Entrada({ conta, trocandoSenha }: { conta: Conta; trocandoSenha:
         <p>Primeira vez aqui?</p>
         <button type="button" className="secundario" onClick={() => ir('criar')}>Criar conta</button>
       </div>
+      <button type="button" className="texto" onClick={() => ir('privacidade')}>Privacidade</button>
     </Moldura>
   );
 }
@@ -103,10 +115,11 @@ function PedirEmail({ botao, email, aoDigitar, comSenha = false, enviar, enviado
   const [erro, setErro] = useState('');
   const [ocupado, setOcupado] = useState(false);
   const [para, setPara] = useState('');
+  const [aceitou, setAceitou] = useState(false);
 
   async function mandar() {
     const endereco = email.trim();
-    const problema = /^\S+@\S+\.\S+$/.test(endereco) ? (comSenha ? senhaCurta(senha) : '') : 'Digite um e-mail válido.';
+    const problema = /^\S+@\S+\.\S+$/.test(endereco) ? (comSenha ? senhaCurta(senha) || (aceitou ? '' : FALTA_ACEITAR) : '') : 'Digite um e-mail válido.';
     setErro(problema);
     if (problema) return;
     setOcupado(true);
@@ -133,6 +146,7 @@ function PedirEmail({ botao, email, aoDigitar, comSenha = false, enviar, enviado
         <input id="email" type="email" autoComplete="username" value={email} onChange={(e) => aoDigitar(e.target.value)} />
       </div>
       {comSenha && <CampoSenha nome="Senha" valor={senha} aoDigitar={setSenha} />}
+      {comSenha && <Aceite marcado={aceitou} marcar={(sim) => { setAceitou(sim); setErro(''); }} />}
       {erro && <p className="erro-campo" role="alert">{erro}</p>}
       <button type="submit" className="botao" disabled={ocupado}>{ocupado ? 'Enviando…' : botao}</button>
     </form>

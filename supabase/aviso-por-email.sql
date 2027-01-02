@@ -22,7 +22,7 @@ begin
       'from', 'Fluminis <onboarding@resend.dev>',
       'to', jsonb_build_array(destino),
       'reply_to', new.email,
-      'subject', case new.assunto when 'exercicio' then 'Fluminis: falta um exercício' else 'Fluminis: pedido de treino' end,
+      'subject', case new.assunto when 'exercicio' then 'Fluminis: falta um exercício' when 'privacidade' then 'Fluminis: dados pessoais' else 'Fluminis: pedido de treino' end,
       'text', new.texto || E'\n\nDe: ' || coalesce(new.email, 'sem e-mail') || E'\nTambém está em Conta > Mensagens, no site.'
     ))
   );

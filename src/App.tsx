@@ -15,6 +15,7 @@ import { naoLidas } from './telas/Mensagens';
 import { jaEscolheuPlano, portaDeEntrada } from '../nucleo/regras.mjs';
 import { Marca } from './telas/Marca';
 import { Buscando, Entrada } from './telas/Entrada';
+import { PedirAceite } from './telas/Privacidade';
 import { Inicio, PrimeiroPlano } from './telas/Inicio';
 
 const ABAS: { id: string; nome: string; Tela: (p: { dados: Dados; parte: string }) => ReactNode; icone: string }[] = [
@@ -56,6 +57,7 @@ export function App() {
     buscou: conta.buscou,
     buscando: conta.situacao === 'sincronizando',
     trocandoSenha: conta.retorno?.tipo === 'recuperar',
+    faltaAceitar: conta.faltaAceitar,
     perfil: progresso.perfil,
     escolheuPlano: jaEscolheuPlano(progresso),
   });
@@ -63,7 +65,8 @@ export function App() {
   return (
     <>
       {aviso}
-      {porta === 'perfil' ? <Inicio dados={dados} />
+      {porta === 'privacidade' ? <PedirAceite conta={conta} />
+        : porta === 'perfil' ? <Inicio dados={dados} />
         : porta === 'montador' ? <PrimeiroPlano dados={dados} />
         : porta === 'buscando' || porta === 'sem-dados' ? <Buscando conta={conta} falhou={porta === 'sem-dados'} />
         : <Entrada conta={conta} trocandoSenha={porta === 'nova-senha'} />}

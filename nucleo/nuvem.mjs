@@ -28,9 +28,9 @@ export function lerRetorno(hash) {
 }
 
 /**
- * @typedef {{ usuario: string, email: string, acesso: string, renovacao: string, expiraEm: number, planoOriginal?: true, dono?: true }} Sessao
+ * @typedef {{ usuario: string, email: string, acesso: string, renovacao: string, expiraEm: number, planoOriginal?: true, dono?: true, privacidade?: string | null }} Sessao
  * @typedef {{ id: string, colecao: string, dados: any }} Linha
- * @typedef {{ id: string, email: string | null, assunto: 'exercicio' | 'treino', texto: string, criada_em: string, lida_em: string | null }} Mensagem
+ * @typedef {{ id: string, email: string | null, assunto: 'exercicio' | 'treino' | 'privacidade', texto: string, criada_em: string, lida_em: string | null }} Mensagem
  * @param {{ url: string, chave: string, buscar?: (url: string, opcoes: RequestInit) => Promise<Response> }} opcoes
  */
 export function criarNuvem({ url, chave, buscar = (...a) => fetch(...a) }) {
@@ -77,6 +77,8 @@ export function criarNuvem({ url, chave, buscar = (...a) => fetch(...a) }) {
       acesso: r.access_token,
       renovacao: r.refresh_token,
       expiraEm: Date.now() + r.expires_in * 1000,
+      // A versão do aviso que a pessoa aceitou. Ausente em uma sessão guardada antes de o aviso existir.
+      privacidade: r.user.user_metadata?.privacidade ?? null,
       // Só o dono do banco altera app_metadata (supabase/plano-original.sql).
       ...(r.user.app_metadata?.plano_original === true && { planoOriginal: true }),
       // Decide só o que a tela mostra; quem pode ler as mensagens é o banco que confere (supabase/mensagens.sql).
@@ -88,8 +90,8 @@ export function criarNuvem({ url, chave, buscar = (...a) => fetch(...a) }) {
   const comEmail = (caminho, corpo, retorno) => pedir(`/auth/v1/${caminho}?${new URLSearchParams({ redirect_to: retorno })}`, { corpo });
 
   return {
-    criarConta: (/** @type {string} */ email, /** @type {string} */ senha, /** @type {string} */ retorno) =>
-      comEmail('signup', { email, password: senha }, retorno),
+    criarConta: (/** @type {string} */ email, /** @type {string} */ senha, /** @type {string} */ retorno, /** @type {string} */ privacidade) =>
+      comEmail('signup', { email, password: senha, data: { privacidade } }, retorno),
     reenviar: (/** @type {string} */ email, /** @type {string} */ retorno) => comEmail('resend', { type: 'signup', email }, retorno),
     recuperar: (/** @type {string} */ email, /** @type {string} */ retorno) => comEmail('recover', { email }, retorno),
     /** `acesso` vem do link de recuperação. Devolve o e-mail da conta. */
@@ -99,6 +101,11 @@ export function criarNuvem({ url, chave, buscar = (...a) => fetch(...a) }) {
     renovar: (/** @type {Sessao} */ sessao) => autenticar('refresh_token', { refresh_token: sessao.renovacao }),
     /** Encerra só a sessão deste aparelho. */
     sair: (/** @type {Pick<Sessao, 'acesso'>} */ sessao) => pedir('/auth/v1/logout?scope=local', { acesso: sessao.acesso }),
+
+    aceitarPrivacidade: (/** @type {Sessao} */ sessao, /** @type {string} */ privacidade) =>
+      pedir('/auth/v1/user', { metodo: 'PUT', acesso: sessao.acesso, corpo: { data: { privacidade } } }),
+    /** O banco só aceita com a senha digitada há pouco (supabase/seguranca.sql). */
+    apagarConta: (/** @type {Sessao} */ sessao) => pedir('/rest/v1/rpc/apagar_conta', { acesso: sessao.acesso, corpo: {} }),
 
     /** O banco preenche quem mandou. */
     enviarMensagem: (/** @type {Sessao} */ sessao, /** @type {Pick<Mensagem, 'assunto' | 'texto'>} */ { assunto, texto }) =>

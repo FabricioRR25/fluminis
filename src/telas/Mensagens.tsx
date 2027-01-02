@@ -7,7 +7,9 @@ import { NOME } from '../nome';
 const TEXTOS = {
   exercicio: { titulo: 'Qual exercício está faltando?', rotulo: 'Nome do exercício e em qual treino ele está', dica: 'Se ele tiver outro nome ou um link de vídeo, escreva também. Enquanto isso, você pode continuar com os outros.' },
   treino: { titulo: 'Pedir ajuda com o treino', rotulo: 'Sua mensagem', dica: 'Conte o que você precisa: por exemplo, que ainda não tem um treino ou que quer enviar o da sua academia.' },
+  privacidade: { titulo: 'Perguntar sobre meus dados', rotulo: 'Sua mensagem', dica: 'Pergunte o que é guardado ou peça uma correção. Para apagar tudo, use "Apagar minha conta", nesta mesma tela.' },
 };
+const ASSUNTOS: Record<Mensagem['assunto'], string> = { exercicio: 'Falta um exercício', treino: 'Pedido de treino', privacidade: 'Sobre dados pessoais' };
 const MAX = 1000;
 
 /** Botão que abre um popup para escrever a quem cuida do site. Some para quem não entrou em uma conta. */
@@ -89,10 +91,9 @@ export function CaixaDeMensagens({ conta }: { conta: Conta }) {
 
 function Item({ mensagem: m, conta }: { mensagem: Mensagem; conta: Conta }) {
   const [apagando, setApagando] = useState(false);
-  const assunto = m.assunto === 'exercicio' ? 'Falta um exercício' : 'Pedido de treino';
   return (
     <li className={`bloco conta ${m.lida_em ? '' : 'nova'}`}>
-      <h2>{assunto}{!m.lida_em && ' (nova)'}</h2>
+      <h2>{ASSUNTOS[m.assunto]}{!m.lida_em && ' (nova)'}</h2>
       <p className="escrita">{m.texto}</p>
       <p className="ultima">{m.email ?? 'Sem e-mail'}, {diaCurtoComMes(hojeLocal(new Date(m.criada_em)))}</p>
       <p className="videos">

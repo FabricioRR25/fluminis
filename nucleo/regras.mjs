@@ -854,15 +854,20 @@ export function historico(progresso, hoje) {
 
 export const SENHA_MIN = 8;
 
+/** Data do aviso de privacidade (src/telas/Privacidade.tsx). Mudar faz todos aceitarem de novo. */
+export const VERSAO_DA_PRIVACIDADE = '2027-01-02';
+
 export const perfilCompleto = ({ alturaCm, pesoInicialKg, dataInicio }) => Boolean(alturaCm && pesoInicialKg && dataInicio);
 
 /**
  * O que mostrar ao abrir o site. `buscou`: os dados da conta já chegaram desde que a pessoa entrou.
  * O perfil e o plano só são pedidos depois disso, para quem já tem não preencher de novo.
+ * `faltaAceitar`: a pessoa ainda não aceitou o aviso de privacidade atual.
  */
-export function portaDeEntrada({ configurada, entrou, encerrada, buscou, buscando, trocandoSenha, perfil, escolheuPlano }) {
+export function portaDeEntrada({ configurada, entrou, encerrada, buscou, buscando, trocandoSenha, faltaAceitar, perfil, escolheuPlano }) {
   if (trocandoSenha) return 'nova-senha';
   if (configurada && !entrou) return 'login';
+  if (configurada && faltaAceitar && !encerrada) return 'privacidade';
   const completo = perfilCompleto(perfil);
   if (completo && escolheuPlano) return 'treinos';
   if (!configurada || buscou) return completo ? 'montador' : 'perfil';

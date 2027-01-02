@@ -644,12 +644,16 @@ test('perfil só está completo com altura, peso inicial e data de início', () 
 
 test('a porta de entrada só abre os treinos com conta e perfil', () => {
   const porta = (mudar) => R.portaDeEntrada({
-    configurada: true, entrou: true, encerrada: false, buscou: true, buscando: false, trocandoSenha: false, perfil: exemplo.perfil, escolheuPlano: true, ...mudar,
+    configurada: true, entrou: true, encerrada: false, buscou: true, buscando: false, trocandoSenha: false, faltaAceitar: false, perfil: exemplo.perfil, escolheuPlano: true, ...mudar,
   });
   const perfil = { alturaCm: null, pesoInicialKg: null, dataInicio: null };
   assert.equal(porta({}), 'treinos');
   assert.equal(porta({ entrou: false }), 'login');
   assert.equal(porta({ trocandoSenha: true }), 'nova-senha');
+  // O aviso de privacidade vem antes de tudo o que usa os dados, mas não para quem está fora da conta.
+  assert.equal(porta({ faltaAceitar: true }), 'privacidade');
+  assert.equal(porta({ faltaAceitar: true, entrou: false }), 'login');
+  assert.equal(porta({ faltaAceitar: true, encerrada: true }), 'treinos');
   // Na academia: sem internet ou com o acesso vencido, quem já tem perfil continua.
   assert.equal(porta({ buscou: false }), 'treinos');
   assert.equal(porta({ buscou: false, encerrada: true }), 'treinos');

@@ -57,7 +57,7 @@ test('entrar devolve a sessão; senha errada tem erro próprio', async () => {
   }));
   const antes = Date.now();
   const { expiraEm, ...resto } = await certo.nuvem.entrar('a@exemplo.com', 'senha');
-  assert.deepEqual(resto, { usuario: 'u1', email: 'a@exemplo.com', acesso: 't', renovacao: 'r' });
+  assert.deepEqual(resto, { usuario: 'u1', email: 'a@exemplo.com', acesso: 't', renovacao: 'r', privacidade: null });
   assert.ok(expiraEm >= antes + 3_600_000);
   // O plano original depende da marca que só o dono do banco põe; a que a própria pessoa altera não vale.
   const comUsuario = (user) => comRede(() => resposta(200, { access_token: 't', refresh_token: 'r', expires_in: 3600, user: { id: 'u1', email: 'a@exemplo.com', ...user } }));
@@ -79,11 +79,11 @@ const SITE = 'https://site.exemplo/treino/';
 
 test('criar conta, reenviar e recuperar mandam o endereço de volta', async () => {
   const { nuvem, pedidos } = comRede(() => resposta(200, {}));
-  await nuvem.criarConta('a@exemplo.com', 'senha-longa', SITE);
+  await nuvem.criarConta('a@exemplo.com', 'senha-longa', SITE, '2027-01-02');
   await nuvem.reenviar('a@exemplo.com', SITE);
   await nuvem.recuperar('a@exemplo.com', SITE);
   assert.deepEqual(pedidos.map((p) => [p.url.pathname, p.url.searchParams.get('redirect_to'), p.corpo]), [
-    ['/auth/v1/signup', SITE, { email: 'a@exemplo.com', password: 'senha-longa' }],
+    ['/auth/v1/signup', SITE, { email: 'a@exemplo.com', password: 'senha-longa', data: { privacidade: '2027-01-02' } }],
     ['/auth/v1/resend', SITE, { type: 'signup', email: 'a@exemplo.com' }],
     ['/auth/v1/recover', SITE, { email: 'a@exemplo.com' }],
   ]);
@@ -122,4 +122,17 @@ test('a conta dona vem só do que o banco marcou', async () => {
   const usuario = (extra) => comRede(() => resposta(200, { user: { id: 'u1', email: 'a@exemplo.com', ...extra }, access_token: 't', refresh_token: 'r', expires_in: 3600 })).nuvem;
   assert.equal((await usuario({ app_metadata: { dono: true } }).entrar('a@exemplo.com', 'senha')).dono, true);
   assert.equal((await usuario({ user_metadata: { dono: true }, app_metadata: {} }).entrar('a@exemplo.com', 'senha')).dono, undefined);
+});
+
+test('o aceite da privacidade fica na conta, e apagar usa a sessão que acabou de digitar a senha', async () => {
+  const { nuvem, pedidos } = comRede(({ url }) => resposta(url.pathname.endsWith('/token') ? 200 : 204, url.pathname.endsWith('/token')
+    ? { access_token: 't', refresh_token: 'r', expires_in: 3600, user: { id: 'u1', email: 'a@exemplo.com', user_metadata: { privacidade: '2027-01-02' } } } : undefined));
+  const nova = await nuvem.entrar('a@exemplo.com', 'senha');
+  assert.equal(nova.privacidade, '2027-01-02');
+  await nuvem.aceitarPrivacidade(nova, '2028-01-01');
+  await nuvem.apagarConta(nova);
+  assert.deepEqual(pedidos.slice(1).map((p) => [p.method, p.url.pathname, p.corpo, p.headers.Authorization]), [
+    ['PUT', '/auth/v1/user', { data: { privacidade: '2028-01-01' } }, 'Bearer t'],
+    ['POST', '/rest/v1/rpc/apagar_conta', {}, 'Bearer t'],
+  ]);
 });

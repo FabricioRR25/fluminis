@@ -49,7 +49,16 @@ Só com isso as mensagens já chegam no site. Para receber também por e-mail:
 6. **Ligar o aviso.** Cole e rode `supabase/aviso-por-email.sql`.
 7. **Testar.** No site, mande uma mensagem em "Pedir ajuda com o treino". Se não chegar, olhe o spam e depois rode `select status_code, content from net._http_response order by created desc limit 3;`, que mostra a resposta do Resend.
 
-## 4. Conferência
+## 4. Limites e apagar a conta
+Cole e rode `supabase/seguranca.sql` no **SQL Editor**, depois de `esquema.sql` e `mensagens.sql` e **antes** de publicar a versão que usa isto. O resultado precisa mostrar `true` nas três colunas. Ele:
+- recusa registro maior que 64 KB e conta com mais de 20 mil registros ou 10 MB, para uma conta só não encher o banco de todos;
+- liga "Apagar minha conta";
+- aceita as mensagens sobre dados pessoais.
+
+Se o site publicado usar um endereço novo do Supabase, gere o site de novo: a página só aceita falar com o endereço que estava em `VITE_SUPABASE_URL` (`scripts/protecao.mjs`).
+
+## 5. Conferência
+- Uma conta de teste é criada com o aceite e depois apagada em **Conta > Privacidade**; em *Authentication > Users* ela some.
 - `dist/` não contém `progresso.json` nem chave secreta.
 - Uma conta nova, com e-mail de fora da equipe, recebe o link, confirma, entra e preenche o perfil. "Esqueci a senha" troca a senha.
 - Duas contas diferentes não veem os dados uma da outra.

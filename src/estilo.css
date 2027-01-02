@@ -255,6 +255,11 @@ main a:not([class]) { color: var(--acao); font-weight: 700; }
 .entrada .bloco > * + * { margin-top: .75rem; }
 .entrada .formulario { overflow-wrap: anywhere; }
 .entrada form > .botao { width: 100%; justify-content: center; }
+label.aceite { display: grid; grid-template-columns: auto 1fr; gap: .75rem; align-items: start; min-height: 3rem; font-weight: 400; cursor: pointer; }
+.aceite input { width: 1.75rem; height: 1.75rem; min-height: 0; margin: 0; accent-color: var(--acao); }
+.privacidade > * + * { margin-top: .75rem; }
+.privacidade > h2 { margin-top: 1.75rem; font-size: 1.25rem; }
+.privacidade > h2:first-child { margin-top: .5rem; }
 .entrada-outra { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .75rem; padding-top: 1.25rem; border-top: 1px solid var(--linha); }
 .texto { min-height: 3rem; padding: 0; border: 0; background: none; color: var(--acao); font: inherit; font-weight: 700; cursor: pointer; }
 

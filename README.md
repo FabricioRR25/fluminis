@@ -34,4 +34,6 @@ O guia de todos os exercícios e da corda está em `dados/exercicios.json`. Para
 
 ## Privacidade
 
-Ao usar os comandos, o Claude lê esse arquivo para responder.
+O aviso que as pessoas leem está em `src/telas/Privacidade.tsx`. Ao mudar o que o site guarda ou com quem divide, atualize o texto e `VERSAO_DA_PRIVACIDADE` em `nucleo/regras.mjs`.
+
+Ao usar os comandos, o Claude lê `dados/progresso.json` para responder.

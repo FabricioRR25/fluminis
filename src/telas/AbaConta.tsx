@@ -11,6 +11,7 @@ import { Instalar } from './Instalar';
 import { CaixaDeMensagens, naoLidas } from './Mensagens';
 import { Montador } from './Montador';
 import { FormularioPerfil } from './Perfil';
+import { Privacidade } from './Privacidade';
 
 interface Parte { id: string; nome: string; resumo: string; novas?: number; Tela: (p: { dados: Dados }) => ReactNode }
 
@@ -24,6 +25,7 @@ function partesDe(dados: Dados): Parte[] {
     { id: 'perfil', nome: 'Perfil e metas', resumo: 'Altura, peso inicial, data de início e metas', Tela: Perfil },
     ...(conta.configurada ? [{ id: 'acesso', nome: 'Login e sincronização', resumo: conta.email ? textoDaSincronizacao(conta) : 'Entrar na conta', Tela: Acesso }] : []),
     { id: 'copia', nome: 'Cópia de segurança', resumo: ultimaCopia ? `Última: ${diaPorExtenso(ultimaCopia)}` : 'Você ainda não exportou', Tela: Copia },
+    ...(conta.configurada ? [{ id: 'privacidade', nome: 'Privacidade', resumo: 'O que é guardado e como apagar a conta', Tela: Privacidade }] : []),
     ...(abertoComoApp() ? [] : [{ id: 'instalar', nome: 'Instalar o aplicativo', resumo: 'Fluminis na tela inicial, como um aplicativo', Tela: Instalar }]),
   ];
 }

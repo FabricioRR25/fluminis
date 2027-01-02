@@ -120,12 +120,16 @@ Alternativas descartadas: só arquivo no aparelho (PC e celular ficariam diferen
 - Alertas de `resumoDaSemana`
 
 ### Conta
-- Abre em um menu; cada opção tem a sua tela e o seu endereço (`#conta/treino`, `mensagens`, `perfil`, `acesso`, `copia`, `instalar`), e o voltar do celular volta ao menu. Mensagens só aparece para a conta dona
+- Abre em um menu; cada opção tem a sua tela e o seu endereço (`#conta/treino`, `mensagens`, `perfil`, `acesso`, `copia`, `privacidade`, `instalar`), e o voltar do celular volta ao menu. Mensagens só aparece para a conta dona
 - Perfil: altura, peso inicial, data de início e metas
 - Meta de peso: um peso e em quantos meses, com a frase que diz a data e o ritmo. Pedir mais de 1 kg de perda por semana é recusado, dizendo o que cabe no prazo e o prazo que cabe no peso. No arquivo, `minKg` e `maxKg` ficam iguais; as faixas antigas continuam valendo até o número mudar
 - Instalar o aplicativo: só aparece no navegador, não no aplicativo instalado. Tem o botão, quando o navegador permite, o passo a passo do aparelho e como tirar o "Treino 2027" antigo
 - O manifesto não tem `id`: o navegador o resolve pela raiz do domínio, e o aplicativo antigo e o novo ficavam com a mesma identidade. Sem ele, vale o endereço com a pasta
 - Entrar, sair e estado da sincronização
+- Privacidade: o que é guardado, para quê, onde fica, quem vê e os direitos da pessoa, com "Perguntar sobre meus dados". O mesmo aviso abre na entrada, sem conta
+- Criar a conta pede o aceite em uma caixa própria, que começa desmarcada. A versão aceita fica em `user_metadata.privacidade`. Quem já tinha conta aceita uma vez; mudar `VERSAO_DA_PRIVACIDADE` pede de novo a todos
+- O pedido de aceite só aparece ao abrir o site ou ao entrar, nunca no meio de um treino. Sem internet ou sem resposta da conta, a pessoa treina normalmente e o pedido fica para a próxima abertura
+- Apagar minha conta: pede a senha, e o banco só aceita nos 10 minutos depois de ela ser digitada (`supabase/seguranca.sql`). Apaga a conta, os registros, as mensagens e o que está neste aparelho. Outro aparelho guarda a cópia dele até a pessoa apagar lá
 - Créditos das ilustrações
 - Exportar e importar o progresso
 - Aviso de cópia de segurança quando a última exportação tiver mais de 30 dias, ou 7 dias se não houver conta

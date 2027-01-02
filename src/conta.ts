@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { criarNuvem, ErroDaNuvem, lerRetorno } from '../nucleo/nuvem.mjs';
+import { VERSAO_DA_PRIVACIDADE } from '../nucleo/regras.mjs';
 import type { Mensagem, Sessao } from '../nucleo/nuvem.mjs';
 import { apagarTudo, contarPendentes, esquecerEnvios, lerPendentes, marcarEnviados, temDados, unirComConta } from './banco';
 
@@ -16,7 +17,9 @@ const nuvem = url && chave ? criarNuvem({ url, chave }) : null;
 const ENDERECO = location.origin + location.pathname;
 
 // Lido uma vez, antes de as abas usarem o endereço, e apagado para não ficar no histórico.
-const retornoInicial = nuvem ? lerRetorno(location.hash) : null;
+const APAGADA = `${PREFIXO}conta-apagada`;
+const retornoInicial = !nuvem ? null : sessionStorage.getItem(APAGADA) ? { tipo: 'apagada' as const } : lerRetorno(location.hash);
+sessionStorage.removeItem(APAGADA);
 if (retornoInicial) history.replaceState(null, '', ENDERECO);
 
 /** `encerrada`: a conta recusou renovar o acesso; é preciso digitar a senha de novo. */
@@ -141,6 +144,8 @@ const MENSAGENS: Record<string, string> = {
   email_address_not_authorized: 'O site ainda não consegue enviar e-mails para este endereço. Avise quem cuida do site.',
   signup_disabled: 'O site não está aceitando contas novas no momento.',
   P0005: 'Você já mandou 5 mensagens nas últimas 24 horas. Tente de novo amanhã.',
+  P0007: 'Não deu para confirmar a senha. Tente de novo.',
+  PGRST202: 'Apagar a conta ainda não foi ligado neste site. Escreva em Conta > Privacidade.',
   PGRST205: 'As mensagens ainda não foram ligadas neste site.',
   encerrada: 'Seu acesso terminou. Entre de novo em Conta.',
 };
@@ -179,6 +184,8 @@ export interface Conta {
   planoOriginal: boolean;
   /** Conta marcada no banco para ler as mensagens do site. */
   dono: boolean;
+  /** A conta ainda não aceitou o aviso de privacidade atual e está respondendo. */
+  faltaAceitar: boolean;
   caixa: Caixa;
   situacao: Situacao;
   pendentes: number;
@@ -191,12 +198,15 @@ export interface Conta {
   /** O que o link do e-mail trouxe; `null` em uma abertura comum. */
   retorno: typeof retornoInicial;
   esquecerRetorno: () => void;
-  // Os cinco devolvem o erro para mostrar; vazio quando deu certo.
+  // Estes devolvem o erro para mostrar; vazio quando deu certo.
   criarConta: (email: string, senha: string) => Promise<string>;
   reenviar: (email: string) => Promise<string>;
   recuperar: (email: string) => Promise<string>;
   trocarSenha: (senha: string) => Promise<string>;
   enviarMensagem: (mensagem: Pick<Mensagem, 'assunto' | 'texto'>) => Promise<string>;
+  aceitarPrivacidade: () => Promise<string>;
+  /** Apaga a conta e os dados deste aparelho, e recarrega a página. */
+  apagarConta: (senha: string) => Promise<string>;
   /** Devolve um erro para mostrar, ou a pergunta a fazer quando os dados daqui são de outra conta. */
   entrar: (email: string, senha: string) => Promise<{ erro?: string; semConfirmar?: boolean; outra?: OutraConta }>;
   sair: (apagar: boolean) => Promise<void>;
@@ -237,11 +247,18 @@ export function useMensagens(dono: boolean) {
 }
 export type Caixa = ReturnType<typeof useMensagens>;
 
+/** Uma sessão guardada antes de o aviso existir não diz se a pessoa aceitou; a próxima renovação diz. */
+const semAceite = (sessao: Sessao | null) => sessao?.privacidade !== undefined && sessao.privacidade !== VERSAO_DA_PRIVACIDADE;
+
 export function useConta(pendentes: number, aoAtualizar: (mudou: { recebeu: boolean; perfilMudou: boolean }) => Promise<void>): Conta {
   const [sessao, setSessao] = useState(lerSessao);
   const [situacao, setSituacao] = useState<Situacao>('sincronizando');
   const [buscou, setBuscou] = useState(false);
   const [retorno, setRetorno] = useState(retornoInicial);
+  // Decidido ao abrir o site ou ao entrar: se surgisse depois, interromperia um treino em andamento.
+  const [faltaAceitar, setFaltaAceitar] = useState(() => navigator.onLine && semAceite(lerSessao()));
+  // Sem resposta da conta não dá para aceitar, e ninguém fica sem treino por isso.
+  if (faltaAceitar && (situacao === 'sem-conexao' || situacao === 'falha')) setFaltaAceitar(false);
   const caixa = useMensagens(sessao?.dono === true && !sessao.encerrada);
   const rodando = useRef<Promise<void> | null>(null);
   const repetir = useRef(false);
@@ -290,6 +307,7 @@ export function useConta(pendentes: number, aoAtualizar: (mudou: { recebeu: bool
       if (nova && nova.usuario !== antes) {
         setBuscou(false);
         setSituacao('sincronizando');
+        setFaltaAceitar(semAceite(nova));
         void sincronizar();
       }
     };
@@ -313,6 +331,7 @@ export function useConta(pendentes: number, aoAtualizar: (mudou: { recebeu: bool
     setBuscou(false);
     setSituacao('sincronizando');
     setSessao(nova);
+    setFaltaAceitar(semAceite(nova));
     // Pede ao navegador para não descartar os dados quando faltar espaço.
     void navigator.storage?.persist?.().catch(() => {});
     await sincronizar();
@@ -323,6 +342,7 @@ export function useConta(pendentes: number, aoAtualizar: (mudou: { recebeu: bool
     email: sessao?.email ?? null,
     planoOriginal: sessao?.planoOriginal === true || sessao?.dono === true,
     dono: sessao?.dono === true,
+    faltaAceitar,
     caixa,
     situacao: sessao?.encerrada ? 'encerrada' : situacao,
     pendentes,
@@ -337,7 +357,7 @@ export function useConta(pendentes: number, aoAtualizar: (mudou: { recebeu: bool
     esquecerRetorno: () => setRetorno(null),
     criarConta: (email, senha) => tentar(async () => {
       try {
-        await nuvem!.criarConta(email, senha, ENDERECO);
+        await nuvem!.criarConta(email, senha, ENDERECO, VERSAO_DA_PRIVACIDADE);
       } catch (erro) {
         // Mesma resposta de uma conta nova, para não revelar quem já tem cadastro.
         if (!(erro instanceof ErroDaNuvem && ['user_already_exists', 'email_exists'].includes(erro.codigo ?? ''))) throw erro;
@@ -346,6 +366,27 @@ export function useConta(pendentes: number, aoAtualizar: (mudou: { recebeu: bool
     reenviar: (email) => tentar(() => nuvem!.reenviar(email, ENDERECO)),
     recuperar: (email) => tentar(() => nuvem!.recuperar(email, ENDERECO)),
     enviarMensagem: (mensagem) => tentar(() => comAcesso((s) => nuvem!.enviarMensagem(s, mensagem))),
+    aceitarPrivacidade: () => tentar(async () => {
+      await comAcesso(async (s) => {
+        await nuvem!.aceitarPrivacidade(s, VERSAO_DA_PRIVACIDADE);
+        guardarSessao({ ...s, privacidade: VERSAO_DA_PRIVACIDADE });
+      });
+      setSessao(lerSessao());
+      setFaltaAceitar(false);
+    }),
+    apagarConta: (senha) => tentar(() => comTrava(async () => {
+      const atual = lerSessao();
+      if (!atual) throw new ErroDaNuvem('acesso', 'encerrada');
+      const nova = await nuvem!.entrar(atual.email, senha);
+      try {
+        await nuvem!.apagarConta(nova);
+      } catch (erro) {
+        void nuvem!.sair(nova).catch(() => {});
+        throw erro;
+      }
+      sessionStorage.setItem(APAGADA, '1');
+      await limparAparelho();
+    })),
     trocarSenha: async (senha) => {
       if (retorno?.tipo !== 'recuperar') return 'Este link não vale mais. Peça outro.';
       const { acesso } = retorno;

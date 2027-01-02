@@ -28,5 +28,7 @@ Faça uma por vez, com `/proxima-etapa`. Marque a caixa só depois de conferir o
   *Pronto quando:* toda combinação de respostas termina em um plano aceito ou em orientação para procurar um profissional; refazer não muda os dias anteriores; as respostas não ficam gravadas.
 - [ ] **12. Treino da academia e mensagens** (pedido do usuário). A pessoa cadastra a ficha que já tem, com aviso do que foge do recomendado para ela, e pode escrever para quem cuida do site. Construído; falta rodar os arquivos de `supabase/` da seção 3 de `docs/supabase-e-publicacao.md` no projeto real.
   *Pronto quando:* a ficha cadastrada aparece igual no dia de treino; toda fuga do recomendado gera aviso; uma mensagem mandada por outra conta chega em Conta > Mensagens e no e-mail da conta dona, e nenhuma outra conta consegue lê-la.
+- [ ] **13. Segurança e privacidade** (pedido do usuário). Limite de dados por conta, aviso de privacidade com aceite, apagar a própria conta e barreira contra código injetado. Construído; falta rodar `supabase/seguranca.sql` no projeto real e conferir.
+  *Pronto quando:* sem o aceite a conta não é criada; apagar a conta exige a senha e não deixa nada no banco nem no aparelho; dados além do limite são recusados; um código colocado na página não roda.
 
 As etapas 6 e 7 podem vir logo depois da 3, se o usuário quiser usar no celular antes.
