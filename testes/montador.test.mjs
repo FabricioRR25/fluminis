@@ -397,12 +397,16 @@ test('o plano original tem 4 dias de academia, a mesma dose de corda e folga par
   assert.deepEqual(base(proprio.treinos), base(padrao.academia.treinos));
 
   const noDia = semana.map((d) => (d.treino ? plano.academia.treinos[d.treino] : []));
-  for (const movimento of ['joelho', 'quadril', 'empurrar', 'puxar', 'biceps', 'triceps', 'centro']) {
+  for (const movimento of ['joelho', 'quadril', 'empurrar', 'puxar', 'centro']) {
     const tem = noDia.map((t) => t.some((e) => e.movimento === movimento));
     assert.equal(tem.filter(Boolean).length, 2, movimento);
     assert.ok(tem.every((sim, i) => !sim || !tem[(i + 1) % 7]), `${movimento} em dias seguidos`);
   }
+  // Terça é de costas e bíceps; sexta, de peito, ombro e tríceps. O outro grupo fica com um exercício, para uma falta não zerar a semana.
+  const quantos = (treino) => ['puxar', 'biceps', 'empurrar', 'triceps'].map((m) => plano.academia.treinos[treino].filter((e) => e.movimento === m).length);
+  assert.deepEqual([quantos('B'), quantos('D')], [[2, 2, 1, 0], [1, 0, 3, 2]]);
   for (const fase of plano.academia.fases) {
+    assert.deepEqual(Object.values(plano.academia.treinos).map((t) => t.reduce((n, e) => n + R.alvoDoExercicio(fase, e).series, 0)), [13, 13, 11, 15]);
     for (const movimento of ['joelho', 'quadril', 'empurrar', 'puxar']) {
       const series = noDia.flat().filter((e) => e.movimento === movimento && !e.alvo).reduce((n, e) => n + R.alvoDoExercicio(fase, e).series, 0);
       assert.equal(series, 9, movimento);

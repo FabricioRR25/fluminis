@@ -7,20 +7,20 @@ Os números usados pelo código estão em `dados/plano.json`. Como executar cada
 | Dia | Atividade |
 |---|---|
 | Segunda | Corda curta e treino A, pernas |
-| Terça | Treino B, parte de cima |
+| Terça | Treino B, costas e bíceps |
 | Quarta | Corda |
 | Quinta | Corda curta e treino C, pernas |
-| Sexta | Treino D, parte de cima |
+| Sexta | Treino D, peito, ombro e tríceps |
 | Sábado | Corda |
 | Domingo | Descanso completo |
 
 ## Academia
 
-| | A, pernas | B, parte de cima | C, pernas | D, parte de cima |
+| | A, pernas | B, costas e bíceps | C, pernas | D, peito, ombro e tríceps |
 |---|---|---|---|---|
 | Principal | Leg press e levantamento terra romeno | Puxada na frente e supino inclinado com halteres | Agachamento com halteres, no banco | Supino com halteres |
 | Dupla | Elevação pélvica, sozinha | Remada na máquina, sozinha | Cadeira flexora + cadeira extensora | Desenvolvimento + remada baixa |
-| Final | Panturrilha leve e prancha | Rosca scott e tríceps na polia com corda | Abdominal | Elevação lateral, rosca inclinada e tríceps francês |
+| Final | Panturrilha leve e prancha | Rosca scott e rosca inclinada | Abdominal | Elevação lateral, tríceps na polia com corda e tríceps francês |
 | Séries | 13 | 13 | 11 | 15 |
 
 | Bloco | Semanas 1 a 4 | Semana 5 em diante |
@@ -44,12 +44,13 @@ O catálogo de trocas tem outros exercícios comuns de academia, inclusive de b�
 Vale para quem escolhe o plano original a partir de agora (`original`, em `dados/plano.json`). Quem já escolheu antes continua com a versão de 3 dias até escolher de novo. A lista mais antiga (`semana` e `academia.treinos`) segue valendo para quem a usava sem ter escolhido um plano, para não mudar dias passados.
 
 - **Mesmos exercícios e mesmas séries** da versão de 3 dias: 52 por semana, 9 de cada movimento principal. Os treinos ficam menores, de 16 a 18 séries para 11 a 15. Quatro dias não prometem mais resultado: com as mesmas séries, os estudos acham parecido. O histórico de carga continua valendo.
-- **Cada movimento em 2 dias**, nunca seguidos. Com 4 dias, o corpo inteiro cairia em dias seguidos; por isso, pernas e parte de cima se alternam.
+- **Cada movimento principal em 2 dias**, nunca seguidos. Com 4 dias, o corpo inteiro cairia em dias seguidos; por isso, pernas e parte de cima se alternam.
 - **A corda de quarta e de sábado fica a 48 h do treino de pernas.** Na versão anterior, a quinta vinha logo depois do agachamento. A dose é a mesma; só trocaram de lugar a sessão de quinta e a dose curta de quarta.
 - **Corda curta nos dias de perna**, e não nos de cima, para sobrarem 3 dias sem esforço nas pernas: terça, sexta e domingo. Do outro jeito, elas trabalhariam 6 dias seguidos. O custo é chegar à quinta com a corda da véspera; por isso ela é o treino mais curto e com mais máquinas.
 - **Terra romeno na segunda**, depois do descanso, e longe do agachamento, para poupar a lombar. Na terça, a remada tem apoio no peito.
 - **Panturrilha na segunda**: nunca na véspera da sessão de corda.
-- Bíceps e tríceps 2 vezes e ombro lateral 1 vez, sempre 2 séries e depois dos principais. O ganho extra dos exercícios só de braço é incerto; entram por preferência, em dose pequena.
+- **Um foco para cada dia de cima**, a pedido do usuário: costas e bíceps na terça; peito, ombro e tríceps na sexta. Cada dia mantém um exercício principal do outro grupo, para uma falta não deixar peito ou costas sem treino na semana. Para o músculo crescer, concentrar ou espalhar as mesmas séries dá resultado parecido.
+- Bíceps e tríceps com 4 séries diretas em um dia só; no outro, trabalham como ajudantes na remada, no supino e na puxada. Ombro lateral, 2 séries. Sempre depois dos principais. O ganho extra dos exercícios só de braço é incerto; entram por preferência, em dose pequena.
 
 A distribuição pelos dias é escolha prudente: não foi encontrado estudo que teste esta combinação de corda e musculação.
 
@@ -113,7 +114,8 @@ Revisão feita em dezembro de 2026, a partir dos resumos dos estudos. Não subst
 | Aeróbico perto de 150 min por semana, somando corda e caminhada | [OMS, 2020](https://doi.org/10.1136/bjsports-2020-102955) e [metanálise de 116 ensaios, 2024](https://doi.org/10.1001/jamanetworkopen.2024.52185) |
 | Corda junto com musculação | [Metanálise, 2022](https://pmc.ncbi.nlm.nih.gov/articles/PMC8891239/), feita com bicicleta e corrida. [Outra, de 2024](https://doi.org/10.1007/s40279-023-01943-9), achou uma perda pequena de força nas pernas em homens |
 | Dividir em pernas e parte de cima | [Metanálise, 2024](https://doi.org/10.1519/JSC.0000000000004774): com as mesmas séries, dividir ou não dá resultado parecido. [Ensaio com mulheres iniciantes, 2022](https://doi.org/10.1186/s13102-022-00481-7): mesma conclusão |
-| Cada movimento 2 vezes por semana, e não 3 | [Metanálise, 2019](https://doi.org/10.1080/02640414.2018.1555906): com as mesmas séries, o número de dias não muda o crescimento do músculo |
+| Cada movimento 2 vezes por semana, e não 3 | [Metanálise, 2019](https://doi.org/10.1080/02640414.2018.1555906): com as mesmas séries, o número de dias não muda o crescimento do músculo. [Outra, de 2016](https://doi.org/10.1007/s40279-016-0543-8), menor, favorecia 2 dias |
+| Não juntar todo o peito ou todas as costas em um dia | [Metarregressão, 2026](https://doi.org/10.1007/s40279-026-02590-6): cada série a mais no mesmo treino rende menos, e isso aparece mais cedo na força. Aplicar isso a esta divisão é dedução nossa |
 | Sessão de corda a 48 h do treino de pernas | [Ensaio, 2019](https://doi.org/10.1186/s40798-019-0195-y): depois de um treino pesado de pernas, correr custou mais esforço e o salto piorou por até 48 h. Evidência pequena e indireta: 10 homens sem costume de musculação, corrida e não corda |
 | Dias sem esforço nas pernas | [Revisão sobre tendões, 2010](https://doi.org/10.1038/nrrheum.2010.43): eles se adaptam à carga nos dias seguintes, e a repetição em excesso machuca. Não diz quantos dias de folga são ideais |
 | Principais primeiro, braço e ombro no fim | [Metanálise, 2021](https://doi.org/10.1080/17461391.2020.1733672): a força cresce mais no que vem antes; para músculo, a ordem não fez diferença |

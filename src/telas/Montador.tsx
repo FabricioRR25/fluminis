@@ -213,7 +213,7 @@ function Original({ dados, aoTerminar }: { dados: Dados; aoTerminar?: (data: str
     <details className="caminho-original">
       <summary>Usar o meu plano original</summary>
       <p>
-        Academia em 4 dias: pernas na segunda e na quinta, parte de cima na terça e na sexta. A corda continua em 4 dias, com as mesmas doses. Ele não considera dor, idade nem peso: use só se tem liberação para treinar.
+        Academia em 4 dias: pernas na segunda e na quinta, costas e bíceps na terça, peito, ombro e tríceps na sexta. A corda continua em 4 dias, com as mesmas doses. Ele não considera dor, idade nem peso: use só se tem liberação para treinar.
         {aoTerminar && ` Vale a partir de ${diaPorExtenso(data)}.`}
       </p>
       <button

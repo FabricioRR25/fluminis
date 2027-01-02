@@ -86,7 +86,7 @@
         { "id": "supino-inclinado", "bloco": "principal" },
         { "id": "remada-maquina", "bloco": "dupla" },
         { "id": "rosca-scott", "bloco": "final" },
-        { "id": "triceps-corda", "bloco": "final" }
+        { "id": "rosca-inclinada", "bloco": "final" }
       ],
       "C": [
         { "id": "agachamento", "bloco": "principal" },
@@ -99,7 +99,7 @@
         { "id": "desenvolvimento", "bloco": "dupla" },
         { "id": "remada-baixa", "bloco": "dupla" },
         { "id": "elevacao-lateral", "bloco": "final" },
-        { "id": "rosca-inclinada", "bloco": "final" },
+        { "id": "triceps-corda", "bloco": "final" },
         { "id": "triceps-frances", "bloco": "final" }
       ]
     }
